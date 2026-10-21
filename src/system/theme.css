@@ -1,0 +1,32 @@
+/* Hand-written values that are not in the Figma JSON (see docs/DESIGN.md). */
+
+@theme {
+  /* The blue field of the site, behind the sheet. */
+  --color-field: #2a5263;
+
+  /* Type scale: only our roles, no Tailwind defaults. */
+  --text-*: initial;
+  --text-heading-lg: 20px;
+  --text-heading-lg--line-height: 28px;
+  --text-heading-lg--font-weight: 600;
+  --text-heading-md: 16px;
+  --text-heading-md--line-height: 24px;
+  --text-heading-md--font-weight: 600;
+  --text-heading-sm: 14px;
+  --text-heading-sm--line-height: 20px;
+  --text-heading-sm--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 600;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+
+  /* Tailwind's shadows, tinted with gray 9. */
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 3px 0 rgb(34 36 50 / 0.1), 0 1px 2px -1px rgb(34 36 50 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(34 36 50 / 0.1), 0 2px 4px -2px rgb(34 36 50 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(34 36 50 / 0.1), 0 4px 6px -4px rgb(34 36 50 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(34 36 50 / 0.1), 0 8px 10px -6px rgb(34 36 50 / 0.1);
+}

@@ -27,6 +27,12 @@ desarrolla nada que no se vea o no se use en una pieza.
   se regenera el CSS.
 - **shadcn/ui** como base de los componentes (se copian a `src/system/ui/` y se re-estilizan
   con nuestros tokens). Se usa lo que shadcn ya resuelve: estados, foco, popovers, modales.
+  - **Íconos:** si un componente de shadcn trae íconos de `lucide-react`, se cambian por
+    Phosphor al copiarlo y se desinstala `lucide-react`. Nunca queda en `package.json`.
+  - `components.json` se escribió a mano (sin `shadcn init`) para no pisar nuestro CSS.
+    `npx shadcn add <componente>` deja el archivo en `src/system/ui/`.
+  - `cn()` (`src/system/lib/utils.ts`) usa `extendTailwindMerge` con nuestras escalas de
+    texto, radios y sombras. Si se agrega una escala propia, se agrega también ahí.
 
 ### Dependencias permitidas
 | Paquete | Para qué |
