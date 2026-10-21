@@ -5,6 +5,10 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-21
+- **TypeScript 7 y Vite 8.** Son las versiones que instaló npm en el scaffold. Si algo raro
+  falla (un error de tipos que no tiene sentido, un plugin que no carga), lo primero que se
+  sospecha es la versión. *Porqué: las dos son recientes y es posible que todavía no todo el
+  ecosistema esté al día con ellas.*
 - **Valores de partida.** Los valores de DESIGN.md que no se han visto renderizados (alto
   de cada frame, margen de la hoja, switch, control segmentado, foco de los campos, escala
   ×1,5 de la pieza 16) son una propuesta. Augusto los valida en la primera revisión de cada
