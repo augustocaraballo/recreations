@@ -17,6 +17,8 @@ Vocabulario de lending B2B en EE. UU., verificado el 21 oct 2026:
 
 ## No se traducen
 - Nombres propios: empresas, RUT, Chile, Banco Norte, el logo.
+- Los nombres de producto: **Backoffice** (junto) y **Fleet**. En el texto corrido en
+  inglés, el concepto genérico sí es "back office".
 - Las claves del modelo (`applicantName`, `stage`…): son iguales en los dos idiomas.
 
 ## Formatos
@@ -31,7 +33,6 @@ Vocabulario de lending B2B en EE. UU., verificado el 21 oct 2026:
 ## Términos
 | Español | Inglés |
 | --- | --- |
-| Backoffice | Back office |
 | Financiamiento para empresas | Business financing |
 | Solicitudes | Applications |
 | Reportes | Reports |

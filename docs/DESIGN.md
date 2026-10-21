@@ -27,7 +27,7 @@ Escalas de 10 pasos (0–9). El paso 5 es el color de referencia.
 | Escala | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | gray | #FFFFFF | #F6F7FE | #EDF0FA | #DCDFEE | #B8BDD1 | #9BA0B7 | #65697C | #515466 | #393C4C | #222432 |
-| sky | #F5FBFF | #E2F3FF | #C5E7FF | #94D3FE | #63B8EF | #2B96D3 | #0073A9 | #035B87 | #004567 | #002F48 |
+| sky | #F5FBFF | #E2F3FF | #C5E7FF | #94D3FE | #63B8EF | #2B96D3 | #187DB8 | #09608E | #004567 | #002F48 |
 | royal | #F8FAFF | #E9F0FF | #D3E2FF | #B2CAFE | #87ACFE | #3A64CE | #2C52B4 | #1D3E99 | #112C7A | #061B5C |
 | red | #FFF8F8 | #FFEBE9 | #FFD6D2 | #FFB5AE | #FF857D | #D74745 | #B73031 | #98171E | #73020E | #4B0006 |
 | orange | #FFF9F5 | #FFECE1 | #FFD8C2 | #FFB98E | #F39253 | #E67A2A | #C76410 | #A65002 | #813C00 | #5E2A00 |
@@ -116,7 +116,8 @@ del texto que acompaña.
 Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 
 - **Header de la app:** 56 px, blanco, borde inferior gray 3. A la izquierda, logo
-  ficticio + nombre del producto ("Backoffice" o "Fleet"). A la derecha, la cuenta: avatar
+  ficticio + nombre del producto ("Backoffice" o "Fleet"). El logo es solo un ícono Phosphor
+  en peso Bold, 24 px, royal 5, sin fondo: Tray en Backoffice, Stack en Fleet. A la derecha, la cuenta: avatar
   "AC", el banco (Banco Norte) y la bandera de su país (Chile).
 - **Sidebar de la app:**
   - Fondo gray 2. Ancho de 232 px abierto y 56 px cerrado (solo íconos).

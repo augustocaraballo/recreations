@@ -5,6 +5,25 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-21
+- **"Backoffice" es nombre de producto:** junto y sin traducir en los dos idiomas, como
+  "Fleet". En el texto corrido en inglés, el concepto genérico sí es "back office". En
+  `GLOSSARY.md`. *Porqué: corrección de Augusto en la revisión de la pieza 15.*
+- **Pieza 15: sidebar abierto.** *Porqué: prueba mejor la columna Solicitante (nombre +
+  RUT) con el popover abierto, y el corte de Estado a la derecha es coherente con la hoja
+  que se sale del frame.*
+- **Pieza 15: regla del popover de fecha.** Se alinea al borde izquierdo del botón de
+  fecha. La cabecera Solicitante y al menos dos filas completas de esa columna siempre se
+  ven; que tape otras cabeceras es aceptable. *Porqué: la pieza prueba el vocabulario del
+  cliente y el filtro de fecha a la vez.*
+- **Logo ficticio: solo el ícono del producto**, Phosphor Bold de 24 px en royal 5, sin
+  cuadrado ni relleno. Tray en Backoffice, Stack en Fleet. En `DESIGN.md`. Reemplaza al
+  cuadrado royal 5 con el ícono en blanco. *Porqué: corrección de Augusto
+  en la revisión de la pieza 15.*
+- **Botón primario más claro:** sky 6 pasa de #0073A9 a #187DB8, el tono más claro que pasa
+  4,5:1 con blanco (4,50:1). Sky 7 (hover) pasa de #035B87 a #09608E, a medio camino entre
+  sky 6 y sky 8 en OKLCH, para que la escala siga pareja (6,83:1 con blanco; 6,01:1 sobre
+  sky 1). Cambiado en el JSON de tokens y en `DESIGN.md`. *Porqué: corrección de Augusto en
+  la revisión de la pieza 15.*
 - **Ancho de diseño único de 1040 px** (antes 800), exportado a 1600. Label y caption pasan
   a 13/18 y la regla es "ningún texto por debajo de 10 px en el sitio", en lugar de "texto
   mínimo de 14 px a 1x". Las alturas de las specs de c3 se reescalaron ×1,3 (siguen siendo

@@ -9,7 +9,7 @@ const args = process.argv.slice(2)
 const review = args.includes('--review')
 const langIndex = args.indexOf('--lang')
 const lang = langIndex >= 0 ? args[langIndex + 1] : 'es'
-const id = args.find((arg, i) => !arg.startsWith('--') && i !== langIndex + 1)
+const id = args.find((arg, i) => !arg.startsWith('--') && (langIndex < 0 || i !== langIndex + 1))
 
 if (!id || !existsSync(`src/pieces/${id}/index.tsx`)) {
   console.error(`Unknown piece: ${id ?? '(none)'}`)

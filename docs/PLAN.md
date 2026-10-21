@@ -16,7 +16,7 @@ Estados: ⏳ pendiente · 🔨 en curso · 👀 en revisión de Augusto · ✅ a
 ## Fase 1 · Caso 3
 | Orden | Pieza | Tipo | Construye | Estado |
 | --- | --- | --- | --- | --- |
-| 1 | `c3-backoffice-chile` (15) | PNG | Header, sidebar, filtros, popover de fecha, tabla, badges, base A2, i18n | ⏳ |
+| 1 | `c3-backoffice-chile` (15) | PNG | Header, sidebar, filtros, popover de fecha, tabla, badges, base A2, i18n | ✅ |
 | 2 | `c3-panel-de-columna` (16) | PNG | Panel derecho, cards de dato, campos, switch | ⏳ |
 | 3 | `c3-tres-paneles` (17) | MP4 | Panel izquierdo reordenable, outline, primer video | ⏳ |
 | 4 | `c3-estilos-de-etapa` (14) | PNG | Control segmentado, árbol, selector de jerarquía y color | ⏳ |
