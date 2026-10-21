@@ -12,8 +12,14 @@ se registra en `DECISIONS.md`.
   (fondo blanco, radio 16, shadow-xl) que entra con un margen de 32 px arriba y a la
   izquierda y se sale del frame por la derecha y por abajo. Es la vista de trabajo,
   recortada.
-- Ancho del frame: 800 px a 1x (se exporta a 1600). Texto mínimo de 14 px, salvo badges y
-  rótulos (12 px).
+- Ancho de diseño único: **1040 px a 1x** para todas las piezas, para que cada componente
+  se vea del mismo tamaño en todas. Se exporta a 1600 px (`deviceScaleFactor` 1600/1040) y
+  en el sitio se ve a ~800 px.
+- **Ningún texto por debajo de 10 px en el sitio**, ya reducido a ~800 px (×0,77). Por eso
+  el texto más chico es de 13 px a 1x (label y caption).
+- **Excepción "panorámica" (sin usar todavía):** 1280 px, solo para piezas cuyo mensaje es
+  la estructura y no el texto. La pide su spec con el porqué, y lo que haya que leer lo
+  dicen el caption o una pieza de detalle a 1040. Las piezas del caso 3 son todas de 1040.
 
 ## Color
 Escalas de 10 pasos (0–9). El paso 5 es el color de referencia.
@@ -71,8 +77,8 @@ cabeceras de columna). Cifras tabulares en tablas y fechas.
 | heading.md | 16 / 24 | 600 | Título de modal y de panel |
 | heading.sm | 14 / 20 | 600 | Título de sección; nombre en una celda |
 | body | 14 / 20 | 400 | Celdas, inputs, botones, menús |
-| label | 12 / 16 | 600 | Cabeceras de columna, rótulos, badges |
-| caption | 12 / 16 | 400 | Ayuda bajo un campo; rótulos de pares dato/valor |
+| label | 13 / 18 | 600 | Cabeceras de columna, rótulos, badges |
+| caption | 13 / 18 | 400 | Ayuda bajo un campo; rótulos de pares dato/valor |
 
 ## Espacio y densidad
 - Ritmo: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48. La misma relación lleva siempre el mismo

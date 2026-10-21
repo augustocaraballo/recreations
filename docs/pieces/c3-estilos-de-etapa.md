@@ -7,7 +7,7 @@ Caption: "Recreación de un color y una jerarquía. El PM ve cómo queda la etap
 Que son dos clics y que el resultado se ve antes de guardar.
 
 ## Frame
-800 × 480 a 1x (alto provisional).
+1040 × 624 a 1x (alto provisional).
 
 ## Contenido
 - Header de la app y sidebar **colapsado** (Etapas y estados activo).

@@ -17,11 +17,11 @@
   --text-heading-sm--font-weight: 600;
   --text-body: 14px;
   --text-body--line-height: 20px;
-  --text-label: 12px;
-  --text-label--line-height: 16px;
+  --text-label: 13px;
+  --text-label--line-height: 18px;
   --text-label--font-weight: 600;
-  --text-caption: 12px;
-  --text-caption--line-height: 16px;
+  --text-caption: 13px;
+  --text-caption--line-height: 18px;
 
   /* Tailwind's shadows, tinted with gray 9. */
   --shadow-*: initial;

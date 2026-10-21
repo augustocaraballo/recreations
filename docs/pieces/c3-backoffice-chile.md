@@ -8,7 +8,7 @@ El caption del sitio: "Recreación con datos ficticios. El Backoffice de un clie
 - El filtro de fecha, abierto, muestra que cada filtro ya sabe presentarse según su dato (un calendario).
 
 ## Frame
-800 × 520 a 1x (alto provisional: se ajusta en la primera revisión).
+1040 × 676 a 1x (alto provisional: se ajusta en la primera revisión).
 
 ## Contenido
 Vista del **ejecutivo**:
@@ -32,7 +32,7 @@ Panel lateral, outline de selección, botón de tres puntos, sección Configurac
 - [ ] Las 5 columnas en el orden de la spec, con nombres visibles, nunca claves.
 - [ ] "Transportes Cóndor Azul" muestra "Leasing +2"; "Taller Mecánico Piñón", "Crédito hipotecario +1".
 - [ ] El popover no tiene botón de aplicar; "Aplicar filtros" está en la fila.
-- [ ] Ningún texto de menos de 14 px, salvo badges y rótulos (12).
+- [ ] Ningún texto por debajo de 10 px en el sitio: nada menor de 13 px a 1x.
 - [ ] En inglés: Applications, Applicant, Date created, Stage, Status, "Mar 4–15", "1,284 applications".
 
 ## Export

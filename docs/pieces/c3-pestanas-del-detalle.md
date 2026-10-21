@@ -6,7 +6,7 @@
 Caption: "Recreación de cómo se crean las pestañas del detalle desde un modal. El contenido de cada una se conecta a una fuente o tiene una maqueta propia."
 
 ## Frame
-800 × 520 a 1x (alto provisional).
+1040 × 676 a 1x (alto provisional).
 
 ## Estado inicial
 - Configuración › Detalle: header de la app y sidebar **colapsado** (Detalle activo).

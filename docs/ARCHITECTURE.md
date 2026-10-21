@@ -75,13 +75,14 @@ exports/            salida, fuera de git
 - `/<id>` es la pieza en español; `/<id>?lang=en`, en inglés.
 - `?rec=1` es el modo grabación: página blanca, solo el frame, sin índice.
 - **Tecla R:** devuelve la pieza a su estado inicial, para repetir tomas.
-- El frame mide 800 px de ancho a 1x. El alto lo fija la spec de cada pieza.
+- El frame mide 1040 px de ancho a 1x (1280 si la spec pide la excepción panorámica de
+  `DESIGN.md`). El alto lo fija la spec de cada pieza.
 
 ## Exportar
 | Comando | Qué hace | Salida |
 | --- | --- | --- |
-| `npm run shot <id>` | Captura rápida es + en para que Claude revise | `exports/_review/` |
-| `npm run capture <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 2` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
+| `npm run shot <id>` | Captura rápida es + en a 1x para que Claude revise | `exports/_review/` |
+| `npm run capture <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
 | `npm run encode <grabación.mov> <id> [--lang en]` | Recorta al frame, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
 
 **Videos.** Augusto graba con su cursor real (macOS, Cmd+Shift+5, seleccionando el frame

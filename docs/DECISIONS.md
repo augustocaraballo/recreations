@@ -5,6 +5,13 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-21
+- **Ancho de diseño único de 1040 px** (antes 800), exportado a 1600. Label y caption pasan
+  a 13/18 y la regla es "ningún texto por debajo de 10 px en el sitio", en lugar de "texto
+  mínimo de 14 px a 1x". Las alturas de las specs de c3 se reescalaron ×1,3 (siguen siendo
+  provisionales) y el escalado de la pieza 16, de ×1,5 a ×1,95. Se documenta la excepción
+  "panorámica" de 1280 px, sin usarla. *Porqué: las interfaces enterprise se usan a
+  1280–1440 y comprimirlas a 800 las hace ver falsas; un solo ancho mantiene el sistema
+  consistente entre piezas.*
 - **TypeScript 7 y Vite 8.** Son las versiones que instaló npm en el scaffold. Si algo raro
   falla (un error de tipos que no tiene sentido, un plugin que no carga), lo primero que se
   sospecha es la versión. *Porqué: las dos son recientes y es posible que todavía no todo el

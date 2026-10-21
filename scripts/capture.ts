@@ -1,6 +1,6 @@
 // Screenshots of a piece's frame in recording mode.
 //   npm run shot <id>                 1x, es + en, to exports/_review/<id>-<lang>.png
-//   npm run capture <id> [--lang en]  2x, to exports/<lang>/<id>.png
+//   npm run capture <id> [--lang en]  1600 px wide, to exports/<lang>/<id>.png
 import { existsSync, mkdirSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -23,7 +23,8 @@ if (lang !== 'es' && lang !== 'en') {
 const jobs = review
   ? (['es', 'en'] as const).map((l) => ({ lang: l, path: `exports/_review/${id}-${l}.png` }))
   : [{ lang, path: `exports/${lang}/${id}.png` }]
-const scale = review ? 1 : 2
+// The frame is 1040 px wide at 1x (src/stage/Frame.tsx); final PNGs are 1600 px wide.
+const scale = review ? 1 : 1600 / 1040
 
 const server = await createServer({ logLevel: 'error', server: { port: 5199 } })
 await server.listen()
@@ -33,7 +34,7 @@ const browser = await chromium.launch()
 try {
   for (const job of jobs) {
     const page = await browser.newPage({
-      viewport: { width: 1200, height: 1200 },
+      viewport: { width: 1400, height: 1400 },
       deviceScaleFactor: scale,
     })
     await page.goto(`${base}${id}?rec=1&lang=${job.lang}`)

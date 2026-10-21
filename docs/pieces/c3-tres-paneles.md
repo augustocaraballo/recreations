@@ -6,7 +6,7 @@
 Caption: "Recreación de cómo se configura encima de la propia tabla, y cualquier cambio en uno de los tres paneles aparece en los otros dos."
 
 ## Frame
-800 × 500 a 1x (alto provisional).
+1040 × 650 a 1x (alto provisional).
 
 ## Estado inicial
 - Configuración › Listado: header de la app y sidebar **colapsado** (solo íconos, Listado activo).

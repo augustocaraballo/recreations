@@ -43,7 +43,7 @@ export function Stage({ piece, rec }: StageProps) {
 
   return (
     <main className="flex min-h-screen flex-col items-center gap-6 bg-gray-2 p-8">
-      <nav className="flex w-[800px] items-center gap-4 text-body">
+      <nav className="flex w-[1040px] items-center gap-4 text-body">
         <a className="text-royal-5 hover:text-royal-6" href="/">
           {t.stage.index}
         </a>

@@ -7,7 +7,7 @@ Caption: "Recreación del panel de una columna. El PM elige qué datos lleva, en
 Que una columna no es un dato: es un contenedor de datos con su propio orden y su propia presentación.
 
 ## Frame
-800 × 560 a 1x. Solo el panel derecho, sin el resto de la pantalla, **de cerca**: el panel se renderiza a su ancho real (320 px) y se escala ×1,5 dentro de la hoja. El escalado y el alto son provisionales: se ajustan en la primera revisión.
+1040 × 728 a 1x. Solo el panel derecho, sin el resto de la pantalla, **de cerca**: el panel se renderiza a su ancho real (320 px) y se escala ×1,95 dentro de la hoja. El escalado y el alto son provisionales: se ajustan en la primera revisión.
 
 ## Contenido
 El panel de la columna **Solicitante**, de arriba abajo:
