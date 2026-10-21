@@ -1,0 +1,150 @@
+# Sistema de diseño de las recreaciones
+
+Un solo sistema para las herramientas internas de los casos 1 y 3: Fleet UI y el
+Backoffice. La referencia de estructura y claridad es Atlassian/Jira. Los tokens propios
+(grises, azules, radios, Poppins) evitan que se reconozca Atlassian o shadcn.
+
+Estos valores son la regla vigente. Cuando Augusto corrige algo general, se cambia aquí y
+se registra en `DECISIONS.md`.
+
+## Escenario
+- El frame es el campo azul del sitio, **#2A5263**. Encima, la interfaz es una hoja clara
+  (fondo blanco, radio 16, shadow-xl) que entra con un margen de 32 px arriba y a la
+  izquierda y se sale del frame por la derecha y por abajo. Es la vista de trabajo,
+  recortada.
+- Ancho del frame: 800 px a 1x (se exporta a 1600). Texto mínimo de 14 px, salvo badges y
+  rótulos (12 px).
+
+## Color
+Escalas de 10 pasos (0–9). El paso 5 es el color de referencia.
+
+| Escala | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gray | #FFFFFF | #F6F7FE | #EDF0FA | #DCDFEE | #B8BDD1 | #9BA0B7 | #65697C | #515466 | #393C4C | #222432 |
+| sky | #F5FBFF | #E2F3FF | #C5E7FF | #94D3FE | #63B8EF | #2B96D3 | #0073A9 | #035B87 | #004567 | #002F48 |
+| royal | #F8FAFF | #E9F0FF | #D3E2FF | #B2CAFE | #87ACFE | #3A64CE | #2C52B4 | #1D3E99 | #112C7A | #061B5C |
+| red | #FFF8F8 | #FFEBE9 | #FFD6D2 | #FFB5AE | #FF857D | #D74745 | #B73031 | #98171E | #73020E | #4B0006 |
+| orange | #FFF9F5 | #FFECE1 | #FFD8C2 | #FFB98E | #F39253 | #E67A2A | #C76410 | #A65002 | #813C00 | #5E2A00 |
+| yellow | #FFFBF1 | #FEF3D7 | #FBE6B5 | #F8D787 | #F5CC62 | #F0C13E | #BC9202 | #907006 | #6A5101 | #473501 |
+| green | #F2FEF5 | #DFF8E6 | #C1EECF | #96DEAF | #67C58B | #2BA162 | #0C874D | #046D3D | #02502B | #00351A |
+
+### Roles
+| Rol | Token |
+| --- | --- |
+| Fondo | gray 0 |
+| Fondo secundario (sidebar, zonas) | gray 2 |
+| Hover de fila o ítem; cabecera de tabla | gray 1 |
+| Borde general | gray 3 |
+| Borde fuerte, íconos inactivos, placeholder | gray 5 |
+| Texto terciario | gray 6 |
+| Texto secundario | gray 7 |
+| Texto primario | gray 8 |
+| Títulos | gray 9 |
+| Botón primario | fondo sky 6, texto blanco; hover sky 7 |
+| Acento sin texto (foco, indicador, selección) | sky 5 |
+| Interactivos secundarios (tabs, enlaces) | royal 5; hover royal 6 |
+| Selección en un configurador (outline) | sky 5, 2 px |
+| Avatar | fondo royal 5, iniciales blancas |
+| Acción destructiva | fondo red 6, texto blanco |
+| Éxito / advertencia / error / info | green / orange / red / sky: texto paso 7 sobre fondo paso 1 |
+
+### Badges
+7 colores (rojo, naranja, amarillo, verde, azul = sky, azul oscuro = royal, gris = gray)
+× 4 jerarquías. Todas las combinaciones pasan 4,5:1.
+
+| Jerarquía | Fondo | Texto | Borde |
+| --- | --- | --- | --- |
+| Relleno oscuro | paso 7 | blanco | — |
+| Relleno claro | paso 1 | paso 8 | — |
+| Outline | transparente | paso 7 | paso 5, 1 px |
+| Solo texto | transparente | paso 7 | — |
+
+Medidas: 20 px de alto, 6 px de relleno horizontal, radio 4, tipo label.
+
+## Tipografía
+Solo Poppins, 400 y 600. Tracking 0. Sin mayúsculas sostenidas (tampoco en las
+cabeceras de columna). Cifras tabulares en tablas y fechas.
+
+| Rol | Tamaño / interlineado | Peso | Uso |
+| --- | --- | --- | --- |
+| heading.lg | 20 / 28 | 600 | Título de la vista |
+| heading.md | 16 / 24 | 600 | Título de modal y de panel |
+| heading.sm | 14 / 20 | 600 | Título de sección; nombre en una celda |
+| body | 14 / 20 | 400 | Celdas, inputs, botones, menús |
+| label | 12 / 16 | 600 | Cabeceras de columna, rótulos, badges |
+| caption | 12 / 16 | 400 | Ayuda bajo un campo; rótulos de pares dato/valor |
+
+## Espacio y densidad
+- Ritmo: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48. La misma relación lleva siempre el mismo
+  espacio.
+- Controles (botón, input, select, filtro): 32 px de alto.
+- Tabla: cabecera de 36 px; filas de 52 px si una celda tiene dos líneas, 44 px si no.
+- Paneles: relleno de 16 px; separación entre grupos de 24 px. Main: relleno de 24 px.
+
+## Radios
+4 badges y chips · 8 botones, inputs, selects e ítems · 12 paneles, popovers, calendario y
+cards · 16 modales y la hoja.
+
+## Elevación
+Sombras de Tailwind teñidas con gray 9 (alfa), sin tokens en Figma.
+
+| Nivel | Uso | Sombra |
+| --- | --- | --- |
+| 0 | Superficie | ninguna |
+| 1 | Ítem arrastrándose, cards, botón flotante de fila | shadow-sm |
+| 2 | Popover, calendario, menú, select abierto | shadow-md |
+| 3 | Modal | shadow-lg + velo gray 9 al 40 % |
+| Hoja | La interfaz sobre el campo azul | shadow-xl |
+
+## Íconos
+Phosphor, peso Regular. 16 px en controles y 20 px en navegación. Color gray 7; activo, el
+del texto que acompaña.
+
+## Movimiento
+- Lo que traen shadcn/Radix (popover, modal, select), sin cambios.
+- Reordenar: la animación de dnd-kit.
+- Nada animado que no sea parte de la interacción de la pieza.
+- El cursor es el real de Augusto: no se dibuja ningún cursor.
+
+## Componentes compartidos
+Se construyen cuando una pieza los necesita. Estos son los valores de partida.
+
+- **Header de la app:** 56 px, blanco, borde inferior gray 3. A la izquierda, logo
+  ficticio + nombre del producto ("Backoffice" o "Fleet"). A la derecha, la cuenta: avatar
+  "AC", el banco (Banco Norte) y la bandera de su país (Chile).
+- **Sidebar de la app:**
+  - Fondo gray 2. Ancho de 232 px abierto y 56 px cerrado (solo íconos).
+  - Header propio con el nombre del producto y un botón pequeño con flecha para colapsar.
+  - Ítem: 32 px, radio 8, ícono de 20 px. Activo: fondo blanco, texto gray 9 600 e ícono
+    royal 5. Hover: gray 3.
+  - Subítem: sangría de 28 px, sin ícono, body gray 7. Activo: gray 9 600 con una barra
+    royal 5 de 2 px a la izquierda.
+- **Botón:**
+  - Primario: sky 6.
+  - Secundario: blanco con borde gray 3.
+  - Destructivo: red 6.
+  - Todos de 32 px, radio 8 y tipo body.
+- **Botón de filtro:**
+  - 32 px, borde gray 3, radio 8, body gray 8 y caret.
+  - Con valor aplicado: fondo royal 1, borde royal 3, texto royal 7 y el valor resumido.
+- **Popover / menú:** radio 12, shadow-md, ítems de 32 px.
+- **Tabla:**
+  - Cabecera: 36 px, fondo gray 1, label gray 7 y borde inferior gray 3.
+  - Filas: separadas por borde gray 3; hover gray 1.
+  - Celda de dos líneas: principal en heading.sm gray 9, secundaria en body gray 7.
+- **Botón de fila (tres puntos):** 32 × 32, blanco, borde gray 3, radio 8, ícono gray 7 y
+  shadow-sm. Aparece al hover, fijo a la derecha. Nunca primario ni azul.
+- **Ítem de lista reordenable:**
+  - 32 px, radio 8.
+  - Asa de seis puntos en gray 5, visible al hover.
+  - Seleccionado: fondo sky 1, texto gray 9.
+- **Selección en un configurador:** outline sky 5 de 2 px alrededor de la cabecera y las
+  celdas de la columna (o del elemento).
+- **Campos (input, select):** 32 px, borde gray 3, radio 8, body gray 8. Rótulo encima en
+  label gray 7. Foco: anillo sky 5.
+- **Switch:** activo sky 6, inactivo gray 4.
+- **Control segmentado:** contenedor gray 2, radio 8. Segmento activo: blanco, shadow-sm,
+  texto gray 9 600.
+- **Card:** blanca, borde gray 3, radio 12, relleno 16.
+- **Modal:** radio 16, shadow-lg, velo gray 9 al 40 %. Título en heading.md. Acciones
+  abajo a la derecha.

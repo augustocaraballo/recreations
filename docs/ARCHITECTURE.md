@@ -1,0 +1,106 @@
+# Arquitectura
+
+## Alcance
+Prototipos de alta fidelidad para producir piezas visuales (PNG y MP4). Cada pieza es una
+pantalla con **solo** las interacciones que se ven en ella. La regla de oro: no se
+desarrolla nada que no se vea o no se use en una pieza.
+
+### Fuera del alcance (no se construye)
+- Backend, persistencia, `fetch`, login, permisos reales y rutas entre pantallas de la app.
+  El estado vive en memoria y los datos son fixtures tipados.
+- Responsive. Cada pieza vive en un frame fijo; la versión para celular solo existe si su
+  spec la pide.
+- Modo oscuro, temas y marcas de banco en la interfaz interna.
+- Interacciones que la pieza no muestra. Si un botón se ve pero no se usa en el video, se
+  dibuja y no hace nada. Ejemplos: el buscador del panel izquierdo, el menú de tres puntos,
+  la papelera.
+- Componentes "por si acaso" y abstracciones genéricas. Un componente compartido nace
+  cuando una segunda pieza lo necesita.
+- Tests unitarios, Storybook, CI, despliegue y analítica.
+- Figma (code layers u otros): nada lo impide, pero no se diseña para eso.
+
+## Stack
+- **Vite + React + TypeScript estricto.** Sin Next.js: no hay rutas, SEO ni servidor, y
+  Vite arranca al instante.
+- **Tailwind CSS v4** con los tokens de `tokens/recreaciones-primitivos.tokens.json`
+  convertidos a variables CSS en `src/system/tokens.css`. El JSON es la fuente: si cambia,
+  se regenera el CSS.
+- **shadcn/ui** como base de los componentes (se copian a `src/system/ui/` y se re-estilizan
+  con nuestros tokens). Se usa lo que shadcn ya resuelve: estados, foco, popovers, modales.
+
+### Dependencias permitidas
+| Paquete | Para qué |
+| --- | --- |
+| react, react-dom, vite, typescript | La base |
+| tailwindcss v4 y su plugin de Vite | Estilos |
+| Lo que instale `shadcn` por cada componente (Radix, react-day-picker para el calendario, etc.) | Comportamiento de los componentes |
+| @fontsource/poppins | Poppins 400 y 600 servida en local: las capturas no dependen de la red |
+| @phosphor-icons/react | Íconos (Regular) |
+| @dnd-kit/core, @dnd-kit/sortable | Reordenar arrastrando |
+| playwright (dev) | Capturas para revisar y exportar PNG |
+
+Cualquier otra se pide primero.
+
+ffmpeg no es del repo: se instala en la Mac con `brew install ffmpeg`.
+
+## Estructura
+```
+CLAUDE.md
+docs/
+  ARCHITECTURE.md   DESIGN.md   DECISIONS.md   PLAN.md   GLOSSARY.md
+  products/         backoffice.md, fleet.md
+  pieces/           <id>.md, una spec por pieza
+tokens/             recreaciones-primitivos.tokens.json (fuente de los colores)
+src/
+  main.tsx          lee la URL y monta la pieza
+  stage/            Frame (campo azul + hoja), índice de piezas, tecla R, modo grabación
+  system/           tokens.css, ui/ (shadcn re-estilizado), componentes compartidos
+  data/             fixtures tipados (base A2), con claves iguales en los dos idiomas
+  i18n/             es.ts y en.ts: todas las cadenas visibles
+  pieces/<id>/      la pieza: index.tsx y lo que solo ella usa
+scripts/
+  capture.ts        PNG con Playwright
+  encode.sh         MP4 y póster con ffmpeg
+exports/            salida, fuera de git
+```
+
+## Cómo se ve una pieza
+- `npm run dev` y luego `/` muestra el índice con un enlace por pieza y por idioma.
+- `/<id>` es la pieza en español; `/<id>?lang=en`, en inglés.
+- `?rec=1` es el modo grabación: página blanca, solo el frame, sin índice.
+- **Tecla R:** devuelve la pieza a su estado inicial, para repetir tomas.
+- El frame mide 800 px de ancho a 1x. El alto lo fija la spec de cada pieza.
+
+## Exportar
+| Comando | Qué hace | Salida |
+| --- | --- | --- |
+| `npm run shot <id>` | Captura rápida es + en para que Claude revise | `exports/_review/` |
+| `npm run capture <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 2` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
+| `npm run encode <grabación.mov> <id> [--lang en]` | Recorta al frame, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
+
+**Videos.** Augusto graba con su cursor real (macOS, Cmd+Shift+5, seleccionando el frame
+con un margen blanco alrededor). `encode.sh` detecta el frame en el primer cuadro (el
+campo #2A5263 sobre la página blanca del modo grabación), recorta a ese rectángulo y
+exporta con las especificaciones del sitio:
+
+- H.264, 30 fps, sin audio, `yuv420p`, `-movflags +faststart`;
+- 1600 px de ancho, ≤ 150 KB por segundo y ≤ 6 MB;
+- el póster es el último cuadro, en PNG.
+
+**Nombres.** El archivo se llama como el id de la pieza: `<id>.png`, `<id>.mp4`,
+`<id>-poster.png` y, si existe, `<id>-mobile…`. El idioma es la carpeta (`exports/es/`,
+`exports/en/`). Cómo se llama el inglés en el sitio se decide allá.
+
+Los archivos de `exports/` se copian a mano al repo del sitio:
+- imágenes y pósters en `visuals/assets/case-N/`;
+- videos en `public/media/case-N/`.
+
+## Verificación
+- `npm run check` = `tsc --noEmit` + `vite build`. Tiene que pasar antes de cada commit.
+- Claude revisa su captura de `npm run shot` contra la checklist de la spec antes de
+  entregar. Una captura por iteración, no más.
+
+## Git
+- Una sola rama: **main**. Aquí nada se publica, así que no hace falta una rama de trabajo.
+- Un commit por pieza aprobada y uno por cada ronda de correcciones.
+- `exports/` y `node_modules/` van en `.gitignore`.

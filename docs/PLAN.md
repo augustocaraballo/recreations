@@ -1,0 +1,33 @@
+# Plan
+
+El orden está pensado para aprender y corregir pieza por pieza: cada una construye algo
+que reutilizan las siguientes, y cada corrección queda en `DESIGN.md` para las que vienen.
+
+Estados: ⏳ pendiente · 🔨 en curso · 👀 en revisión de Augusto · ✅ aprobada y exportada.
+
+## Fase 0 · Base
+| Paso | Qué | Estado |
+| --- | --- | --- |
+| 0.1 | Scaffold: Vite, TS, Tailwind v4, shadcn, Poppins, Phosphor, dnd-kit | ⏳ |
+| 0.2 | `tokens.css` desde el JSON; `Frame` (campo azul + hoja); índice; `?lang`, `?rec=1` y tecla R | ⏳ |
+| 0.3 | `scripts/capture.ts` y `npm run shot` | ⏳ |
+| 0.4 | `scripts/encode.sh` (se prueba con la primera grabación, en la pieza 17) | ⏳ |
+
+## Fase 1 · Caso 3
+| Orden | Pieza | Tipo | Construye | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | `c3-backoffice-chile` (15) | PNG | Header, sidebar, filtros, popover de fecha, tabla, badges, base A2, i18n | ⏳ |
+| 2 | `c3-panel-de-columna` (16) | PNG | Panel derecho, cards de dato, campos, switch | ⏳ |
+| 3 | `c3-tres-paneles` (17) | MP4 | Panel izquierdo reordenable, outline, primer video | ⏳ |
+| 4 | `c3-estilos-de-etapa` (14) | PNG | Control segmentado, árbol, selector de jerarquía y color | ⏳ |
+| 5 | `c3-pestanas-del-detalle` (18) | MP4 | Cabecera del detalle, pestañas, modal | ⏳ |
+
+## Fase 2 · Caso 1 (Fleet UI)
+Pendiente. Primero se definen las piezas por preguntas y se escribe
+`docs/products/fleet.md`.
+
+## Preguntas abiertas
+- Versión para celular de las recreaciones: se decide después de ver las piezas en el
+  sitio.
+- Proporción de cada pieza en el registro del sitio: sale del alto final del frame.
+- Nombre de los archivos en inglés dentro del sitio: se decide allá.
