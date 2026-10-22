@@ -5,6 +5,14 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-22
+- **En el sitio las piezas se ven a ~704 px (×0,68), no a ~800; la producción no cambia**
+  (1040 px a 1x, mínimo 13 px, export a 1600). El texto de 13 px queda en ~8,8 px y el de
+  14 px en ~9,5 px, y se acepta. Se quita la regla "ningún texto por debajo de 10 px en el
+  sitio". Regla nueva: si el mensaje de una pieza depende de leer un texto de 13–14 px, se
+  encuadra más de cerca y se escala el componente (como la pieza 16, a ×1,5) en vez de
+  mostrar la pantalla completa a ×1. *Porqué: la columna de 704 en `mi-portafolio` mejora
+  la lectura del caso, las piezas se leen como capturas de una interfaz y se revisó en el
+  sitio con la pieza 15.*
 - **Ritmo de video: 1,5 s quieto al inicio, unos 3 s quietos después de la última acción
   y más de 5 s en total.** Reemplaza el de 1 s y 2 s. La pieza 16 se recodificó desde la
   misma toma con `--hold-start 1.5 --end 5.1`: la expansión termina a los 1,6 s de la

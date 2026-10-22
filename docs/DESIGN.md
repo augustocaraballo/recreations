@@ -19,10 +19,14 @@ se registra en `DECISIONS.md`.
   pieza que muestra un componente de cerca, sin la pantalla completa.
 - Ancho de diseño único: **1040 px a 1x** para todas las piezas, para que cada componente
   se vea del mismo tamaño en todas. Se exporta a 1600 px (`deviceScaleFactor` 1600/1040) y
-  en el sitio se ve a ~800 px.
-- **Ningún texto por debajo de 10 px en el sitio**, ya reducido a ~800 px (×0,77). Por eso
-  el texto más chico es de 13 px a 1x (label y caption). La regla aplica al render, no a
-  los valores del catálogo: una opción "12 px" en un select se escribe tal cual.
+  en el sitio se ve a ~704 px (×0,68), el ancho de la columna del caso en desktop.
+- **Ningún texto por debajo de 13 px a 1x** (label y caption). En el sitio queda en
+  ~8,8 px (13 px) y ~9,5 px (14 px), por debajo de 10 px, y se acepta: las piezas se leen
+  como capturas de una interfaz. La regla aplica al render, no a los valores del catálogo:
+  una opción "12 px" en un select se escribe tal cual.
+- **Si el mensaje de una pieza depende de leer un texto de 13–14 px**, se encuadra más de
+  cerca y se escala el componente (como la pieza 16, a ×1,5) en vez de mostrar la
+  pantalla completa a ×1.
 - **Excepción "panorámica" (sin usar todavía):** 1280 px, solo para piezas cuyo mensaje es
   la estructura y no el texto. La pide su spec con el porqué, y lo que haya que leer lo
   dicen el caption o una pieza de detalle a 1040. Las piezas del caso 3 son todas de 1040.
