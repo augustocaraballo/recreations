@@ -104,6 +104,11 @@ Opciones de ritmo, para ajustar una toma sin regrabar:
   hold). Sirve para acortar la pausa final. macOS no graba cuadros mientras la pantalla
   está quieta, así que el script repite el último cuadro hasta completar la duración.
 
+Ritmo por defecto: 1,5 s quieto al inicio, unos 3 s quietos después de la última acción
+y más de 5 s en total, para que el sitio muestre el botón de pausa. Para el `--end`: el
+segundo en que termina la última acción en la grabación (se ve con
+`ffmpeg -i <grabación> -vf freezedetect=n=0.001:d=0.2 -f null -`) más esos ~3 s.
+
 **Color.** La grabación de pantalla de macOS guarda valores más oscuros que los tokens
 (el campo #2A5263 llega como #224554) y los etiqueta con la transferencia BT.709. Chrome
 convierte esa transferencia al mostrar el video, pero ffmpeg no, y el póster sale oscuro.

@@ -5,6 +5,11 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-22
+- **Ritmo de video: 1,5 s quieto al inicio, unos 3 s quietos después de la última acción
+  y más de 5 s en total.** Reemplaza el de 1 s y 2 s. La pieza 16 se recodificó desde la
+  misma toma con `--hold-start 1.5 --end 5.1`: la expansión termina a los 1,6 s de la
+  grabación, quedan 3,5 s quietos y el video dura 6,6 s. *Porqué: con 4 s no da tiempo de
+  leer lo que se abre, y por encima de 5 s el sitio muestra la pausa.*
 - **Flujo de video fijo, en `CLAUDE.md`:** Augusto graba pantalla completa en `?rec=1` y
   recorta en QuickTime; la curva de color vale para todos los videos porque no cambia ni
   el perfil de color ni el equipo; ritmo por defecto de 1 s al inicio y 2 s al final; la
