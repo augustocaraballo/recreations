@@ -5,6 +5,25 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-22
+- **MP4 con transferencia sRGB y póster sin etiquetas de color; salida exacta de 1600 ×
+  1120.** Corrige el porqué de la curva: la grabación no se ve oscura en Chrome, que
+  convierte su transferencia BT.709; se ve oscura en ffmpeg y en el póster. La curva lleva
+  los valores a los tokens y la etiqueta sRGB hace que Chrome los muestre tal cual.
+  *Porqué: en el Mac el póster no se veía del mismo color que el video. En Chrome, con
+  BT.709, el campo del video se veía #305C6F y el del póster #2A5164; ahora, #2A5264 y
+  #2A5164.*
+- **Las opciones de npm van tras `--`**, también en `npm run capture -- <id> --lang en`.
+  `exports/en/c3-backoffice-chile.png` se revisó y está en inglés. *Porqué: sin `--`, npm
+  se queda con `--lang` y el script exporta en español.*
+- **Corrección de color en `encode.sh` con una curva por canal**, calculada con los colores
+  conocidos del frame (campo, hoja, sky 6, gray 3 y los grises 7–9 del texto) y guardada
+  para todos los videos. En `ARCHITECTURE.md`, con cuándo vale y cómo se recalcula
+  (`scripts/calibrate.ts`). *Porqué: macOS oscurece la grabación de pantalla y ninguna
+  conversión estándar lo corrige (P3 → sRGB lo empeora); la curva sale de los colores
+  conocidos del frame.*
+- **`encode.sh`: `--hold-start` y `--end`** para ajustar el ritmo sin regrabar, y las
+  opciones se pasan tras `--` (`npm run encode -- …`). *Porqué: la toma de la pieza 16
+  empezaba sin el segundo quieto y la pausa final duraba ~5 s.*
 - **Variante de Frame "componente suelto"** (en `DESIGN.md`), usada en la pieza 16: el
   panel sin hoja blanca, centrado, con el margen superior y el radio de la hoja solo
   arriba, cortado por abajo, sin borde izquierdo ni sombra. Reemplaza el panel alineado al
@@ -29,6 +48,9 @@ commit. Claude lee solo las 10 entradas más recientes.
   producto real y están en §3 de `products/backoffice.md` y en `DESIGN.md`. Reemplazan
   "sin botón de cerrar" y "el asa en la línea del rótulo Dato". *Porqué: corrección de
   Augusto; así era el producto.*
+- **`encode.sh` se adelanta a la pieza 16**, el primer video. Detecta el frame con una
+  máscara del color del campo y `cropdetect`, y agrega `/opt/homebrew/bin` al PATH. *Porqué:
+  la 16 es ahora el primer video.*
 - **Pieza 16 muestra la columna configurada junto al panel.** *Porqué: el panel solo dejaba
   600 px vacíos y el lado a lado prueba que la columna es un contenedor de datos.*
 - **Pieza 16: panel entero a ×1,2** (CSS `zoom`), anclado al borde derecho de la hoja y a

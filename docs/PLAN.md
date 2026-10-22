@@ -11,7 +11,7 @@ Estados: ⏳ pendiente · 🔨 en curso · 👀 en revisión de Augusto · ✅ a
 | 0.1 | Scaffold: Vite, TS, Tailwind v4, shadcn, Poppins, Phosphor, dnd-kit | ✅ |
 | 0.2 | `tokens.css` desde el JSON; `Frame` (campo azul + hoja); índice; `?lang`, `?rec=1` y tecla R | ✅ |
 | 0.3 | `scripts/capture.ts` y `npm run shot` | ✅ |
-| 0.4 | `scripts/encode.sh` (se prueba con la primera grabación, en la pieza 17) | ⏳ |
+| 0.4 | `scripts/encode.sh` y `scripts/calibrate.ts` (probados con la primera grabación real, de la pieza 16) | ✅ |
 
 ## Fase 1 · Caso 3
 | Orden | Pieza | Tipo | Construye | Estado |

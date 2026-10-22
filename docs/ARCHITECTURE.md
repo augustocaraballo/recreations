@@ -82,8 +82,12 @@ exports/            salida, fuera de git
 | Comando | Qué hace | Salida |
 | --- | --- | --- |
 | `npm run shot <id>` | Captura rápida es + en a 1x para que Claude revise | `exports/_review/` |
-| `npm run capture <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
-| `npm run encode <grabación.mov> <id> [--lang en]` | Recorta al frame, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
+| `npm run capture -- <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
+| `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>]` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
+| `node scripts/calibrate.ts <video>` | Mide los colores de referencia e imprime la curva de color (ver abajo) | consola |
+
+Las opciones que empiezan con `--` van después de un `--` separador
+(`npm run encode -- …`): sin él, npm se las queda y el script no las recibe.
 
 **Videos.** Augusto graba con su cursor real (macOS, Cmd+Shift+5, seleccionando el frame
 con un margen blanco alrededor). `encode.sh` detecta el frame en el primer cuadro (el
@@ -93,6 +97,46 @@ exporta con las especificaciones del sitio:
 - H.264, 30 fps, sin audio, `yuv420p`, `-movflags +faststart`;
 - 1600 px de ancho, ≤ 150 KB por segundo y ≤ 6 MB;
 - el póster es el último cuadro, en PNG.
+
+Opciones de ritmo, para ajustar una toma sin regrabar:
+- `--hold-start <s>`: repite el primer cuadro `<s>` segundos al inicio.
+- `--end <s>`: corta la grabación en el segundo `<s>` (de la grabación, sin contar el
+  hold). Sirve para acortar la pausa final. macOS no graba cuadros mientras la pantalla
+  está quieta, así que el script repite el último cuadro hasta completar la duración.
+
+**Color.** La grabación de pantalla de macOS guarda valores más oscuros que los tokens
+(el campo #2A5263 llega como #224554) y los etiqueta con la transferencia BT.709. Chrome
+convierte esa transferencia al mostrar el video, pero ffmpeg no, y el póster sale oscuro.
+Ninguna conversión estándar de ffmpeg reproduce lo que hace Chrome. Por eso `encode.sh`:
+1. aplica una curva por canal (`CURVES`, con `curves=interp=pchip`) que lleva los valores
+   medidos de colores conocidos del frame a sus tokens: el campo, la hoja, sky 6 del
+   switch, el gray 3 de un divisor y los grises 7, 8 y 9 del texto;
+2. etiqueta el MP4 con la transferencia **sRGB**, para que Chrome muestre esos valores tal
+   cual (con BT.709 los aclara: el campo se veía #305C6F);
+3. escribe el póster **sin etiquetas de color** (ni cICP, ni gAMA, ni cHRM), como los PNG
+   de `capture.ts`: sin etiquetas se lee como sRGB.
+
+Verificado en Chrome 155 (22 oct 2026): el campo se ve #2A5264 en el video y #2A5164 en el
+póster. Los colores planos quedan a ±2 del token; el texto y las líneas finas, a unos
+pocos puntos, por el antialias y el submuestreo de croma.
+
+**Tamaño.** El MP4 y el póster miden exactamente 1600 × (1600 / 1040 × el alto del frame),
+con el alto leído de `frame` en `src/pieces/<id>/index.tsx`: 1600 × 1120 para 728.
+
+- **Vale para** la pantalla y el perfil de color con que se midió: la Mac de Augusto, su
+  pantalla integrada y el perfil por defecto, grabando con Cmd+Shift+5 en Chrome (22 oct
+  2026).
+- **Se recalcula** si cambia la pantalla, el perfil de color, la herramienta de grabación
+  o la versión de macOS, o si un color medido se aleja más de 2 del token:
+  1. Grabar unos segundos de `c3-panel-de-columna?rec=1` tal como abre (cards colapsadas,
+     scroll arriba). Las zonas que mide el script son lugares de ese primer cuadro.
+  2. `node scripts/calibrate.ts <grabación.mov>`: imprime lo medido contra cada token y
+     la línea `CURVES=…`.
+  3. Pegar esa línea en `scripts/encode.sh`, codificar y verificar con
+     `node scripts/calibrate.ts exports/es/c3-panel-de-columna.mp4` (lee los valores del
+     archivo) y, a ojo o con una captura, en Chrome junto al póster.
+  4. Si la hoja no da #FFFFFF tras la compresión, adelantar el punto blanco: el último
+     punto antes de `1.0000/1.0000` pasa a `0.9843/1.0000`, como en la curva actual.
 
 **Nombres.** El archivo se llama como el id de la pieza: `<id>.png`, `<id>.mp4`,
 `<id>-poster.png` y, si existe, `<id>-mobile…`. El idioma es la carpeta (`exports/es/`,

@@ -52,4 +52,4 @@ Ancho de columna, sidebar expandiéndose al hover y cualquier arrastre desde la 
 - [ ] Funciona igual en `?lang=en` (las claves no cambian; las cabeceras sí).
 
 ## Export
-Augusto graba en `?rec=1` (es y en) y luego corre `npm run encode <grabación> c3-tres-paneles [--lang en]`.
+Augusto graba en `?rec=1` (es y en) y luego corre `npm run encode -- <grabación> c3-tres-paneles [--lang en]`.

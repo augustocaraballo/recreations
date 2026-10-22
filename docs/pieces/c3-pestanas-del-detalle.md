@@ -46,4 +46,4 @@ Asas de arrastre, papeleras, el botón de tres puntos, Cancelar y el clic en la 
 - [ ] En inglés: Overview, Tabs, Add tab, Name, Type, API, Risk, Signing, Save, Application details, Legal name.
 
 ## Export
-Augusto graba en `?rec=1` (es y en) y luego corre `npm run encode <grabación> c3-pestanas-del-detalle [--lang en]`.
+Augusto graba en `?rec=1` (es y en) y luego corre `npm run encode -- <grabación> c3-pestanas-del-detalle [--lang en]`.
