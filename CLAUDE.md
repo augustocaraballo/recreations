@@ -43,8 +43,24 @@ Lee solo lo que la tarea necesita. Cada archivo de más gasta tokens.
 5. Cada corrección mía va a `docs/DECISIONS.md` (fecha, qué y porqué). Si es una regla
    general, como "el azul de los botones más claro", actualiza también `DESIGN.md` en el
    mismo commit. Así la pieza siguiente la aplica sin releer la bitácora.
-6. Cuando la apruebe: commit, estado en `docs/PLAN.md` y captura final (`npm run capture`)
-   o, si es video, te aviso cuando haya grabado para correr `npm run encode`.
+6. Cuando la apruebe: commit, estado en `docs/PLAN.md` y captura final
+   (`npm run capture -- <id>` y `npm run capture -- <id> --lang en`) o, si es video, te
+   aviso cuando haya grabado para correr `npm run encode`.
+
+### Si la pieza es video
+- Grabo con Cmd+Shift+5 en Chrome, pantalla completa, en `?rec=1`, y recorto en
+  QuickTime. No cambio nada de color: la curva de `encode.sh` vale para todos los videos.
+- Comando: `npm run encode -- <grabación> <id> [--lang en] [--hold-start s] [--end s]`.
+  Siempre con `--`; sin él, npm se come las opciones. Lo mismo en
+  `npm run capture -- <id> --lang en`.
+- Ritmo por defecto: 1 s quieto al inicio y 2 s de pausa final. Si la toma no los trae,
+  ajústalos con `--hold-start` y `--end`, sin pedirme que regrabe.
+- Verificación obligatoria antes de pasármelo:
+  - campo, hoja y un color de acento medidos **en Chrome** (Playwright con
+    `channel: 'chrome'`), no en Vista Previa ni con ffmpeg, a ±2 del token;
+  - MP4 y póster de 1600 × el alto exacto del frame;
+  - póster sin etiquetas de color.
+- Si algo no cuadra, se corrige el script, no la grabación.
 
 Una pieza por sesión. Al terminar, yo hago `/clear` y la siguiente arranca desde estos
 documentos, no desde la conversación.

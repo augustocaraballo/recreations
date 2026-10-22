@@ -5,6 +5,11 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-22
+- **Flujo de video fijo, en `CLAUDE.md`:** Augusto graba pantalla completa en `?rec=1` y
+  recorta en QuickTime; la curva de color vale para todos los videos porque no cambia ni
+  el perfil de color ni el equipo; ritmo por defecto de 1 s al inicio y 2 s al final; la
+  verificación de color se hace en Chrome. *Porqué: que lo aprendido en la pieza 16 se
+  aplique a los videos siguientes sin depender de la conversación.*
 - **MP4 con transferencia sRGB y póster sin etiquetas de color; salida exacta de 1600 ×
   1120.** Corrige el porqué de la curva: la grabación no se ve oscura en Chrome, que
   convierte su transferencia BT.709; se ve oscura en ffmpeg y en el póster. La curva lleva

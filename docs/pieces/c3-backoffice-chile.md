@@ -36,4 +36,4 @@ Panel lateral, outline de selección, botón de tres puntos, sección Configurac
 - [ ] En inglés: Applications, Applicant, Date created, Stage, Status, "Mar 4–15", "1,284 applications".
 
 ## Export
-`npm run capture c3-backoffice-chile` y `--lang en`.
+`npm run capture -- c3-backoffice-chile` y `npm run capture -- c3-backoffice-chile --lang en`.

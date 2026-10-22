@@ -34,4 +34,4 @@ Estados en el árbol, selección múltiple, conexiones entre etapas ni el modo C
 - [ ] En inglés: Stages & statuses, Setup / Style, Save, Emphasis, Solid · Subtle · Outline · Text only, Underwriting.
 
 ## Export
-`npm run capture c3-estilos-de-etapa` y `--lang en`.
+`npm run capture -- c3-estilos-de-etapa` y `npm run capture -- c3-estilos-de-etapa --lang en`.

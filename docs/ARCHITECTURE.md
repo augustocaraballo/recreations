@@ -89,10 +89,10 @@ exports/            salida, fuera de git
 Las opciones que empiezan con `--` van después de un `--` separador
 (`npm run encode -- …`): sin él, npm se las queda y el script no las recibe.
 
-**Videos.** Augusto graba con su cursor real (macOS, Cmd+Shift+5, seleccionando el frame
-con un margen blanco alrededor). `encode.sh` detecta el frame en el primer cuadro (el
-campo #2A5263 sobre la página blanca del modo grabación), recorta a ese rectángulo y
-exporta con las especificaciones del sitio:
+**Videos.** Augusto graba con su cursor real (macOS, Cmd+Shift+5 en Chrome, pantalla
+completa, en `?rec=1`) y recorta en QuickTime. `encode.sh` detecta el frame en el primer
+cuadro (el campo #2A5263 sobre la página blanca del modo grabación), recorta a ese
+rectángulo y exporta con las especificaciones del sitio:
 
 - H.264, 30 fps, sin audio, `yuv420p`, `-movflags +faststart`;
 - 1600 px de ancho, ≤ 150 KB por segundo y ≤ 6 MB;
@@ -125,7 +125,8 @@ con el alto leído de `frame` en `src/pieces/<id>/index.tsx`: 1600 × 1120 para 
 
 - **Vale para** la pantalla y el perfil de color con que se midió: la Mac de Augusto, su
   pantalla integrada y el perfil por defecto, grabando con Cmd+Shift+5 en Chrome (22 oct
-  2026).
+  2026). Augusto no va a cambiar ni el perfil ni el equipo: la curva vale para todos los
+  videos.
 - **Se recalcula** si cambia la pantalla, el perfil de color, la herramienta de grabación
   o la versión de macOS, o si un color medido se aleja más de 2 del token:
   1. Grabar unos segundos de `c3-panel-de-columna?rec=1` tal como abre (cards colapsadas,
