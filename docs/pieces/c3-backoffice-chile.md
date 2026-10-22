@@ -3,7 +3,7 @@
 **Caso 3** · Imagen fija (PNG) · Producto: `products/backoffice.md` §1, §2 y §6
 
 ## Qué tiene que probar
-El caption del sitio: "Recreación con datos ficticios. El Backoffice de un cliente en Chile, tal como lo usa su ejecutivo. Las columnas y los filtros son los que el PM dejó configurados."
+Caption: "Recreación del Backoffice de un cliente en Chile, tal como lo ve su ejecutivo. Las columnas llevan los nombres del cliente y el filtro de fecha se abre como calendario."
 - Las cabeceras están en el vocabulario del cliente (Solicitante, no `applicantName`).
 - El filtro de fecha, abierto, muestra que cada filtro ya sabe presentarse según su dato (un calendario).
 

@@ -103,3 +103,28 @@ export const requests: Request[] = [
     state: 'finalizada',
   },
 ]
+
+// The Solicitante column as the PM configured it (backoffice.md §3).
+export type FieldColor = 'dark_gray' | 'gray' | 'blue'
+export type FieldSize = 14 | 12
+
+export type ColumnField = {
+  key: keyof Request
+  color: FieldColor
+  size: FieldSize
+}
+
+export type ColumnConfig = {
+  fields: ColumnField[]
+  sortable: boolean
+  pinned: boolean
+}
+
+export const applicantColumn: ColumnConfig = {
+  fields: [
+    { key: 'applicantName', color: 'dark_gray', size: 14 },
+    { key: 'applicantDocument', color: 'gray', size: 14 },
+  ],
+  sortable: true,
+  pinned: false,
+}

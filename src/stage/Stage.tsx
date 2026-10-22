@@ -32,7 +32,7 @@ export function Stage({ piece, rec }: StageProps) {
 
   const Content = piece.default
   const frame = (
-    <Frame height={piece.frame.height}>
+    <Frame height={piece.frame.height} variant={piece.frame.variant}>
       <Content key={take} />
     </Frame>
   )

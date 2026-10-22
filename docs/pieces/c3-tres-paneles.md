@@ -32,6 +32,13 @@ Caption: "Recreación de cómo se configura encima de la propia tabla, y cualqui
    - Pausa de 1 s.
 4. **1,5 s.** Reposo. La tecla R vuelve al estado inicial.
 
+## Panel derecho
+- Es el `ColumnPanel` de la pieza 16. Qué cards empiezan expandidas lo fija el storyboard
+  de esta pieza.
+- En el producto, cerrarlo con la **X** también quita la selección del ítem en el panel
+  izquierdo y el outline de la columna en la tabla (§3). Se construye aquí solo si el
+  storyboard lo usa; en la 16 la X solo se ve.
+
 ## Se dibuja pero no funciona
 Buscador, tab Filtros, botones + y "Añadir columna", papelera, campos del panel derecho.
 

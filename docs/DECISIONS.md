@@ -4,6 +4,56 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-22
+- **Variante de Frame "componente suelto"** (en `DESIGN.md`), usada en la pieza 16: el
+  panel sin hoja blanca, centrado, con el margen superior y el radio de la hoja solo
+  arriba, cortado por abajo, sin borde izquierdo ni sombra. Reemplaza el panel alineado al
+  borde derecho. *Porqué: el blanco de la hoja ancha parecía una pantalla vacía; el
+  componente solo, con el radio y el corte de la hoja, se lee como una parte real de la
+  interfaz.*
+- **Pieza 16: las cards se expanden y colapsan de verdad**, con clic en la cabecera o en el
+  chevron y una transición de altura corta. Es la única interacción de la pieza. Estado
+  inicial: las dos cards colapsadas y el scroll arriba del todo. La cabecera de la card no
+  cambia al expandir. *Porqué: el video muestra que el PM decide la presentación de cada
+  dato, sin enseñar todos los campos a la vez.*
+- **Pieza 16 pasa a ser video (MP4).** *Porqué: un panel largo como imagen rompe el scroll
+  del caso; el video mantiene un alto fijo y lo importante se ve desde el primer segundo.*
+- **Pieza 16: solo el panel, sin la columna Solicitante.** Reemplaza la entrada de la
+  columna junto al panel. *Porqué: si no se recrea la interfaz completa (tabla, filtros),
+  la columna sola no va.*
+- **Pieza 16: frame de 1040 × 728 y panel a ×1,5**, alineado al borde visible del frame
+  (no al de la hoja, que se sale 16 px) y con alto fijo: las secciones hacen scroll por
+  dentro y la cabecera queda fija. *Porqué: así no se corta el relleno derecho y el primer
+  fotograma muestra el título, Nombre visible y la card expandida.*
+- **Panel derecho: botón X, cards colapsables y el asa en la esquina de la card.** Son del
+  producto real y están en §3 de `products/backoffice.md` y en `DESIGN.md`. Reemplazan
+  "sin botón de cerrar" y "el asa en la línea del rótulo Dato". *Porqué: corrección de
+  Augusto; así era el producto.*
+- **Pieza 16 muestra la columna configurada junto al panel.** *Porqué: el panel solo dejaba
+  600 px vacíos y el lado a lado prueba que la columna es un contenedor de datos.*
+- **Pieza 16: panel entero a ×1,2** (CSS `zoom`), anclado al borde derecho de la hoja y a
+  toda su altura. A su izquierda, a la misma escala, la columna Solicitante de la pieza 15
+  (cabecera y 3 filas, con el outline de selección). Frame de 1040 × 1212. *Porqué:
+  Augusto comparó el panel entero a ×1,2 con la sección Datos sola a ×1,5 y eligió ver el
+  panel completo.*
+- **Panel lateral:** fondo blanco, borde izquierdo gray 3, divisores de borde a borde y
+  relleno 16 en cada sección. En `DESIGN.md`. *Porqué: corrección de Augusto en la pieza
+  16; la 17 usa el mismo panel.*
+- **Card de dato:** relleno 16 en los cuatro lados, el asa como ícono pequeño en la línea
+  del rótulo "Dato" y los campos a todo el ancho. En `DESIGN.md`. *Porqué: con el asa
+  como columna aparte, los campos perdían ancho.*
+- **Diseño de la card:** rótulo "Diseño" y debajo dos selects en una fila, Color y
+  Tamaño, cada uno con su rótulo. El color se escribe solo con su nombre, sin punto de
+  color, y el tamaño, como "14 px". El panel no tiene botón de cerrar. *Porqué:
+  decisiones de Augusto al aprobar el plan de la pieza 16.*
+- **La regla de 10 px aplica al render en el sitio, no a los valores del catálogo.** El
+  tamaño "12 px" de la card se queda: es un dato del producto, no texto de la pieza. En
+  `DESIGN.md`. *Porqué: el catálogo describe el producto real.*
+- **Si una clase nueva de Tailwind no se ve en `npm run dev`, se reinicia el servidor.**
+  Con Vite 8, las clases de un archivo creado después de arrancar el servidor no
+  entraron al CSS hasta que se regeneró (el build sí las tenía). *Porqué: así se vio la
+  pieza 16 sin rellenos en la primera revisión.*
+
 ## 2026-10-21
 - **"Backoffice" es nombre de producto:** junto y sin traducir en los dos idiomas, como
   "Fleet". En el texto corrido en inglés, el concepto genérico sí es "back office". En

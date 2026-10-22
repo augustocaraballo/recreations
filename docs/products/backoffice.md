@@ -95,14 +95,24 @@ el panel derecho.
 
 **Panel derecho de una columna** [HECHO]: una sola columna de secciones separadas por
 divisores.
+- **Cabecera:** el título (el nombre visible de la columna) y un botón **X** en la esquina
+  superior derecha. [HECHO] Cerrar el panel también quita la selección del ítem en el panel
+  izquierdo y el outline de la columna en la tabla. [HECHO]
+- Si el panel es más corto que su contenido, las secciones hacen scroll por dentro y la
+  cabecera queda fija.
 1. **Nombre visible** (input). Si está vacío, la cabecera dice "Columna".
 2. **Datos:** una card por dato, reordenables con su asa, y un botón debajo para añadir
-   otra. Cada card tiene:
-   - **Dato**: un select con las claves del modelo.
-   - **Texto si no llega el dato**: un input, por defecto "Sin datos".
-   - **Diseño**: Color (Gris oscuro = gray 8, por defecto · Gris = gray 7 · Azul = royal 7)
-     y Tamaño (14 px por defecto · 12 px). Sin color picker.
-   - Si el dato es la etapa o el estado, la card no lleva Diseño: su estilo es el badge.
+   otra.
+   - Las cards se colapsan y se expanden. [HECHO] Colapsada: una fila con el asa, la clave
+     y un chevron a la derecha. Expandida: la misma fila arriba y los campos debajo.
+   - El asa de 6 puntos va en la esquina superior izquierda de la card: es parte de la
+     card, no del campo Dato. [HECHO]
+   - Campos de la card expandida:
+     - **Dato**: un select con las claves del modelo.
+     - **Texto si no llega el dato**: un input, por defecto "Sin datos".
+     - **Diseño**: Color (Gris oscuro = gray 8, por defecto · Gris = gray 7 · Azul =
+       royal 7) y Tamaño (14 px por defecto · 12 px). Sin color picker.
+     - Si el dato es la etapa o el estado, la card no lleva Diseño: su estilo es el badge.
 3. **Opciones de la columna:** switches de **Permitir ordenar** y **Fijar columna**. No hay
    ancho.
 4. Botón destructivo **"Eliminar columna"**.

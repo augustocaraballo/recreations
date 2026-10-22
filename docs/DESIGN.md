@@ -12,11 +12,17 @@ se registra en `DECISIONS.md`.
   (fondo blanco, radio 16, shadow-xl) que entra con un margen de 32 px arriba y a la
   izquierda y se sale del frame por la derecha y por abajo. Es la vista de trabajo,
   recortada.
+- **Variante "componente suelto"** (`frame.variant = 'loose'`): un solo componente
+  ocupa el lugar de la hoja, con sus mismas reglas. Centrado en horizontal, con el margen
+  superior de 32 px, radio 16 solo arriba y cortado por el borde inferior del frame (sin
+  azul debajo). Sin sombra y sin el borde que lleva dentro de la interfaz. La usa una
+  pieza que muestra un componente de cerca, sin la pantalla completa.
 - Ancho de diseño único: **1040 px a 1x** para todas las piezas, para que cada componente
   se vea del mismo tamaño en todas. Se exporta a 1600 px (`deviceScaleFactor` 1600/1040) y
   en el sitio se ve a ~800 px.
 - **Ningún texto por debajo de 10 px en el sitio**, ya reducido a ~800 px (×0,77). Por eso
-  el texto más chico es de 13 px a 1x (label y caption).
+  el texto más chico es de 13 px a 1x (label y caption). La regla aplica al render, no a
+  los valores del catálogo: una opción "12 px" en un select se escribe tal cual.
 - **Excepción "panorámica" (sin usar todavía):** 1280 px, solo para piezas cuyo mensaje es
   la estructura y no el texto. La pide su spec con el porqué, y lo que haya que leer lo
   dicen el caption o una pieza de detalle a 1040. Las piezas del caso 3 son todas de 1040.
@@ -109,6 +115,7 @@ del texto que acompaña.
 ## Movimiento
 - Lo que traen shadcn/Radix (popover, modal, select), sin cambios.
 - Reordenar: la animación de dnd-kit.
+- Expandir y colapsar una card: transición de altura de 200 ms, ease-out.
 - Nada animado que no sea parte de la interacción de la pieza.
 - El cursor es el real de Augusto: no se dibuja ningún cursor.
 
@@ -153,5 +160,14 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 - **Control segmentado:** contenedor gray 2, radio 8. Segmento activo: blanco, shadow-sm,
   texto gray 9 600.
 - **Card:** blanca, borde gray 3, radio 12, relleno 16.
+- **Card reordenable y colapsable (dato de una columna):** relleno 16 en los cuatro lados.
+  Fila de arriba: asa de 16 px gray 5 en la esquina superior izquierda, la clave en
+  heading.sm gray 9 y un chevron gray 7 a la derecha (abajo si está colapsada, arriba si
+  está expandida). La fila entera es el botón que expande y colapsa, y no cambia al
+  expandir. Expandida, los campos van debajo, a todo el ancho.
+- **Panel lateral (panel derecho):** 320 px, fondo blanco, borde izquierdo gray 3.
+  Cabecera fija con el título en heading.md y un botón X (32 × 32, ícono de 16 px gray 7,
+  hover gray 1) a la derecha. Debajo, secciones con relleno 16 y divisores gray 3 de borde
+  a borde, que hacen scroll si no caben. Títulos de sección en heading.sm.
 - **Modal:** radio 16, shadow-lg, velo gray 9 al 40 %. Título en heading.md. Acciones
   abajo a la derecha.

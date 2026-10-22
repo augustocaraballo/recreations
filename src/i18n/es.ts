@@ -1,4 +1,4 @@
-import type { ProductKey, StageKey, StateKey } from '@/data/backoffice'
+import type { FieldColor, FieldSize, ProductKey, StageKey, StateKey } from '@/data/backoffice'
 
 export const es = {
   stage: {
@@ -56,6 +56,27 @@ export const es = {
         stage: 'Etapa',
         state: 'Estado',
       },
+    },
+    columnPanel: {
+      displayName: 'Nombre visible',
+      dataFields: 'Datos',
+      dataField: 'Dato',
+      addDataField: 'Añadir dato',
+      fallbackText: 'Texto si no llega el dato',
+      noData: 'Sin datos',
+      style: 'Diseño',
+      color: 'Color',
+      size: 'Tamaño',
+      colors: {
+        dark_gray: 'Gris oscuro',
+        gray: 'Gris',
+        blue: 'Azul',
+      } satisfies Record<FieldColor, string>,
+      sizes: { 14: '14 px', 12: '12 px' } satisfies Record<FieldSize, string>,
+      columnOptions: 'Opciones de la columna',
+      sortable: 'Permitir ordenar',
+      pinColumn: 'Fijar columna',
+      deleteColumn: 'Eliminar columna',
     },
   },
 }
