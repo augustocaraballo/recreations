@@ -8,12 +8,11 @@ import {
   type Modifier,
 } from '@dnd-kit/core'
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
-import { DotsSixVerticalIcon, MagnifyingGlassIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
+import { DotsSixVerticalIcon, MagnifyingGlassIcon, TrashIcon } from '@phosphor-icons/react'
 import { listColumnKeys, type ListColumnId } from '@/data/backoffice'
 import { t } from '@/i18n'
 import { cn } from '@/system/lib/utils'
-import { Tab } from '@/system/Tab'
-import { Button } from '@/system/ui/button'
+import { Tab, TabAddButton } from '@/system/Tab'
 import { Input } from '@/system/ui/input'
 
 // The configurator's left panel (backoffice.md §3) on the Columns tab. Only the list
@@ -51,9 +50,7 @@ export function LeftPanel({ order, selected, onReorder, onSelect }: LeftPanelPro
             <Tab label={cf.filters} />
             <Tab label={cf.columns} active />
           </div>
-          <Button variant="secondary" className="mb-1 w-8 px-0">
-            <PlusIcon size={16} className="text-gray-7" />
-          </Button>
+          <TabAddButton />
         </div>
       </div>
       <DndContext

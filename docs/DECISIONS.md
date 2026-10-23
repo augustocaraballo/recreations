@@ -5,6 +5,13 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Ajuste de la pieza 17 (aprobada, sin grabar; manda sobre las entradas de abajo):
+- **El + junto a Filtros / Columnas es el de las pestañas de la 18**: 24 × 24, secundario,
+  centrado en la fila de 40 (8 px sobre la línea), en `TabAddButton` (`src/system/Tab.tsx`).
+  Sigue a la derecha del panel. Regla general en `DESIGN.md`: todo + junto a tabs es este
+  botón. Las capturas de la 18 salieron idénticas tras el cambio. *Porqué: corrección de
+  Augusto.*
+
 Cierre de la pieza 18 (manda sobre las entradas de abajo):
 - **Última actualización en la cabecera de datos**, después de Fecha de creación:
   `updatedAt` 2025-03-14T11:26:52, solo en `a41f-90c2` [RECREACIÓN en §5 y §6, y en el

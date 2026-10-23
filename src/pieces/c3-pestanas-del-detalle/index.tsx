@@ -1,12 +1,11 @@
-import { PlusIcon, TrayIcon } from '@phosphor-icons/react'
+import { TrayIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { requests, type TabApi, type TabType } from '@/data/backoffice'
 import { t } from '@/i18n'
 import { AppHeader } from '@/system/AppHeader'
 import { AppShell } from '@/system/AppShell'
 import { ConfiguratorSidebar } from '@/system/ConfiguratorSidebar'
-import { Tab } from '@/system/Tab'
-import { Button } from '@/system/ui/button'
+import { Tab, TabAddButton } from '@/system/Tab'
 import { DetailHeader } from './DetailHeader'
 import { OverviewCard } from './OverviewCard'
 import { TabsModal } from './TabsModal'
@@ -38,10 +37,7 @@ export default function DetailTabs() {
         {tabs.map((tab, index) => (
           <Tab key={tab.id} label={tab.name} active={index === 0} />
         ))}
-        {/* 24 px, centered in the 40 px row: 8 px of air above the gray line. */}
-        <Button variant="secondary" className="size-6 px-0" onClick={() => setModalOpen(true)}>
-          <PlusIcon size={16} className="text-gray-7" />
-        </Button>
+        <TabAddButton onClick={() => setModalOpen(true)} />
       </div>
       <OverviewCard request={request} className="mt-6" />
       <TabsModal

@@ -174,8 +174,8 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
     aceptado, porque la posición es secundaria a la clave.
   - 6 px entre asa, texto y papelera.
 - **Panel izquierdo del configurador:** header (buscador y tabs) con relleno de 12 px;
-  lista con relleno de 4 px. El botón + junto a los tabs es secundario (con borde), de
-  32 × 32, como "Añadir columna".
+  lista con relleno de 4 px. El botón + junto a los tabs es el de las pestañas (24 × 24),
+  alineado a la derecha del panel.
 - **Selección en un configurador:** outline sky 5 de 2 px alrededor de la cabecera y las
   celdas de la columna (o del elemento).
 - **Campos (input, select):** 32 px, borde gray 3, radio 8, body gray 8. Rótulo encima en
@@ -230,7 +230,8 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 - **Pestañas:** fila con borde inferior gray 3 y 16 px entre pestañas (`Tab`). Pestaña de
   40 px en body gray 7; activa en royal 5 600 con un indicador de 2 px sobre el borde. Un
   + secundario de 24 × 24 a la derecha de la última, centrado en la fila: 8 px de aire
-  sobre la línea.
+  sobre la línea. **Todo + junto a tabs es este botón** (`TabAddButton`), en todas las
+  piezas.
 - **Pares dato/valor:** rótulo en caption gray 7 sobre el valor en body gray 9, a 4 px. En
   una fila, 32 px entre pares; en una grilla, 16 px entre filas y 24 entre columnas.
 - **Cabecera de datos (detalle):** botón volver y, a 12 px, el nombre en heading.lg con el
