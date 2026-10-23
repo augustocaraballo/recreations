@@ -5,6 +5,23 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Videos del caso 3 (manda sobre las entradas de abajo):
+- **Codificados en Chrome a ±2 del token** (campo #2A5264 en video y #2A5164 en póster,
+  hoja #FFFFFF, sky 6 de #177CB7 a #1A7CB8), con pósters sin etiquetas de color y del
+  tamaño exacto del MP4. Ritmo: `--hold-start` y `--end` por toma, con 1,5 s quietos al
+  inicio y ~3 s al final:
+  - 17: es `--hold-start 1.5 --end 8.4`; en `--hold-start 1.15 --end 8.8`.
+  - 14: es `--hold-start 1.5 --end 10.5`; en `--hold-start 1.5 --end 11.8`.
+  - 16 en: `--hold-start 0.35 --end 6.5` (3,5 s al final, como la toma en español).
+  - 18: es `--hold-start 1.5 --end 17.45`; en `--hold-start 0.6 --end 20.25`.
+- **`encode.sh` redondea el alto al par más cercano**, no hacia abajo: la 17 (672 px)
+  salía de 1600 × 1032 y estiraba la imagen; ahora sale de 1600 × 1034, como dice su
+  entrada. Las demás no cambian (860, 840 y 1120 son exactos). En `ARCHITECTURE.md`.
+  *Porqué: si algo no cuadra, se corrige el script.*
+- **Las tomas de la 18 no sirven**: en las dos se ve, bajo el input, el indicador de Bloq
+  Mayús de macOS (~0,3 s en es y ~0,2 s en en). Hay que regrabarlas escribiendo la "R"
+  con Shift. *Porqué: es un elemento del sistema, no de la interfaz.*
+
 - **Muestras de color de 24 × 24** (no 28), con el mismo radio 4 y los mismos anillos.
   *Porqué: corrección de Augusto.*
 

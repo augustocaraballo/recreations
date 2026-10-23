@@ -43,9 +43,10 @@ done
 [ -f "src/pieces/$id/index.tsx" ] || { echo "Unknown piece: $id" >&2; exit 1; }
 command -v ffmpeg > /dev/null || { echo "ffmpeg is missing: brew install ffmpeg" >&2; exit 1; }
 
-# The output keeps the frame's proportion exactly: 1600 × (1600 / 1040 × frame height).
+# The output keeps the frame's proportion: 1600 × (1600 / 1040 × frame height), rounded
+# to the nearest even number (yuv420p needs one): 672 gives 1033.8, so 1034, not 1032.
 frame_h="$(grep -oE 'height: [0-9]+' "src/pieces/$id/index.tsx" | head -1 | grep -oE '[0-9]+')"
-out_h=$((1600 * frame_h / 1040 / 2 * 2))
+out_h=$(((1600 * frame_h + 1040) / 2080 * 2))
 
 out_dir="exports/$lang"
 mp4="$out_dir/$id.mp4"

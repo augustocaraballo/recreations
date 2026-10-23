@@ -17,16 +17,15 @@ Estados: ⏳ pendiente · 🔨 en curso · 👀 en revisión de Augusto · ✅ a
 | Orden | Pieza | Tipo | Construye | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | `c3-backoffice-chile` (15) | PNG | Header, sidebar, filtros, popover de fecha, tabla, badges, base A2, i18n | ✅ |
-| 2 | `c3-panel-de-columna` (16) | MP4 | Panel derecho con scroll, cards colapsables, campos, switch, primer video | ✅ es · falta la toma en inglés |
-| 3 | `c3-tres-paneles` (17) | MP4 | Panel izquierdo reordenable, outline, panel derecho flotante, hoja centrada | Aprobada · falta grabar (es y en) |
-| 4 | `c3-estilos-de-etapa` (14) | MP4 | Control segmentado, árbol, selector de jerarquía y color, `SidePanel` compartido | Aprobada · falta grabar (es y en) |
-| 5 | `c3-pestanas-del-detalle` (18) | MP4 | Cabecera del detalle, `Tab` compartido, Dialog y Select | Aprobada · falta grabar (es y en) |
+| 2 | `c3-panel-de-columna` (16) | MP4 | Panel derecho con scroll, cards colapsables, campos, switch, primer video | ✅ es y en |
+| 3 | `c3-tres-paneles` (17) | MP4 | Panel izquierdo reordenable, outline, panel derecho flotante, hoja centrada | ✅ es y en |
+| 4 | `c3-estilos-de-etapa` (14) | MP4 | Control segmentado, árbol, selector de jerarquía y color, `SidePanel` compartido | ✅ es y en |
+| 5 | `c3-pestanas-del-detalle` (18) | MP4 | Cabecera del detalle, `Tab` compartido, Dialog y Select | Codificada · regrabar (es y en): indicador de Bloq Mayús |
 
 ### Tareas pendientes
 Exportación:
-- Grabar la 17 (es y en).
-- Grabar la 14 (es y en).
-- Grabar la 18 (es y en).
+- Regrabar la 18 (es y en) sin Bloq Mayús: la "R" con Shift. Las tomas del 23 oct
+  muestran el indicador de macOS bajo el input durante ~0,2–0,3 s.
 - Re-exportar la 15 (es y en): frame centrado, badges en peso regular, estilos nuevos de
   §6 y Estado como badge. Antes, revisar con Augusto que "Estado" baje a la segunda línea de filtros.
 

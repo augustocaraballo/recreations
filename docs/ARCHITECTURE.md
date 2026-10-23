@@ -126,7 +126,8 @@ póster. Los colores planos quedan a ±2 del token; el texto y las líneas finas
 pocos puntos, por el antialias y el submuestreo de croma.
 
 **Tamaño.** El MP4 y el póster miden exactamente 1600 × (1600 / 1040 × el alto del frame),
-con el alto leído de `frame` en `src/pieces/<id>/index.tsx`: 1600 × 1120 para 728.
+con el alto leído de `frame` en `src/pieces/<id>/index.tsx` y redondeado al par más
+cercano (yuv420p): 1600 × 1120 para 728 y 1600 × 1034 para 672 (1033,8).
 
 - **Vale para** la pantalla y el perfil de color con que se midió: la Mac de Augusto, su
   pantalla integrada y el perfil por defecto, grabando con Cmd+Shift+5 en Chrome (22 oct
