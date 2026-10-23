@@ -83,7 +83,7 @@ exports/            salida, fuera de git
 | --- | --- | --- |
 | `npm run shot <id>` | Captura rápida es + en a 1x para que Claude revise | `exports/_review/` |
 | `npm run capture -- <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
-| `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>]` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
+| `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]…` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
 | `node scripts/calibrate.ts <video>` | Mide los colores de referencia e imprime la curva de color (ver abajo) | consola |
 
 Las opciones que empiezan con `--` van después de un `--` separador
@@ -103,6 +103,13 @@ Opciones de ritmo, para ajustar una toma sin regrabar:
 - `--end <s>`: corta la grabación en el segundo `<s>` (de la grabación, sin contar el
   hold). Sirve para acortar la pausa final. macOS no graba cuadros mientras la pantalla
   está quieta, así que el script repite el último cuadro hasta completar la duración.
+- `--cut <a>-<b>`: quita los segundos `<a>` a `<b>` de la grabación (sus tiempos, como
+  `--end`) y junta lo que queda. Se repite para varios cortes:
+  `--cut 7.00-8.00 --cut 11.20-12.38`. El último cuadro antes del corte dura hasta el
+  primero después, así que un corte en un tramo quieto no se nota. Conviene cortar donde
+  el cursor está quieto: en medio de un movimiento, el cursor salta. Para encontrar esos
+  tramos, `ffprobe -show_entries frame=pts_time` lista los cuadros; los huecos entre
+  ellos son pantalla quieta.
 
 Ritmo por defecto: 1,5 s quieto al inicio, unos 3 s quietos después de la última acción
 y más de 5 s en total, para que el sitio muestre el botón de pausa. Para el `--end`: el

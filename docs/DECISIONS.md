@@ -5,6 +5,19 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Cierre del caso 3 (manda sobre las entradas de abajo):
+- **Se aceptan las tomas con sus detalles humanos** (el indicador de Bloq Mayús en la 18,
+  el hover al inicio de la 17 y la 14, el cursor que pasa por otros colores en la 14).
+  Reemplaza "las tomas de la 18 no sirven". *Porqué: el cursor real con algún tropiezo se
+  ve más honesto que una animación perfecta.*
+- **18 en baja de 20,9 a 17,7 s** con `--cut`, la opción nueva de `encode.sh` (en
+  `ARCHITECTURE.md` y `CLAUDE.md`): `--hold-start 0.6 --end 20.25 --cut 7.00-8.00 --cut
+  11.20-12.38 --cut 12.96-13.36 --cut 14.16-14.72`. Save cae en el segundo 14,07 y quedan
+  3,07 s quietos con Risk visible. *Porqué: recortar el final dejaba ~0,8 s después de
+  Save. Un solo corte de ~2 s sobre el desplegable dejaba las opciones visibles 0,25 s y
+  el cursor saltaba; los cortes en tramos quietos (dos dentro del desplegable, que sigue
+  ~1 s a la vista con el cursor bajando hasta Risk, y dos pausas sin cambios) no se ven.*
+
 Videos del caso 3 (manda sobre las entradas de abajo):
 - **Codificados en Chrome a ±2 del token** (campo #2A5264 en video y #2A5164 en póster,
   hoja #FFFFFF, sky 6 de #177CB7 a #1A7CB8), con pósters sin etiquetas de color y del

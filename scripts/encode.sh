@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Turns a screen recording of a piece into the site's MP4 and poster.
-#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>]
+#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]…
 #     --hold-start <s>  shows the first frame for <s> extra seconds at the start
 #     --end <s>         cuts the recording at <s> seconds (of the recording, before the hold)
+#     --cut <a>-<b>     removes seconds <a> to <b> of the recording and joins what is left;
+#                       repeatable. Times are the recording's, like --end.
 # Finds the frame (the #2A5263 field on the white page of ?rec=1) in the first frame of
 # the recording, crops to it, corrects the color of macOS recordings, scales to 1600 px
 # wide and encodes with the site's specs: H.264, 30 fps, no audio, yuv420p, faststart,
@@ -19,7 +21,7 @@ set -euo pipefail
 CURVES="r='0.0000/0.0000 0.0745/0.0941 0.1020/0.1333 0.1333/0.1647 0.1882/0.2235 0.2706/0.3176 0.8471/0.8627 0.9843/1.0000 1.0000/1.0000':g='0.0000/0.0000 0.1020/0.1412 0.1882/0.2353 0.2706/0.3255 0.4392/0.4902 0.8667/0.8745 0.9843/1.0000 1.0000/1.0000':b='0.0000/0.0000 0.1294/0.1961 0.2353/0.2980 0.3294/0.3941 0.6784/0.7216 0.9059/0.9333 0.9843/1.0000 1.0000/1.0000'"
 
 usage() {
-  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>]" >&2
+  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]…" >&2
   exit 1
 }
 
@@ -28,6 +30,7 @@ id="${2:-}"
 lang="es"
 hold=0
 end=""
+cuts=()
 [ -n "$input" ] && [ -n "$id" ] || usage
 shift 2
 while [ $# -gt 0 ]; do
@@ -35,6 +38,7 @@ while [ $# -gt 0 ]; do
     --lang) lang="${2:-}"; shift 2 ;;
     --hold-start) hold="${2:-}"; shift 2 ;;
     --end) end="${2:-}"; shift 2 ;;
+    --cut) [[ "${2:-}" =~ ^[0-9.]+-[0-9.]+$ ]] || usage; cuts+=("$2"); shift 2 ;;
     *) usage ;;
   esac
 done
@@ -76,10 +80,27 @@ echo "Frame: $crop (w:h:x:y in recording pixels)"
 #    macOS records no new frames while the screen is still, so the last frame can come
 #    seconds before the end: tpad repeats it, and -t keeps the full length (or --end).
 #    The same tpad repeats the first frame for --hold-start.
+#    Each --cut drops the frames between its two seconds and shifts the later ones back
+#    by its length, before fps=30: the last frame before the cut lasts until the first
+#    one after it, so a cut in a still stretch does not show.
 duration="${end:-$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$input")}"
-total="$(awk -v h="$hold" -v d="$duration" 'BEGIN { print h + d }')"
+cut_filter=""
+removed=0
+if [ ${#cuts[@]} -gt 0 ]; then
+  keep="1"
+  shift_by="0"
+  for cut in "${cuts[@]}"; do
+    a="${cut%-*}"
+    b="${cut#*-}"
+    keep="$keep*not(between(t,$a,$b))"
+    shift_by="$shift_by+gt(T,$b)*($b-$a)"
+    removed="$(awk -v r="$removed" -v a="$a" -v b="$b" 'BEGIN { print r + b - a }')"
+  done
+  cut_filter="select='$keep',setpts='PTS-($shift_by)/TB',"
+fi
+total="$(awk -v h="$hold" -v d="$duration" -v r="$removed" 'BEGIN { print h + d - r }')"
 ffmpeg -v error -y -i "$input" -an -map_metadata -1 -t "$total" \
-  -vf "$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,tpad=start_mode=clone:start_duration=$hold:stop_mode=clone:stop_duration=10,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
+  -vf "$cut_filter$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,tpad=start_mode=clone:start_duration=$hold:stop_mode=clone:stop_duration=10,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
   -c:v libx264 -preset slow -crf 20 -maxrate 1100k -bufsize 2200k \
   -movflags +faststart "$mp4"
 
