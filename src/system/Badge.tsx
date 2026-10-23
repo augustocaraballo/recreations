@@ -4,6 +4,10 @@ import { cn } from '@/system/lib/utils'
 export type BadgeColor = 'red' | 'orange' | 'yellow' | 'green' | 'sky' | 'royal' | 'gray'
 export type BadgeEmphasis = 'solid' | 'subtle' | 'outline' | 'text'
 
+// The order of the pickers; sky is the default color (DESIGN.md › Badges).
+export const badgeColors: BadgeColor[] = ['sky', 'royal', 'gray', 'red', 'orange', 'yellow', 'green']
+export const badgeEmphases: BadgeEmphasis[] = ['solid', 'subtle', 'outline', 'text']
+
 // Full class names written out so Tailwind can find them. See DESIGN.md › Badges.
 const styles: Record<BadgeEmphasis, Record<BadgeColor, string>> = {
   solid: {
@@ -11,7 +15,8 @@ const styles: Record<BadgeEmphasis, Record<BadgeColor, string>> = {
     orange: 'bg-orange-7 text-white',
     yellow: 'bg-yellow-7 text-white',
     green: 'bg-green-7 text-white',
-    sky: 'bg-sky-7 text-white',
+    // Sky 6, the primary button's blue (4.50:1 with white).
+    sky: 'bg-sky-6 text-white',
     royal: 'bg-royal-7 text-white',
     gray: 'bg-gray-7 text-white',
   },
@@ -50,11 +55,16 @@ type BadgeProps = {
   children: ReactNode
 }
 
+// The colors of one style, for anything drawn in it (the badge, a sample of the style).
+export function badgeStyle(color: BadgeColor, emphasis: BadgeEmphasis) {
+  return styles[emphasis][color]
+}
+
 export function Badge({ color, emphasis, children }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex h-5 items-center rounded-badge px-1.5 text-label whitespace-nowrap',
+        'inline-flex h-5 items-center rounded-badge px-2 text-caption whitespace-nowrap',
         styles[emphasis][color],
       )}
     >

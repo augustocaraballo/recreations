@@ -34,8 +34,9 @@ main · (en los configuradores: panel derecho).
   - Ítems: **Solicitudes** y **Reportes**.
   - Debajo, la sección **Configuración** (solo para el PM), con **Listado**, **Detalle**,
     **Etapas y estados** y **Permisos**.
-- [RECREACIÓN] En las piezas del configurador, el sidebar está colapsado (solo íconos). En
-  el producto real se expandía al hover; aquí no se construye porque ninguna pieza lo
+- [RECREACIÓN] En la pieza 17 (tres paneles), el sidebar está colapsado (solo íconos); en la
+  14 (Etapas y estados), abierto. En el producto real se expandía al hover; aquí no se
+  construye porque ninguna pieza lo
   muestra.
 - [RECREACIÓN] Íconos de Configuración en el sidebar (Phosphor): Rows para Listado,
   Article para Detalle, FlowArrow para Etapas y estados y LockKey para Permisos.
@@ -137,13 +138,16 @@ divisores.
   - Un botón primario **Guardar**, que guarda la sección entera.
 - Configuración: no se construye.
 - **Diseño** [HECHO]:
-  - A la izquierda, un árbol de etapas: cada ítem muestra la clave en body gray 7 y el
-    nombre visible en body gray 9. Las subetapas van con sangría.
-  - Al hacer clic en un ítem, se abre el panel derecho, de arriba abajo:
-    - vista previa del badge sobre un fondo gray 1;
+  - Una lista a todo el ancho, hasta el panel derecho: las etapas y después los estados. Cada fila muestra solo la clave y, al final, un círculo "Aa" con su
+    estilo. Las subetapas van con sangría; la etapa que las tiene lleva un chevron a la
+    izquierda que las expande y colapsa.
+  - Sobre cada grupo, un subtítulo: Etapas y Estados.
+  - Al hacer clic en un ítem, entra el panel derecho, bajo la cabecera de la vista y al
+    lado de la lista, que se angosta. Muestra la clave como título y, de arriba abajo:
+    - vista previa del badge sobre un fondo gray 1, de borde a borde del panel;
     - **Jerarquía**: 4 botones, cada uno con un badge de muestra;
     - **Color**: 7 muestras circulares; la elegida lleva un anillo sky 5.
-- [RECREACIÓN] No hay selección múltiple. El árbol muestra solo etapas.
+- [RECREACIÓN] No hay selección múltiple. Los estados no tienen subestados.
 
 ## 5. Detalle (vista del PM)
 Configuración › Detalle. Es la misma pantalla que el ejecutivo ve en una solicitud; lo
@@ -185,14 +189,22 @@ Configuración › Detalle. Es la misma pantalla que el ejecutivo ve en una soli
 **Etapas**
 | Clave | Nombre visible | Tipo | Color | Jerarquía |
 | --- | --- | --- | --- | --- |
-| `registro` | Registro | inicial | gris | outline |
+| `registro` | Registro | inicial | gris | relleno claro |
 | `otp` | OTP | subetapa de Registro | gris | solo texto |
 | `evaluacion` | Evaluación | etapa | amarillo | relleno claro |
 | `oferta` | Oferta | etapa | azul (sky) | relleno claro |
-| `firma` | Firma | etapa | verde | relleno oscuro |
+| `firma` | Firma | etapa | verde | relleno claro |
 
-**Estados:** `activa` Activa · `en_espera` Esperando al cliente · `rechazada` Rechazada ·
-`finalizada` Finalizada.
+**Estados**
+| Clave | Nombre visible | Color | Jerarquía |
+| --- | --- | --- | --- |
+| `activa` | Activa | azul (sky) | relleno claro |
+| `en_espera` | Esperando al cliente | amarillo | relleno claro |
+| `rechazada` | Rechazada | rojo | relleno claro |
+| `finalizada` | Finalizada | verde | relleno claro |
+
+[RECREACIÓN] Los estilos de los estados, y las jerarquías de las etapas: todas en relleno
+claro salvo OTP (gris, solo texto).
 
 **Productos:**
 - `tarjeta_credito`: Tarjeta de crédito

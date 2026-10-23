@@ -1,66 +1,56 @@
-import { CaretDownIcon, CaretUpIcon, DotsSixVerticalIcon, PlusIcon, XIcon } from '@phosphor-icons/react'
+import { CaretDownIcon, CaretUpIcon, DotsSixVerticalIcon, PlusIcon } from '@phosphor-icons/react'
 import { useState, type ReactNode } from 'react'
 import type { ColumnConfig, ColumnField } from '@/data/backoffice'
 import { t } from '@/i18n'
 import { cn } from '@/system/lib/utils'
+import { SidePanel } from '@/system/SidePanel'
 import { Button } from '@/system/ui/button'
 import { Input } from '@/system/ui/input'
 import { Switch } from '@/system/ui/switch'
 
 // The right panel of the List view configurator (backoffice.md §3). Pieces 16 and 17.
 // Nothing in it opens or saves: the selects are drawn closed and the fields are static.
-// The header stays put; the sections scroll below it when the panel is shorter.
 
 type ColumnPanelProps = {
   title: string
   column: ColumnConfig
   // Data field cards that start expanded; the rest start collapsed to one row.
   defaultExpanded: ColumnField['key'][]
+  floating?: boolean
   className?: string
 }
 
-export function ColumnPanel({ title, column, defaultExpanded, className }: ColumnPanelProps) {
+export function ColumnPanel({ title, column, defaultExpanded, floating, className }: ColumnPanelProps) {
   const cp = t.backoffice.columnPanel
 
   return (
-    <aside className={cn('flex w-80 flex-col divide-y divide-gray-3 border-l border-gray-3 bg-white', className)}>
-      <div className="flex shrink-0 items-center justify-between gap-2 py-3 pr-3 pl-4">
-        <h2 className="text-heading-md text-gray-9">{title}</h2>
-        <button
-          type="button"
-          className="grid size-8 place-items-center rounded-sm text-gray-7 outline-none hover:bg-gray-1 focus-visible:ring-2 focus-visible:ring-sky-5"
-        >
-          <XIcon size={16} />
-        </button>
+    <SidePanel title={title} floating={floating} className={className}>
+      <div className="p-4">
+        <Field label={cp.displayName}>
+          <Input defaultValue={title} readOnly />
+        </Field>
       </div>
-      <div className="min-h-0 flex-1 divide-y divide-gray-3 overflow-y-auto">
-        <div className="p-4">
-          <Field label={cp.displayName}>
-            <Input defaultValue={title} readOnly />
-          </Field>
+      <section className="flex flex-col gap-3 p-4">
+        <h3 className="text-heading-sm text-gray-9">{cp.dataFields}</h3>
+        <div className="flex flex-col gap-2">
+          {column.fields.map((field) => (
+            <DataFieldCard key={field.key} field={field} defaultExpanded={defaultExpanded.includes(field.key)} />
+          ))}
         </div>
-        <section className="flex flex-col gap-3 p-4">
-          <h3 className="text-heading-sm text-gray-9">{cp.dataFields}</h3>
-          <div className="flex flex-col gap-2">
-            {column.fields.map((field) => (
-              <DataFieldCard key={field.key} field={field} defaultExpanded={defaultExpanded.includes(field.key)} />
-            ))}
-          </div>
-          <Button variant="secondary" className="self-start">
-            <PlusIcon size={16} className="text-gray-7" />
-            {cp.addDataField}
-          </Button>
-        </section>
-        <section className="flex flex-col gap-3 p-4">
-          <h3 className="text-heading-sm text-gray-9">{cp.columnOptions}</h3>
-          <SwitchRow label={cp.sortable} checked={column.sortable} />
-          <SwitchRow label={cp.pinColumn} checked={column.pinned} />
-        </section>
-        <div className="p-4">
-          <Button variant="destructive">{cp.deleteColumn}</Button>
-        </div>
+        <Button variant="secondary" className="self-start">
+          <PlusIcon size={16} className="text-gray-7" />
+          {cp.addDataField}
+        </Button>
+      </section>
+      <section className="flex flex-col gap-3 p-4">
+        <h3 className="text-heading-sm text-gray-9">{cp.columnOptions}</h3>
+        <SwitchRow label={cp.sortable} checked={column.sortable} />
+        <SwitchRow label={cp.pinColumn} checked={column.pinned} />
+      </section>
+      <div className="p-4">
+        <Button variant="destructive">{cp.deleteColumn}</Button>
       </div>
-    </aside>
+    </SidePanel>
   )
 }
 

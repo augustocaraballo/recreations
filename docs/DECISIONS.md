@@ -5,6 +5,116 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Tercera ronda de la pieza 14 (manda sobre las entradas de abajo):
+- **Sin divisor entre Etapas y Estados**: los separan los subtítulos (16 px sobre
+  Estados). *Porqué: corrección de Augusto.*
+- **La lista lleva 8 px a los lados** y los subtítulos se alinean con el título de la vista
+  (16 px del borde del main). *Porqué: corrección de Augusto.*
+- **Fondo de selección y de hover con radio 8**, el de los ítems de la 17. *Porqué:
+  corrección de Augusto ("un radio pequeño"); el 8 es el de los ítems del sistema.*
+- **"Aa" a 11 px en peso regular**, igual que los badges que representa (no semibold).
+  *Porqué: corrección de Augusto.*
+- **Cabecera de la vista con 12 px arriba y abajo y 16 a los lados.** *Porqué: corrección
+  de Augusto.*
+- **Sidebar abierto en la 14**, como en la 15, con Etapas y estados activo; sigue
+  colapsado en la 17. Nota de §1 actualizada. Con el panel abierto, a la lista le quedan
+  408 px (392 de fila). *Porqué: corrección de Augusto.*
+- **Frame de 1040 × 559** (video de 1600 × 860): la última sección del panel termina a
+  548 px y quedan 11 px antes del corte.
+- Todo lo anterior va en `DESIGN.md` (lista, cabecera y muestra de estilo).
+
+Segunda ronda de la pieza 14 (manda sobre las entradas de abajo):
+- **Pieza 14 a ×1, sin zoom**, con el sidebar, el header de la app, las tipografías y los
+  rellenos de la 17; la lista en body, como las celdas de la tabla. *Porqué: es el mismo
+  software y con zoom parecía otro; el mensaje (el cambio de color y de forma) se ve
+  aunque el texto quede chico a 704.*
+- **Panel derecho igual al de la 17** (radio, borde, sombra y 8 px de margen), pero
+  empieza 8 px bajo la cabecera de la vista y es hermano de la lista. Reemplaza el panel
+  sin radio ni sombra. En `DESIGN.md`. *Porqué: el mismo componente en las dos vistas.*
+- **Sin selección al inicio y sin panel**; al hacer clic en un ítem el panel entra con la
+  animación de la 17 y la lista se angosta a la par: el hueco del panel crece de 0 a
+  336 px en 250 ms, ease-out (`panel-open` en `theme.css`), y el panel va pegado a su
+  borde izquierdo, así que se desliza. Sin animación con `prefers-reduced-motion`.
+- **Las muestras de jerarquía no se escalan**: en la cuadrícula de 2 × 2 caben a 13 px
+  (la más ancha, "Relleno oscuro", mide 111 px en un botón de 139). *Porqué: escalarlas
+  solo bajaría su lectura; queda a decisión de Augusto.*
+- **Subtítulos "Etapas" y "Estados"** (Stages · Statuses, agregados al glosario) en label
+  gray 7, además del divisor. **Chevron en gray 5. Relleno izquierdo de las filas de 12.**
+  En `DESIGN.md`. *Porqué: correcciones de Augusto.*
+- **"Aa" de la muestra de estilo a 10 px**, excepción a la regla de 13 px por ser
+  decorativa. En `DESIGN.md`. *Porqué: corrección de Augusto.*
+- **heading.lg pasa de 20/28 a 18/24**: el título de la vista más pequeño. Cambia también
+  "Solicitudes" en la 15, que se re-exporta. En `DESIGN.md` y `theme.css`. *Porqué:
+  corrección de Augusto, con la misma jerarquía en todas las vistas.*
+- **Registro empieza expandido** (OTP visible desde el primer cuadro).
+- **Estilos de §6 [RECREACIÓN]: todas las etapas y los estados en relleno claro**, con sus
+  colores; OTP sigue en gris + solo texto. Cambian la 15 (Registro y Firma) y la 14. La
+  17 no: muestra claves, no badges. *Porqué: corrección de Augusto.*
+- **Storyboard**: 1,5 s quieto sin selección → clic en OTP (entra el panel) → clic en
+  relleno oscuro (el badge y el círculo se llenan de gris) → clic en royal → ~3 s
+  quieto. Reemplaza los de abajo.
+- **Frame de 1040 × 572** (video de 1600 × 880): la última sección del panel termina a
+  556 px y quedan 16 px antes del corte.
+
+Ronda de correcciones de la pieza 14 (manda sobre las entradas de abajo):
+- **Storyboard nuevo e interactivo**: quieto 1,5 s con Evaluación seleccionada y Registro
+  colapsado → chevron de Registro (aparece OTP) → clic en OTP (el panel muestra otp) →
+  clic en **naranja** → clic en **relleno oscuro** → ~3 s quieto. Primero el color y
+  después la jerarquía. Reemplaza el estado inicial gris + relleno oscuro de Evaluación,
+  que conserva su estilo de §6. *Porqué: desde gris + solo texto, el naranja cambia solo
+  el color de la Aa y del texto (un tono cálido frente al gris, sin choque con ningún otro
+  ítem), y el relleno oscuro después llena el badge: los dos cambios se ven. En el orden
+  anterior, gris + relleno claro desaparecía sobre el fondo gray 1.*
+- **Cabecera de la vista a todo el ancho, con borde inferior gray 3**, y el main sin
+  relleno propio: la cabecera lleva 16. Configuración / Diseño va junto a Guardar, a la
+  derecha. En `DESIGN.md`. *Porqué: corrección de Augusto.*
+- **Lista a todo el ancho y panel al lado, como hermano, no flotando.** Reemplaza el panel
+  16 px bajo la cabecera. En `DESIGN.md`. *Porqué: corrección de Augusto; así era la
+  vista.*
+- **Chevron en las etapas con subetapas**, a la izquierda: a la derecha si está
+  colapsada y hacia abajo si está expandida. *Porqué: corrección de Augusto.*
+- **Estados en la lista**, tras un divisor y sin subestados, con estilos [RECREACIÓN] en
+  §6: activa sky + relleno claro, en_espera amarillo + outline, rechazada rojo + relleno
+  claro, finalizada verde + relleno oscuro. Se quita "estados en el árbol" de "No puede
+  aparecer". *Porqué: corrección de Augusto; los estilos variados muestran las cuatro
+  jerarquías.*
+- **La lista muestra solo la clave, y el título del panel también.** *Porqué: corrección
+  de Augusto; el nombre visible lo muestra el badge.*
+- **Badges en peso regular (caption) y con 8 px de relleno horizontal**, en todas las
+  piezas. Cambia la 15, que ya estaba por re-exportar. En `DESIGN.md`. *Porqué: corrección
+  de Augusto.*
+- **Vista previa de borde a borde del panel**, sin relleno ni radio propios. *Porqué:
+  corrección de Augusto.*
+- **Orden de los colores: sky, royal, gris, rojo, naranja, amarillo y verde; sky es el
+  color por defecto, y el relleno oscuro sky usa sky 6** (#187DB8, 4,50:1 con blanco).
+  En `DESIGN.md`. *Porqué: corrección de Augusto.*
+- **Muestra de estilo "Aa" al final de cada fila**, que cambia en el mismo render que el
+  panel. En `DESIGN.md`. *Porqué: corrección de Augusto.*
+- **Frame de 1040 × 689** (video de 1600 × 1060): la última sección del panel termina a
+  675 px y quedan 14 px antes del corte.
+
+Plan de la pieza 14 (manda sobre las entradas de abajo):
+- **Pieza 14 pasa a video (MP4, ~7 s)**: quieto 1,5 s con Evaluación seleccionada → clic
+  en Relleno claro (~2,5 s) → clic en amarillo (~4 s) → ~3 s quieto. *Porqué: el mensaje
+  son dos clics y su resultado; la imagen fija no los muestra.*
+- **Estado inicial de Evaluación: gris + relleno oscuro** [RECREACIÓN]. El estilo de §6
+  (amarillo + relleno claro) es el final del video. *Porqué: el video termina en el estilo
+  guardado, así que el inicial tenía que ser otro.*
+- **Panel derecho bajo la cabecera de la vista** [RECREACIÓN, en `DESIGN.md`]: 16 px bajo
+  la cabecera, 8 px a la derecha y abajo, para que se vea Guardar. *Porqué: a 8 px del
+  header de la app tapaba Guardar.*
+- **Pieza 14 a ×1,25, frame de 1040 × 741** (video de 1600 × 1140). El texto de 13 px se
+  ve a ~11 px en el sitio y los badges a 16,9 px de alto. *Porqué: a ×1 no se
+  distinguían outline y solo texto; a ×1,5 el árbol y el panel casi se tocaban. El alto es
+  el del panel medido más 15 px de su margen inferior.*
+- **Vista previa sin título; badges de muestra con el nombre de su jerarquía**, en una
+  cuadrícula de 2 × 2 y en el color elegido. *Porqué: decisión de Augusto al aprobar el
+  plan.*
+- **`SidePanel` y `ConfiguratorSidebar` compartidos** (`src/system/`): el contenedor del
+  panel derecho sale de `ColumnPanel` y el sidebar colapsado del configurador de la 17.
+  Las capturas de la 16 y la 17 (es, en y la 17 con el panel abierto) salieron idénticas
+  byte a byte antes y después. *Porqué: la 14 es la segunda pieza que los usa.*
+
 Ronda de correcciones de la pieza 17 (manda sobre las entradas de abajo del mismo día):
 - **La hoja va centrada en todas las piezas con hoja:** 32 px de azul arriba y a los dos
   lados, radio 16 solo arriba, cortada abajo (en `DESIGN.md` y `Frame`). Cambia la pieza

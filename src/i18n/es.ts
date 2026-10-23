@@ -1,4 +1,5 @@
 import type { FieldColor, FieldSize, ProductKey, StageKey, StateKey } from '@/data/backoffice'
+import type { BadgeColor, BadgeEmphasis } from '@/system/Badge'
 
 export const es = {
   stage: {
@@ -87,6 +88,30 @@ export const es = {
       sortable: 'Permitir ordenar',
       pinColumn: 'Fijar columna',
       deleteColumn: 'Eliminar columna',
+    },
+    stagesView: {
+      modes: { setup: 'Configuración', style: 'Diseño' },
+      save: 'Guardar',
+      emphasis: 'Jerarquía',
+      color: 'Color',
+      groups: { stages: 'Etapas', states: 'Estados' },
+      // The sample of a style at the end of each row.
+      styleSample: 'Aa',
+      emphases: {
+        solid: 'Relleno oscuro',
+        subtle: 'Relleno claro',
+        outline: 'Outline',
+        text: 'Solo texto',
+      } satisfies Record<BadgeEmphasis, string>,
+      colors: {
+        red: 'Rojo',
+        orange: 'Naranja',
+        yellow: 'Amarillo',
+        green: 'Verde',
+        sky: 'Azul',
+        royal: 'Azul oscuro',
+        gray: 'Gris',
+      } satisfies Record<BadgeColor, string>,
     },
   },
 }

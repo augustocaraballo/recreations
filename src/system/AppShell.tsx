@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from '@/system/lib/utils'
 
 type AppShellProps = {
   header: ReactNode
@@ -7,11 +8,13 @@ type AppShellProps = {
   // over main and positions itself.
   leftPanel?: ReactNode
   rightPanel?: ReactNode
+  // Replaces main's 24 px padding, for a view that lays out its own edges.
+  mainClassName?: string
   children: ReactNode
 }
 
 // Header on top; below, sidebar and main side by side. Fills the sheet.
-export function AppShell({ header, sidebar, leftPanel, rightPanel, children }: AppShellProps) {
+export function AppShell({ header, sidebar, leftPanel, rightPanel, mainClassName, children }: AppShellProps) {
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       {header}
@@ -20,7 +23,7 @@ export function AppShell({ header, sidebar, leftPanel, rightPanel, children }: A
         {sidebar}
         {leftPanel}
         {/* Clips what doesn't fit, such as a table wider than main. */}
-        <main className="min-w-0 flex-1 overflow-hidden p-6">{children}</main>
+        <main className={cn('min-w-0 flex-1 overflow-hidden p-6', mainClassName)}>{children}</main>
         {rightPanel}
       </div>
     </div>

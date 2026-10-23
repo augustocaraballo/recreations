@@ -6,8 +6,8 @@
 
   /* Type scale: only our roles, no Tailwind defaults. */
   --text-*: initial;
-  --text-heading-lg: 20px;
-  --text-heading-lg--line-height: 28px;
+  --text-heading-lg: 18px;
+  --text-heading-lg--line-height: 24px;
   --text-heading-lg--font-weight: 600;
   --text-heading-md: 16px;
   --text-heading-md--line-height: 24px;
@@ -29,4 +29,13 @@
   --shadow-md: 0 4px 6px -1px rgb(34 36 50 / 0.1), 0 2px 4px -2px rgb(34 36 50 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(34 36 50 / 0.1), 0 4px 6px -4px rgb(34 36 50 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(34 36 50 / 0.1), 0 8px 10px -6px rgb(34 36 50 / 0.1);
+
+  /* A docked right panel opening: its slot grows from 0, so the content beside it
+     narrows while the panel slides in (DESIGN.md › Panel lateral). */
+  --animate-panel-open: panel-open 250ms ease-out;
+  @keyframes panel-open {
+    from {
+      width: 0;
+    }
+  }
 }

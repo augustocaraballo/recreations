@@ -43,6 +43,7 @@ Vocabulario de lending B2B en EE. UU., verificado el 21 oct 2026:
 | Producto | Product |
 | Fecha de creación | Date created |
 | Etapa · Estado | Stage · Status |
+| Etapas · Estados (subtítulos de la lista) | Stages · Statuses |
 | 1.284 solicitudes | 1,284 applications |
 | Aplicar filtros | Apply filters |
 | Últimos 7 días · Últimos 30 días · Este mes | Last 7 days · Last 30 days · This month |

@@ -88,5 +88,29 @@ export const en: Dict = {
       pinColumn: 'Pin column',
       deleteColumn: 'Delete column',
     },
+    stagesView: {
+      modes: { setup: 'Setup', style: 'Style' },
+      save: 'Save',
+      emphasis: 'Emphasis',
+      color: 'Color',
+      groups: { stages: 'Stages', states: 'Statuses' },
+      // The sample of a style at the end of each row.
+      styleSample: 'Aa',
+      emphases: {
+        solid: 'Solid',
+        subtle: 'Subtle',
+        outline: 'Outline',
+        text: 'Text only',
+      },
+      colors: {
+        red: 'Red',
+        orange: 'Orange',
+        yellow: 'Yellow',
+        green: 'Green',
+        sky: 'Blue',
+        royal: 'Dark blue',
+        gray: 'Gray',
+      },
+    },
   },
 }

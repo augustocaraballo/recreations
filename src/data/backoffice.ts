@@ -11,12 +11,23 @@ export type StateKey = (typeof stateKeys)[number]
 export type ProductKey = (typeof productKeys)[number]
 
 export const stageStyles: Record<StageKey, { color: BadgeColor; emphasis: BadgeEmphasis }> = {
-  registro: { color: 'gray', emphasis: 'outline' },
+  registro: { color: 'gray', emphasis: 'subtle' },
   otp: { color: 'gray', emphasis: 'text' },
   evaluacion: { color: 'yellow', emphasis: 'subtle' },
   oferta: { color: 'sky', emphasis: 'subtle' },
-  firma: { color: 'green', emphasis: 'solid' },
+  firma: { color: 'green', emphasis: 'subtle' },
 }
+
+// [RECREACIÓN] Status styles, for the stage styles view (backoffice.md §6).
+export const stateStyles: Record<StateKey, { color: BadgeColor; emphasis: BadgeEmphasis }> = {
+  activa: { color: 'sky', emphasis: 'subtle' },
+  en_espera: { color: 'yellow', emphasis: 'subtle' },
+  rechazada: { color: 'red', emphasis: 'subtle' },
+  finalizada: { color: 'green', emphasis: 'subtle' },
+}
+
+// Substages and the stage they hang from.
+export const stageParents: Partial<Record<StageKey, StageKey>> = { otp: 'registro' }
 
 export type Request = {
   requestId: string

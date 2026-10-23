@@ -23,7 +23,8 @@ se registra en `DECISIONS.md`.
 - **Ningún texto por debajo de 13 px a 1x** (label y caption). En el sitio queda en
   ~8,8 px (13 px) y ~9,5 px (14 px), por debajo de 10 px, y se acepta: las piezas se leen
   como capturas de una interfaz. La regla aplica al render, no a los valores del catálogo:
-  una opción "12 px" en un select se escribe tal cual.
+  una opción "12 px" en un select se escribe tal cual. Excepción: lo decorativo, que no
+  hace falta leer, como la "Aa" de la muestra de estilo (11 px).
 - **Si el mensaje de una pieza depende de leer un texto de 13–14 px**, se encuadra más de
   cerca y se escala el componente (como la pieza 16, a ×1,5) en vez de mostrar la
   pantalla completa a ×1.
@@ -65,17 +66,23 @@ Escalas de 10 pasos (0–9). El paso 5 es el color de referencia.
 | Éxito / advertencia / error / info | green / orange / red / sky: texto paso 7 sobre fondo paso 1 |
 
 ### Badges
-7 colores (rojo, naranja, amarillo, verde, azul = sky, azul oscuro = royal, gris = gray)
-× 4 jerarquías. Todas las combinaciones pasan 4,5:1.
+7 colores × 4 jerarquías. Todas las combinaciones pasan 4,5:1. En los selectores, los
+colores van en este orden: azul (sky), azul oscuro (royal), gris, rojo, naranja, amarillo
+y verde. Sky es el color por defecto.
 
 | Jerarquía | Fondo | Texto | Borde |
 | --- | --- | --- | --- |
-| Relleno oscuro | paso 7 | blanco | — |
+| Relleno oscuro | paso 7 (sky: paso 6, el del botón primario, 4,50:1) | blanco | — |
 | Relleno claro | paso 1 | paso 8 | — |
 | Outline | transparente | paso 7 | paso 5, 1 px |
 | Solo texto | transparente | paso 7 | — |
 
-Medidas: 20 px de alto, 6 px de relleno horizontal, radio 4, tipo label.
+Medidas: 20 px de alto, 8 px de relleno horizontal, radio 4, tipo caption (13/18, peso
+regular).
+
+Muestra de estilo: un círculo de 24 px con "Aa" de 11 px en peso regular, como los badges, centrada, y los colores de su badge
+(relleno oscuro: lleno con Aa blanca; relleno claro: fondo claro con Aa oscura; outline:
+solo borde; solo texto: solo la Aa).
 
 ## Tipografía
 Solo Poppins, 400 y 600. Tracking 0. Sin mayúsculas sostenidas (tampoco en las
@@ -83,12 +90,12 @@ cabeceras de columna). Cifras tabulares en tablas y fechas.
 
 | Rol | Tamaño / interlineado | Peso | Uso |
 | --- | --- | --- | --- |
-| heading.lg | 20 / 28 | 600 | Título de la vista |
+| heading.lg | 18 / 24 | 600 | Título de la vista |
 | heading.md | 16 / 24 | 600 | Título de modal y de panel |
 | heading.sm | 14 / 20 | 600 | Título de sección; nombre en una celda |
 | body | 14 / 20 | 400 | Celdas, inputs, botones, menús |
-| label | 13 / 18 | 600 | Cabeceras de columna, rótulos, badges |
-| caption | 13 / 18 | 400 | Ayuda bajo un campo; rótulos de pares dato/valor |
+| label | 13 / 18 | 600 | Cabeceras de columna, rótulos |
+| caption | 13 / 18 | 400 | Ayuda bajo un campo; rótulos de pares dato/valor; badges |
 
 ## Espacio y densidad
 - Ritmo: 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48. La misma relación lleva siempre el mismo
@@ -182,8 +189,23 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   shadow-lg. **Flota sobre el main** a 8 px del borde de la interfaz (arriba, a la derecha
   y abajo), sin empujarlo: el main no cambia de ancho. Entra deslizándose de derecha a
   izquierda con un leve fundido (desde 50 %), 250 ms, ease-out; con
-  `prefers-reduced-motion`, sin animación. Cabecera fija con el título en heading.md y un botón X (32 × 32, ícono de 16 px gray 7,
+  `prefers-reduced-motion`, sin animación. En una vista con cabecera propia (Etapas y
+  estados), es el mismo panel (radio, borde, sombra y 8 px de margen), pero empieza 8 px
+  bajo esa cabecera y es hermano del contenido: al abrirse, su hueco crece de 0 a 336 px
+  en los mismos 250 ms, así que el contenido se angosta a la par mientras el panel entra
+  deslizándose con el fundido. Cabecera fija con el título en heading.md y un botón X (32 × 32, ícono de 16 px gray 7,
   hover gray 1) a la derecha. Debajo, secciones con relleno 16 y divisores gray 3 de borde
   a borde, que hacen scroll si no caben. Títulos de sección en heading.sm.
+- **Cabecera de la vista (configurador):** a todo el ancho del main, relleno de 12 arriba y
+  abajo y 16 a los lados, y borde
+  inferior gray 3; el main no lleva relleno propio. Título en heading.lg a la izquierda;
+  a la derecha, el control segmentado y el botón primario, a 8 px.
+- **Lista de ítems a todo el ancho (árbol):** la lista lleva 8 px a los lados; filas de
+  32 px en body (como las celdas de la tabla), con relleno 12 a la izquierda y 16 a la
+  derecha y radio 8 (como los ítems de la 17): el fondo sky 1 del seleccionado y el gray 1
+  del hover ocupan toda la fila. Chevron gray 5 de 16 px a la izquierda (derecha si está
+  colapsada, abajo si está expandida), en una columna que reservan todas las filas.
+  Subítems con sangría de 28 px. Cada grupo lleva un subtítulo en label gray 7, alineado
+  con el título de la vista, sin divisor entre grupos.
 - **Modal:** radio 16, shadow-lg, velo gray 9 al 40 %. Título en heading.md. Acciones
   abajo a la derecha.

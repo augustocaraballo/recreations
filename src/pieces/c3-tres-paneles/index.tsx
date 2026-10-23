@@ -1,20 +1,11 @@
-import {
-  ArticleIcon,
-  ChartBarIcon,
-  FilesIcon,
-  FlowArrowIcon,
-  LockKeyIcon,
-  PlusIcon,
-  RowsIcon,
-  TrayIcon,
-} from '@phosphor-icons/react'
+import { PlusIcon, TrayIcon } from '@phosphor-icons/react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { applicantColumn, listColumnIds, listColumnKeys, type ListColumnId } from '@/data/backoffice'
 import { t } from '@/i18n'
 import { AppHeader } from '@/system/AppHeader'
 import { AppShell } from '@/system/AppShell'
-import { AppSidebar } from '@/system/AppSidebar'
 import { ColumnPanel } from '@/system/ColumnPanel'
+import { ConfiguratorSidebar } from '@/system/ConfiguratorSidebar'
 import { FilterButton } from '@/system/FilterButton'
 import { Table, TableCell, TableHead, TableRow, TwoLineCell } from '@/system/Table'
 import { Button } from '@/system/ui/button'
@@ -36,25 +27,7 @@ export default function ThreePanels() {
       header={
         <AppHeader logo={TrayIcon} product={bo.product} initials={t.account.initials} bank={t.account.bank} />
       }
-      sidebar={
-        <AppSidebar
-          title={bo.sidebar.title}
-          activeKey="listView"
-          collapsed
-          groups={[
-            [
-              { key: 'requests', label: bo.sidebar.requests, icon: FilesIcon },
-              { key: 'reports', label: bo.sidebar.reports, icon: ChartBarIcon },
-            ],
-            [
-              { key: 'listView', label: bo.sidebar.listView, icon: RowsIcon },
-              { key: 'detailView', label: bo.sidebar.detailView, icon: ArticleIcon },
-              { key: 'stages', label: bo.sidebar.stages, icon: FlowArrowIcon },
-              { key: 'permissions', label: bo.sidebar.permissions, icon: LockKeyIcon },
-            ],
-          ]}
-        />
-      }
+      sidebar={<ConfiguratorSidebar active="listView" />}
       leftPanel={
         <LeftPanel
           order={order}
@@ -69,7 +42,8 @@ export default function ThreePanels() {
             title={bo.list.columns.applicant}
             column={applicantColumn}
             defaultExpanded={[]}
-            className="absolute top-2 right-2 bottom-2 overflow-hidden rounded-md border shadow-lg ease-out motion-safe:animate-in motion-safe:duration-250 motion-safe:fade-in-50 motion-safe:slide-in-from-right"
+            floating
+            className="absolute top-2 right-2 bottom-2 ease-out motion-safe:animate-in motion-safe:duration-250 motion-safe:fade-in-50 motion-safe:slide-in-from-right"
           />
         )
       }
