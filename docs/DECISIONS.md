@@ -4,6 +4,51 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-23
+Ronda de correcciones de la pieza 17 (manda sobre las entradas de abajo del mismo día):
+- **La hoja va centrada en todas las piezas con hoja:** 32 px de azul arriba y a los dos
+  lados, radio 16 solo arriba, cortada abajo (en `DESIGN.md` y `Frame`). Cambia la pieza
+  15, que hay que re-exportar (es y en): pierde 32 px de ancho, gana el margen azul derecho
+  y "Estado" baja a la segunda línea de filtros, junto a "Aplicar filtros". La 16 usa la
+  variante suelta y no cambia. *Porqué: la hoja que se salía por la derecha cortaba el
+  panel derecho; centrada, con azul a los lados, las piezas con hoja y la variante suelta
+  de la 16 se leen como una serie.*
+- **Panel derecho flotante** [RECREACIÓN en §3]: sobre el main, a 8 px del borde de la
+  interfaz, radio 12, borde gray 3 y shadow-lg. No empuja el main: filtros y "Añadir
+  columna" se quedan quietos detrás. Entra con slide desde la derecha y fundido desde 50 %,
+  250 ms, ease-out (`tw-animate-css`, ya instalado); nada con `prefers-reduced-motion`.
+  *Porqué: como el Sheet de shadcn; el main no salta al abrir el panel.*
+- **Vista previa de la tabla con las claves de los datos, en una sola fila** [HECHO en §3]:
+  `requestId`, `applicantName` / `applicantDocument`, `product`, `stage` y `state`. La
+  última columna absorbe el ancho que sobra, para que el outline de Solicitante quede
+  delante del panel (44 px libres). *Porqué: en la configuración no se ven los datos del
+  ejecutivo, y con claves dos filas serían idénticas.*
+- **Frame de la pieza 17: 1040 × 672** (video de 1600 × 1034). El panel flotante empieza
+  8 px bajo el header y mide 584 px, más que su contenido (571): no hace scroll y "Eliminar
+  columna" se ve entero; el borde del frame corta el final del panel. *Porqué: a 650, con
+  el margen de 8 px, el borde cortaba el botón.*
+- **Panel izquierdo:** header con relleno de 12 px, lista con relleno de 4 px, 6 px entre
+  asa, texto y papelera, y el + junto a los tabs secundario, con borde. Numerales en gray
+  5, con 2,6:1 sobre blanco y 2,3:1 sobre sky 1: Augusto lo acepta bajo 3:1. *Porqué:
+  correcciones de Augusto; en `DESIGN.md` para el próximo panel izquierdo.*
+- **`RequestCell` se deshizo:** las celdas vuelven a la pieza 15, porque la 17 ya no pinta
+  datos. Las capturas de la 15 salieron idénticas byte a byte (es y en) antes del cambio
+  del frame.
+
+- **Pieza 17: frame normal de 1040 × 650 a ×1, panel derecho con las cards colapsadas y
+  la X sin función.** El panel mide 571 px y caben 562: el borde corta solo su relleno
+  inferior. Se queda a ×1 aunque el ítem #2 se vea a ~9,5 px y la cabecera a ~8,8 px en el
+  sitio: el mensaje se lee por el movimiento y la selección, y a ×1,25 la tabla quedaría
+  en ~166 px. Ritmo: 1,5 s quieto al inicio y ~3 s quietos con el panel abierto. *Porqué:
+  aplicar la regla de video vigente y la de legibilidad a 704 px.*
+- **Buscador del panel izquierdo con el placeholder "Buscar" ("Search")** [HECHO en §3].
+  *Porqué: Augusto lo recuerda del producto.*
+- **"Añadir columna" en una fila sobre la tabla, alineado a la derecha del main.**
+  *Porqué: como última cabecera quedaba fuera de la vista, y §3 lo pone "en el header de
+  la tabla".*
+- **Íconos de Configuración en el sidebar: Rows, Article, FlowArrow y LockKey**
+  [RECREACIÓN en §1], separados de Solicitudes y Reportes por un divisor gray 3.
+
 ## 2026-10-22
 - **En el sitio las piezas se ven a ~704 px (×0,68), no a ~800; la producción no cambia**
   (1040 px a 1x, mínimo 13 px, export a 1600). El texto de 13 px queda en ~8,8 px y el de

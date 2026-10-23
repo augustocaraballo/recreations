@@ -16,6 +16,10 @@ export const en: Dict = {
       title: 'Business financing',
       requests: 'Applications',
       reports: 'Reports',
+      listView: 'List view',
+      detailView: 'Detail view',
+      stages: 'Stages & statuses',
+      permissions: 'Permissions',
     },
     stages: {
       registro: 'Sign-up',
@@ -56,6 +60,12 @@ export const en: Dict = {
         stage: 'Stage',
         state: 'Status',
       },
+    },
+    configurator: {
+      search: 'Search',
+      filters: 'Filters',
+      columns: 'Columns',
+      addColumn: 'Add column',
     },
     columnPanel: {
       displayName: 'Display name',

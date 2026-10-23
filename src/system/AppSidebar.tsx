@@ -1,4 +1,5 @@
 import { CaretDoubleLeftIcon, CaretDoubleRightIcon, type Icon } from '@phosphor-icons/react'
+import { Fragment } from 'react'
 import { cn } from '@/system/lib/utils'
 
 export type SidebarItem = {
@@ -9,13 +10,14 @@ export type SidebarItem = {
 
 type AppSidebarProps = {
   title: string
-  items: SidebarItem[]
+  // Groups of items, split by a divider (e.g. the Settings section).
+  groups: SidebarItem[][]
   activeKey: string
   // Closed: 56 px, icons only.
   collapsed?: boolean
 }
 
-export function AppSidebar({ title, items, activeKey, collapsed = false }: AppSidebarProps) {
+export function AppSidebar({ title, groups, activeKey, collapsed = false }: AppSidebarProps) {
   const Toggle = collapsed ? CaretDoubleRightIcon : CaretDoubleLeftIcon
 
   return (
@@ -27,22 +29,27 @@ export function AppSidebar({ title, items, activeKey, collapsed = false }: AppSi
         </button>
       </div>
       <nav className="flex flex-col gap-1">
-        {items.map(({ key, label, icon: ItemIcon }) => {
-          const active = key === activeKey
-          return (
-            <a
-              key={key}
-              className={cn(
-                'flex h-8 items-center gap-2 rounded-sm text-body',
-                collapsed ? 'w-8 justify-center' : 'px-2',
-                active ? 'bg-white font-semibold text-gray-9' : 'text-gray-8 hover:bg-gray-3',
-              )}
-            >
-              <ItemIcon size={20} className={active ? 'text-royal-5' : 'text-gray-7'} />
-              {!collapsed && label}
-            </a>
-          )
-        })}
+        {groups.map((items, index) => (
+          <Fragment key={index}>
+            {index > 0 && <div className="my-1 h-px self-stretch bg-gray-3" />}
+            {items.map(({ key, label, icon: ItemIcon }) => {
+              const active = key === activeKey
+              return (
+                <a
+                  key={key}
+                  className={cn(
+                    'flex h-8 items-center gap-2 rounded-sm text-body',
+                    collapsed ? 'w-8 justify-center' : 'px-2',
+                    active ? 'bg-white font-semibold text-gray-9' : 'text-gray-8 hover:bg-gray-3',
+                  )}
+                >
+                  <ItemIcon size={20} className={active ? 'text-royal-5' : 'text-gray-7'} />
+                  {!collapsed && label}
+                </a>
+              )
+            })}
+          </Fragment>
+        ))}
       </nav>
     </aside>
   )

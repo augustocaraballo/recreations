@@ -104,6 +104,19 @@ export const requests: Request[] = [
   },
 ]
 
+// The List view columns, in their default order, and the data keys each one shows
+// (backoffice.md §3: the left panel lists keys, not display names).
+export const listColumnIds = ['requestId', 'applicant', 'product', 'stage', 'state'] as const
+export type ListColumnId = (typeof listColumnIds)[number]
+
+export const listColumnKeys: Record<ListColumnId, (keyof Request)[]> = {
+  requestId: ['requestId'],
+  applicant: ['applicantName', 'applicantDocument'],
+  product: ['product'],
+  stage: ['stage'],
+  state: ['state'],
+}
+
 // The Solicitante column as the PM configured it (backoffice.md §3).
 export type FieldColor = 'dark_gray' | 'gray' | 'blue'
 export type FieldSize = 14 | 12

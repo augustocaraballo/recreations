@@ -9,9 +9,9 @@ se registra en `DECISIONS.md`.
 
 ## Escenario
 - El frame es el campo azul del sitio, **#2A5263**. Encima, la interfaz es una hoja clara
-  (fondo blanco, radio 16, shadow-xl) que entra con un margen de 32 px arriba y a la
-  izquierda y se sale del frame por la derecha y por abajo. Es la vista de trabajo,
-  recortada.
+  (fondo blanco, radio 16 solo arriba, shadow-xl) **centrada**: 32 px de azul arriba y a
+  los dos lados (976 px de interfaz a 1x), y cortada por el borde inferior del frame. Es la
+  vista de trabajo, recortada, con el mismo lenguaje que la variante "componente suelto".
 - **Variante "componente suelto"** (`frame.variant = 'loose'`): un solo componente
   ocupa el lugar de la hoja, con sus mismas reglas. Centrado en horizontal, con el margen
   superior de 32 px, radio 16 solo arriba y cortado por el borde inferior del frame (sin
@@ -109,6 +109,7 @@ Sombras de Tailwind teñidas con gray 9 (alfa), sin tokens en Figma.
 | 0 | Superficie | ninguna |
 | 1 | Ítem arrastrándose, cards, botón flotante de fila | shadow-sm |
 | 2 | Popover, calendario, menú, select abierto | shadow-md |
+| 2b | Panel derecho flotante | shadow-lg |
 | 3 | Modal | shadow-lg + velo gray 9 al 40 % |
 | Hoja | La interfaz sobre el campo azul | shadow-xl |
 
@@ -120,6 +121,8 @@ del texto que acompaña.
 - Lo que traen shadcn/Radix (popover, modal, select), sin cambios.
 - Reordenar: la animación de dnd-kit.
 - Expandir y colapsar una card: transición de altura de 200 ms, ease-out.
+- Abrir el panel derecho: slide desde la derecha con un leve fundido, 250 ms, ease-out
+  (`tw-animate-css`, como el Sheet de shadcn). Nada con `prefers-reduced-motion`.
 - Nada animado que no sea parte de la interacción de la pieza.
 - El cursor es el real de Augusto: no se dibuja ningún cursor.
 
@@ -156,6 +159,12 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   - 32 px, radio 8.
   - Asa de seis puntos en gray 5, visible al hover.
   - Seleccionado: fondo sky 1, texto gray 9.
+  - Posición (#1, #2…) en gray 5. Da 2,6:1 sobre blanco y 2,3:1 sobre sky 1, bajo 3:1:
+    aceptado, porque la posición es secundaria a la clave.
+  - 6 px entre asa, texto y papelera.
+- **Panel izquierdo del configurador:** header (buscador y tabs) con relleno de 12 px;
+  lista con relleno de 4 px. El botón + junto a los tabs es secundario (con borde), de
+  32 × 32, como "Añadir columna".
 - **Selección en un configurador:** outline sky 5 de 2 px alrededor de la cabecera y las
   celdas de la columna (o del elemento).
 - **Campos (input, select):** 32 px, borde gray 3, radio 8, body gray 8. Rótulo encima en
@@ -169,8 +178,11 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   heading.sm gray 9 y un chevron gray 7 a la derecha (abajo si está colapsada, arriba si
   está expandida). La fila entera es el botón que expande y colapsa, y no cambia al
   expandir. Expandida, los campos van debajo, a todo el ancho.
-- **Panel lateral (panel derecho):** 320 px, fondo blanco, borde izquierdo gray 3.
-  Cabecera fija con el título en heading.md y un botón X (32 × 32, ícono de 16 px gray 7,
+- **Panel lateral (panel derecho):** 320 px, fondo blanco, borde gray 3, radio 12 y
+  shadow-lg. **Flota sobre el main** a 8 px del borde de la interfaz (arriba, a la derecha
+  y abajo), sin empujarlo: el main no cambia de ancho. Entra deslizándose de derecha a
+  izquierda con un leve fundido (desde 50 %), 250 ms, ease-out; con
+  `prefers-reduced-motion`, sin animación. Cabecera fija con el título en heading.md y un botón X (32 × 32, ícono de 16 px gray 7,
   hover gray 1) a la derecha. Debajo, secciones con relleno 16 y divisores gray 3 de borde
   a borde, que hacen scroll si no caben. Títulos de sección en heading.sm.
 - **Modal:** radio 16, shadow-lg, velo gray 9 al 40 %. Título en heading.md. Acciones

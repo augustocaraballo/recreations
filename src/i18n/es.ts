@@ -16,6 +16,10 @@ export const es = {
       title: 'Financiamiento para empresas',
       requests: 'Solicitudes',
       reports: 'Reportes',
+      listView: 'Listado',
+      detailView: 'Detalle',
+      stages: 'Etapas y estados',
+      permissions: 'Permisos',
     },
     stages: {
       registro: 'Registro',
@@ -56,6 +60,12 @@ export const es = {
         stage: 'Etapa',
         state: 'Estado',
       },
+    },
+    configurator: {
+      search: 'Buscar',
+      filters: 'Filtros',
+      columns: 'Columnas',
+      addColumn: 'Añadir columna',
     },
     columnPanel: {
       displayName: 'Nombre visible',

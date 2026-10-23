@@ -37,6 +37,8 @@ main · (en los configuradores: panel derecho).
 - [RECREACIÓN] En las piezas del configurador, el sidebar está colapsado (solo íconos). En
   el producto real se expandía al hover; aquí no se construye porque ninguna pieza lo
   muestra.
+- [RECREACIÓN] Íconos de Configuración en el sidebar (Phosphor): Rows para Listado,
+  Article para Detalle, FlowArrow para Etapas y estados y LockKey para Permisos.
 
 ## 2. Listado de solicitudes (vista del ejecutivo)
 Orden vertical [HECHO]: título "Solicitudes" · fila de filtros · header de la tabla con el
@@ -75,7 +77,8 @@ el panel derecho.
 
 **Panel izquierdo** [HECHO]
 - Ancho de 240 px, fondo blanco y borde derecho gray 3.
-- Header: un buscador, que se ve pero no funciona [RECREACIÓN], y dos tabs: **Filtros** y
+- Header: un buscador con el placeholder **"Buscar"** [HECHO], que se ve pero no funciona
+  [RECREACIÓN], y dos tabs: **Filtros** y
   **Columnas**. Junto a los tabs, un botón **+**.
 - Lista reordenable, como las capas de Figma. Cada ítem muestra **la clave del dato**, no
   el nombre visible.
@@ -89,12 +92,17 @@ el panel derecho.
   derecho.
 
 **Vista previa de la tabla**
-- Cabeceras con los nombres visibles y las dos primeras filas de datos.
+- Cabeceras con los nombres visibles y **una fila con la clave de cada dato**, no los
+  datos del ejecutivo: `requestId`, `applicantName` / `applicantDocument` en Solicitante,
+  `product`, `stage` y `state`. [HECHO]
 - Arriba, la fila de filtros con un **+** al final. En el header de la tabla, el botón
   **"Añadir columna"**.
 
 **Panel derecho de una columna** [HECHO]: una sola columna de secciones separadas por
 divisores.
+- [RECREACIÓN] Flota sobre el main, con radio y 8 px de margen con el borde de la
+  interfaz, y entra deslizándose desde la derecha. No empuja el main: los filtros y
+  "Añadir columna" se quedan quietos detrás.
 - **Cabecera:** el título (el nombre visible de la columna) y un botón **X** en la esquina
   superior derecha. [HECHO] Cerrar el panel también quita la selección del ítem en el panel
   izquierdo y el outline de la columna en la tabla. [HECHO]

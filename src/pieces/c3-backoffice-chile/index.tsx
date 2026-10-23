@@ -27,9 +27,11 @@ export default function BackofficeChile() {
         <AppSidebar
           title={bo.sidebar.title}
           activeKey="requests"
-          items={[
-            { key: 'requests', label: bo.sidebar.requests, icon: FilesIcon },
-            { key: 'reports', label: bo.sidebar.reports, icon: ChartBarIcon },
+          groups={[
+            [
+              { key: 'requests', label: bo.sidebar.requests, icon: FilesIcon },
+              { key: 'reports', label: bo.sidebar.reports, icon: ChartBarIcon },
+            ],
           ]}
         />
       }
