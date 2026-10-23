@@ -73,7 +73,8 @@ export function StylePanel({ itemKey, name, color, emphasis, onColor, onEmphasis
               className={cn(
                 'size-6 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-sky-5',
                 swatches[option],
-                option === color && 'ring-2 ring-sky-5 ring-offset-2',
+                // The same ring on hover, in gray, for the colors not picked.
+                option === color ? 'ring-2 ring-sky-5 ring-offset-2' : 'hover:ring-2 hover:ring-gray-3 hover:ring-offset-2',
               )}
             />
           ))}

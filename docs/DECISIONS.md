@@ -5,6 +5,12 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Ajuste de la pieza 14 (aprobada, sin grabar; manda sobre las entradas de abajo):
+- **Hover en las muestras de color**: el anillo del seleccionado (2 px, separado 2 px), en
+  **gray 3**; el seleccionado sigue en sky 5. En `DESIGN.md` (Selector de color).
+  *Porqué: corrección de Augusto. Se pidió gray 2, pero en una captura a 704 px de ancho
+  (`deviceScaleFactor` 704/1040) no se veía alrededor de Naranja; gray 3 sí.*
+
 Ajuste de la pieza 17 (aprobada, sin grabar; manda sobre las entradas de abajo):
 - **El + junto a Filtros / Columnas es el de las pestañas de la 18**: 24 × 24, secundario,
   centrado en la fila de 40 (8 px sobre la línea), en `TabAddButton` (`src/system/Tab.tsx`).

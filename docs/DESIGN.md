@@ -70,6 +70,10 @@ Escalas de 10 pasos (0–9). El paso 5 es el color de referencia.
 colores van en este orden: azul (sky), azul oscuro (royal), gris, rojo, naranja, amarillo
 y verde. Sky es el color por defecto.
 
+Selector de color: círculos de 24 px a 12 px entre sí. El elegido lleva un anillo sky 5 de
+2 px separado 2 px; los demás, al hover, el mismo anillo en gray 3 (gray 2 no se ve a
+~704 px).
+
 | Jerarquía | Fondo | Texto | Borde |
 | --- | --- | --- | --- |
 | Relleno oscuro | paso 7 (sky: paso 6, el del botón primario, 4,50:1) | blanco | — |
