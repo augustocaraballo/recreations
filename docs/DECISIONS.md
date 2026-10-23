@@ -6,6 +6,10 @@ commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
 Cierre del caso 3 (manda sobre las entradas de abajo):
+- **La 15 se re-exportó con las reglas nuevas** (es y en, 1600 × 1040): hoja centrada,
+  badges en regular con 8 px de relleno, estilos de §6, Estado como badge y en la segunda
+  línea de filtros, y "Esperando al cliente" cortado por el borde. *Porqué: aprobada por
+  Augusto en `_review`.*
 - **Se aceptan las tomas con sus detalles humanos** (el indicador de Bloq Mayús en la 18,
   el hover al inicio de la 17 y la 14, el cursor que pasa por otros colores en la 14).
   Reemplaza "las tomas de la 18 no sirven". *Porqué: el cursor real con algún tropiezo se
