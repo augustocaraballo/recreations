@@ -12,6 +12,7 @@ import { DotsSixVerticalIcon, MagnifyingGlassIcon, PlusIcon, TrashIcon } from '@
 import { listColumnKeys, type ListColumnId } from '@/data/backoffice'
 import { t } from '@/i18n'
 import { cn } from '@/system/lib/utils'
+import { Tab } from '@/system/Tab'
 import { Button } from '@/system/ui/button'
 import { Input } from '@/system/ui/input'
 
@@ -76,19 +77,6 @@ export function LeftPanel({ order, selected, onReorder, onSelect }: LeftPanelPro
         </SortableContext>
       </DndContext>
     </aside>
-  )
-}
-
-function Tab({ label, active = false }: { label: string; active?: boolean }) {
-  return (
-    <button
-      className={cn(
-        '-mb-px h-10 border-b-2 text-body',
-        active ? 'border-royal-5 font-semibold text-royal-5' : 'border-transparent text-gray-7 hover:text-royal-6',
-      )}
-    >
-      {label}
-    </button>
   )
 }
 

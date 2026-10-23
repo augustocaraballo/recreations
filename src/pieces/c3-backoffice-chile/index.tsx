@@ -1,6 +1,6 @@
 import { ChartBarIcon, FilesIcon, TrayIcon } from '@phosphor-icons/react'
 import { enUS, es } from 'react-day-picker/locale'
-import { requests, stageStyles } from '@/data/backoffice'
+import { requests, stageStyles, stateStyles } from '@/data/backoffice'
 import { lang, t } from '@/i18n'
 import { AppHeader } from '@/system/AppHeader'
 import { AppShell } from '@/system/AppShell'
@@ -74,7 +74,8 @@ export default function BackofficeChile() {
         <tbody>
           {requests.slice(0, 5).map((request) => {
             const [first, ...rest] = request.product
-            const style = stageStyles[request.stage]
+            const stage = stageStyles[request.stage]
+            const state = stateStyles[request.state]
             return (
               <TableRow key={request.requestId} twoLine>
                 <TableCell>{request.requestId}</TableCell>
@@ -86,11 +87,15 @@ export default function BackofficeChile() {
                   {rest.length > 0 && ` +${rest.length}`}
                 </TableCell>
                 <TableCell>
-                  <Badge color={style.color} emphasis={style.emphasis}>
+                  <Badge color={stage.color} emphasis={stage.emphasis}>
                     {bo.stages[request.stage]}
                   </Badge>
                 </TableCell>
-                <TableCell>{bo.states[request.state]}</TableCell>
+                <TableCell>
+                  <Badge color={state.color} emphasis={state.emphasis}>
+                    {bo.states[request.state]}
+                  </Badge>
+                </TableCell>
               </TableRow>
             )
           })}

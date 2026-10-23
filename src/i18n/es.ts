@@ -1,4 +1,4 @@
-import type { FieldColor, FieldSize, ProductKey, StageKey, StateKey } from '@/data/backoffice'
+import type { FieldColor, FieldSize, ProductKey, StageKey, StateKey, TabApi, TabType } from '@/data/backoffice'
 import type { BadgeColor, BadgeEmphasis } from '@/system/Badge'
 
 export const es = {
@@ -112,6 +112,34 @@ export const es = {
         royal: 'Azul oscuro',
         gray: 'Gris',
       } satisfies Record<BadgeColor, string>,
+    },
+    detail: {
+      fields: {
+        requestId: 'N° de solicitud',
+        stage: 'Etapa',
+        state: 'Estado',
+        createdAt: 'Fecha de creación',
+        updatedAt: 'Última actualización',
+        legalName: 'Razón social',
+        document: 'RUT',
+        product: 'Producto',
+      },
+      overview: 'Información general',
+      applicationDetails: 'Datos de la solicitud',
+      tabsModal: {
+        title: 'Pestañas',
+        addTab: 'Añadir pestaña',
+        name: 'Nombre',
+        type: 'Tipo',
+        api: 'API',
+        notSet: 'Sin seleccionar',
+        // [RECREACIÓN] Help under the API select (backoffice.md §5).
+        apiHelp: 'La pestaña muestra la vista que entrega esta API.',
+        types: { custom: 'Custom', api: 'API' } satisfies Record<TabType, string>,
+        apis: { riesgo: 'Riesgo', firma: 'Firma' } satisfies Record<TabApi, string>,
+        cancel: 'Cancelar',
+        save: 'Guardar',
+      },
     },
   },
 }

@@ -35,7 +35,7 @@ main · (en los configuradores: panel derecho).
   - Debajo, la sección **Configuración** (solo para el PM), con **Listado**, **Detalle**,
     **Etapas y estados** y **Permisos**.
 - [RECREACIÓN] En la pieza 17 (tres paneles), el sidebar está colapsado (solo íconos); en la
-  14 (Etapas y estados), abierto. En el producto real se expandía al hover; aquí no se
+  14 (Etapas y estados) y la 18 (Detalle), abierto. En el producto real se expandía al hover; aquí no se
   construye porque ninguna pieza lo
   muestra.
 - [RECREACIÓN] Íconos de Configuración en el sidebar (Phosphor): Rows para Listado,
@@ -69,7 +69,7 @@ total · tabla.
 - Al hover, el botón de tres puntos a la derecha. Abre un menú de acciones, que no se
   construye.
 - Columnas: **N° de solicitud** · **Solicitante** (nombre + RUT, en dos líneas) ·
-  **Producto** · **Etapa** (badge) · **Estado** (texto).
+  **Producto** · **Etapa** (badge) · **Estado** (badge, con los estilos de §6).
 - Producto con varios valores: el primero y un contador, "Leasing +2".
 
 ## 3. Configurador de Listado (vista del PM)
@@ -159,7 +159,8 @@ Configuración › Detalle. Es la misma pantalla que el ejecutivo ve en una soli
   - etapa (badge);
   - estado;
   - fecha de creación;
-  - el botón de tres puntos.
+  - [RECREACIÓN] fecha de última actualización;
+  - el botón de acciones (tres puntos verticales).
 - **Pestañas** [HECHO]: siempre hay una activa, "Información general". A su derecha, el
   botón **+**.
 - **Vista previa de "Información general":**
@@ -168,10 +169,12 @@ Configuración › Detalle. Es la misma pantalla que el ejecutivo ve en una soli
   - Los rótulos van en caption gray 7 y los valores en body gray 9, con 16 px entre filas.
 - **Modal de pestañas** [HECHO]:
   - Título en heading.md y el botón **"Añadir pestaña"** arriba de la lista.
-  - Cada pestaña es una fila editable: asa de arrastre, input del nombre, select de
-    **Tipo** (Custom / API) y una papelera al final.
-  - Si el tipo es API, aparece un select **API** con las disponibles: **Riesgo** y
-    **Firma**.
+  - Cada pestaña es una card con una fila editable: asa de arrastre, input del nombre,
+    select de **Tipo** (Custom / API) y una papelera al final.
+  - Si el tipo es API, aparece dentro de la card un select **API** con las disponibles:
+    **Riesgo** y **Firma**.
+  - [RECREACIÓN] Bajo el select API, la ayuda "La pestaña muestra la vista que entrega
+    esta API."
   - Abajo, los botones **Cancelar** y **Guardar**.
 - Al guardar, la pestaña nueva aparece a la derecha de las existentes. La pestaña activa
   no cambia.
@@ -218,6 +221,8 @@ claro salvo OTP (gris, solo texto).
 - `applicantDocument`
 - `product` (lista)
 - `createdAt`
+- `updatedAt` [RECREACIÓN]: solo `a41f-90c2`, la solicitud del detalle, con
+  `2025-03-14 11:26:52`. Se muestra en la cabecera de datos como "Última actualización".
 - `stage`
 - `state`
 

@@ -124,6 +124,10 @@ Sombras de Tailwind teñidas con gray 9 (alfa), sin tokens en Figma.
 Phosphor, peso Regular. 16 px en controles y 20 px en navegación. Color gray 7; activo, el
 del texto que acompaña.
 
+- El botón de acciones (menú de una fila, de una cabecera, de cualquier objeto) usa **tres
+  puntos verticales** (`DotsThreeVertical`), en todas las interfaces de todos los casos.
+- Volver: flecha a la izquierda (`ArrowLeft`) en un botón secundario de 32 × 32.
+
 ## Movimiento
 - Lo que traen shadcn/Radix (popover, modal, select), sin cambios.
 - Reordenar: la animación de dnd-kit.
@@ -160,7 +164,7 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   - Cabecera: 36 px, fondo gray 1, label gray 7 y borde inferior gray 3.
   - Filas: separadas por borde gray 3; hover gray 1.
   - Celda de dos líneas: principal en heading.sm gray 9, secundaria en body gray 7.
-- **Botón de fila (tres puntos):** 32 × 32, blanco, borde gray 3, radio 8, ícono gray 7 y
+- **Botón de fila (tres puntos verticales):** 32 × 32, blanco, borde gray 3, radio 8, ícono gray 7 y
   shadow-sm. Aparece al hover, fijo a la derecha. Nunca primario ni azul.
 - **Ítem de lista reordenable:**
   - 32 px, radio 8.
@@ -175,7 +179,8 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 - **Selección en un configurador:** outline sky 5 de 2 px alrededor de la cabecera y las
   celdas de la columna (o del elemento).
 - **Campos (input, select):** 32 px, borde gray 3, radio 8, body gray 8. Rótulo encima en
-  label gray 7. Foco: anillo sky 5.
+  label gray 7. Foco: anillo sky 5, solo con teclado (`focus-visible`): elegir con el mouse
+  no deja el campo marcado.
 - **Switch:** activo sky 6, inactivo gray 4.
 - **Control segmentado:** contenedor gray 2, radio 8. Segmento activo: blanco, shadow-sm,
   texto gray 9 600.
@@ -207,5 +212,27 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   colapsada, abajo si está expandida), en una columna que reservan todas las filas.
   Subítems con sangría de 28 px. Cada grupo lleva un subtítulo en label gray 7, alineado
   con el título de la vista, sin divisor entre grupos.
-- **Modal:** radio 16, shadow-lg, velo gray 9 al 40 %. Título en heading.md. Acciones
-  abajo a la derecha.
+- **Modal:** radio 16, shadow-lg, velo gray 9 al 40 % sobre la hoja (no sobre el campo
+  azul). 48 px bajo el borde superior de la hoja y centrado en horizontal: crece hacia
+  abajo sin saltar y cae en píxeles enteros.
+  - Cabecera fija con borde inferior gray 3 (12 arriba y abajo, 24 a la izquierda y 12 a
+    la derecha): título en heading.md, una acción del contenido (como "Añadir pestaña") y
+    la X en la esquina (32 × 32, ícono de 16 px gray 7, hover gray 1, como el panel).
+  - Body con relleno 24 que hace scroll si no cabe. Acciones abajo a la derecha, a 8 px,
+    con 24 de relleno.
+  - Abre y cierra con fundido y escala leve (`zoom-in-95`, 200 ms, como el Dialog de
+    shadcn), sin retraso; nada con `prefers-reduced-motion`. No mueve el foco al abrir ni
+    lo devuelve al cerrar, para que no aparezca un anillo en la toma.
+- **Card de un ítem editable (modal):** card de radio 12, borde gray 3 y relleno 16, con
+  8 px entre cards. Arriba, la fila: asa gray 5, campos y papelera. Un bloque hijo, si
+  hay, va 12 px debajo, alineado con el primer campo: fondo gray 1, radio 8, relleno 12,
+  rótulo en label gray 7, el campo y una ayuda en caption gray 7, a 4 px.
+- **Pestañas:** fila con borde inferior gray 3 y 16 px entre pestañas (`Tab`). Pestaña de
+  40 px en body gray 7; activa en royal 5 600 con un indicador de 2 px sobre el borde. Un
+  + secundario de 24 × 24 a la derecha de la última, centrado en la fila: 8 px de aire
+  sobre la línea.
+- **Pares dato/valor:** rótulo en caption gray 7 sobre el valor en body gray 9, a 4 px. En
+  una fila, 32 px entre pares; en una grilla, 16 px entre filas y 24 entre columnas.
+- **Cabecera de datos (detalle):** botón volver y, a 12 px, el nombre en heading.lg con el
+  RUT debajo en body gray 7; 16 px debajo, los pares en una fila, alineados con el botón
+  volver; el botón de acciones (secundario, 32 × 32) a la derecha. 24 px hasta las pestañas y 24 de las pestañas al contenido.

@@ -42,6 +42,7 @@ Vocabulario de lending B2B en EE. UU., verificado el 21 oct 2026:
 | Solicitante (columna) · Empresa (filtro) | Applicant · Business |
 | Producto | Product |
 | Fecha de creación | Date created |
+| Última actualización | Last updated |
 | Etapa · Estado | Stage · Status |
 | Etapas · Estados (subtítulos de la lista) | Stages · Statuses |
 | 1.284 solicitudes | 1,284 applications |
@@ -75,3 +76,4 @@ Vocabulario de lending B2B en EE. UU., verificado el 21 oct 2026:
 | Custom | Custom |
 | Datos de la solicitud | Application details |
 | Razón social | Legal name |
+| La pestaña muestra la vista que entrega esta API. | The tab shows the view this API provides. |

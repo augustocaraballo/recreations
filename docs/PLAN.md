@@ -20,14 +20,15 @@ Estados: ⏳ pendiente · 🔨 en curso · 👀 en revisión de Augusto · ✅ a
 | 2 | `c3-panel-de-columna` (16) | MP4 | Panel derecho con scroll, cards colapsables, campos, switch, primer video | ✅ es · falta la toma en inglés |
 | 3 | `c3-tres-paneles` (17) | MP4 | Panel izquierdo reordenable, outline, panel derecho flotante, hoja centrada | Aprobada · falta grabar (es y en) |
 | 4 | `c3-estilos-de-etapa` (14) | MP4 | Control segmentado, árbol, selector de jerarquía y color, `SidePanel` compartido | Aprobada · falta grabar (es y en) |
-| 5 | `c3-pestanas-del-detalle` (18) | MP4 | Cabecera del detalle, pestañas, modal | ⏳ |
+| 5 | `c3-pestanas-del-detalle` (18) | MP4 | Cabecera del detalle, `Tab` compartido, Dialog y Select | Aprobada · falta grabar (es y en) |
 
 ### Tareas pendientes
 Exportación:
 - Grabar la 17 (es y en).
 - Grabar la 14 (es y en).
-- Re-exportar la 15 (es y en): frame centrado, badges en peso regular y estilos nuevos de
-  §6. Antes, revisar con Augusto que "Estado" baje a la segunda línea de filtros.
+- Grabar la 18 (es y en).
+- Re-exportar la 15 (es y en): frame centrado, badges en peso regular, estilos nuevos de
+  §6 y Estado como badge. Antes, revisar con Augusto que "Estado" baje a la segunda línea de filtros.
 
 ## Fase 2 · Caso 1 (Fleet UI)
 Pendiente. Primero se definen las piezas por preguntas y se escribe

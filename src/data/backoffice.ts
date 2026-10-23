@@ -18,7 +18,7 @@ export const stageStyles: Record<StageKey, { color: BadgeColor; emphasis: BadgeE
   firma: { color: 'green', emphasis: 'subtle' },
 }
 
-// [RECREACIÓN] Status styles, for the stage styles view (backoffice.md §6).
+// [RECREACIÓN] Status styles (backoffice.md §6), wherever a status shows as a badge.
 export const stateStyles: Record<StateKey, { color: BadgeColor; emphasis: BadgeEmphasis }> = {
   activa: { color: 'sky', emphasis: 'subtle' },
   en_espera: { color: 'yellow', emphasis: 'subtle' },
@@ -35,6 +35,8 @@ export type Request = {
   applicantDocument: string
   product: ProductKey[]
   createdAt: string
+  // [RECREACIÓN] Only the request shown in the detail has it (backoffice.md §6).
+  updatedAt?: string
   stage: StageKey
   state: StateKey
 }
@@ -65,6 +67,7 @@ export const requests: Request[] = [
     applicantDocument: '76.482.193-9',
     product: ['capital_trabajo'],
     createdAt: '2025-03-12T09:41:07',
+    updatedAt: '2025-03-14T11:26:52',
     stage: 'evaluacion',
     state: 'activa',
   },
@@ -152,3 +155,9 @@ export const applicantColumn: ColumnConfig = {
   sortable: true,
   pinned: false,
 }
+
+// Detail tabs (backoffice.md §5). A Custom tab has its own layout; an API tab shows
+// the data of one of the available APIs.
+export type TabType = 'custom' | 'api'
+export type TabApi = 'riesgo' | 'firma'
+export const tabApis: TabApi[] = ['riesgo', 'firma']

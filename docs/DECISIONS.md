@@ -5,6 +5,68 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Cierre de la pieza 18 (manda sobre las entradas de abajo):
+- **Última actualización en la cabecera de datos**, después de Fecha de creación:
+  `updatedAt` 2025-03-14T11:26:52, solo en `a41f-90c2` [RECREACIÓN en §5 y §6, y en el
+  glosario: Last updated]. *Porqué: corrección de Augusto; la base A2 no tenía el dato y
+  Augusto aprobó el valor propuesto.*
+- **Modal anclado arriba, frame de 1040 × 546 y rótulos Nombre · Tipo sobre las cards**:
+  aprobados.
+
+Primera ronda de correcciones de la pieza 18 (manda sobre las entradas de abajo):
+- **Botón de acciones con tres puntos verticales**, en todas las interfaces de todos los
+  casos. En `DESIGN.md` (Íconos y botón de fila). *Porqué: corrección de Augusto.*
+- **Botón volver** (secundario, flecha a la izquierda) a la izquierda del nombre y el RUT,
+  sin función. En `DESIGN.md`. *Porqué: corrección de Augusto.*
+- **+ de las pestañas de 24 × 24**, centrado en la fila de 40: 8 px de aire sobre la línea
+  (antes, 32 × 32 con 4 px). En `DESIGN.md`. *Porqué: corrección de Augusto; más chico se
+  despega de la línea sin moverse de la fila.*
+- **X del modal en la esquina**, sin función; **cabecera con borde inferior gray 3** y body
+  con scroll. Reemplaza "sin la X". En `DESIGN.md`. *Porqué: corrección de Augusto.*
+- **Cada pestaña es una card**; sin la columna API. Si el tipo es API, un bloque gray 1
+  dentro de la card con el rótulo API, el select ("Sin seleccionar") y la ayuda "La
+  pestaña muestra la vista que entrega esta API." [RECREACIÓN en §5 y en el glosario].
+  Quedan los rótulos de columna Nombre · Tipo sobre las cards. En `DESIGN.md`. *Porqué:
+  corrección de Augusto.*
+- **Anillo de foco solo con teclado.** Radix abre el select en pointerdown sin enfocarlo, y
+  Chrome le pasaba el `focus-visible` del input en que se escribió antes; tras elegir con
+  el mouse, el foco ya no vuelve al select (con teclado, sí). En `DESIGN.md` (Campos).
+  *Porqué: corrección de Augusto.*
+- **Modal a 48 px del borde superior de la hoja**, no centrado. *Porqué: centrado, saltaba
+  al crecer y quedaba en medio píxel (y = 77,5).*
+- **Caption nuevo**: "Recreación del modal de pestañas. Riesgo se conecta a la API que
+  entrega su vista, y al guardar la pestaña activa no cambia."
+- **Frame de 1040 × 546** (video de 1600 × 840): el modal con Riesgo completo mide 439 px
+  y quedan 27 px antes del corte.
+
+Pieza 18 (manda sobre las entradas de abajo):
+- **Pieza 18 a ×1, sin zoom, con el sidebar abierto** (Detalle activo), las escalas y los
+  componentes de la 14 y la 17. Nota de §1 actualizada. *Porqué: es el mismo software.*
+- **Ritmo**: 1,5 s quieto al inicio y ~3 s quietos al final con Riesgo visible; ~10 s en
+  total. Storyboard de la spec ajustado. *Porqué: la regla de video vigente.*
+- **Cabecera de datos con rótulos**: nombre en heading.lg y RUT debajo; pares N° de
+  solicitud · Etapa · Estado · Fecha de creación; tres puntos a la derecha. Sin título
+  "Detalle": el sidebar ya lo marca. En `DESIGN.md`. *Porqué: decisión de Augusto.*
+- **Estado como badge con los estilos de §6**, también en la tabla de la 15 (que se
+  re-exporta). La 17 no cambia: su tabla muestra la clave `state`, no datos. §2 actualizada.
+  *Porqué: consistencia, decisión de Augusto.*
+- **Modal de 560 px, sin la X**, cabecera de columnas Nombre · Tipo · API una sola vez,
+  select API con "Sin seleccionar" e input nuevo sin placeholder. Fundido + escala leve de
+  shadcn con CSS (`tw-animate-css`); nada con `prefers-reduced-motion`. En `DESIGN.md`.
+  *Porqué: decisiones de Augusto.*
+- **`ui/dialog.tsx` y `ui/select.tsx` escritos a mano** sobre `radix-ui` (ya instalado):
+  `shadcn add` importó `cn` de un paquete npm llamado `cn`, lo instaló y usó lucide. Se
+  desinstaló `cn`; `lucide-react` nunca llegó a `package.json`. *Porqué: sin dependencias
+  nuevas y con nuestros tokens y Phosphor.*
+- **`Tab` pasa a `src/system/`** (de la 17). Las capturas de la 17 (es y en) salieron
+  idénticas byte a byte antes y después.
+- **El frame recorta con `overflow-clip`**, no `overflow-hidden`. *Porqué: al enfocar el
+  input nuevo, el navegador desplazaba el frame 16 px (la hoja se pasa 16 px del borde) y
+  la hoja perdía la mitad del margen azul. Las capturas de la 14, 15, 16 y 17 salieron
+  idénticas.*
+- **Frame de 1040 × 494** (video de 1600 × 760): la card termina a 472 px y quedan 22 px
+  antes del corte.
+
 Tercera ronda de la pieza 14 (manda sobre las entradas de abajo):
 - **Sin divisor entre Etapas y Estados**: los separan los subtítulos (16 px sobre
   Estados). *Porqué: corrección de Augusto.*

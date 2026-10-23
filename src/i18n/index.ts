@@ -10,3 +10,12 @@ export type Lang = 'es' | 'en'
 
 export const lang: Lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es'
 export const t: Dict = lang === 'en' ? en : es
+
+// ISO date to "12 mar 2025" (es) or "Mar 12, 2025" (en), backoffice.md §6.
+export function formatDate(iso: string) {
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(iso))
+}

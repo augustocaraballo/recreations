@@ -12,12 +12,13 @@ type FrameProps = {
 // on both sides, top corners rounded, running off the bottom edge. Popovers portal into
 // the sheet; `contain: paint` makes it their containing block, so they are clipped with
 // it. A loose component takes the sheet's place: centered, the same top margin and top
-// radius, cut by the bottom edge, with no shadow.
+// radius, cut by the bottom edge, with no shadow. `overflow-clip`, not hidden: focusing a
+// field must not scroll the frame to show the 16 px of sheet below its edge.
 export function Frame({ height, variant = 'sheet', children }: FrameProps) {
   const [sheet, setSheet] = useState<HTMLDivElement | null>(null)
 
   return (
-    <div data-frame className="relative w-[1040px] overflow-hidden bg-field" style={{ height }}>
+    <div data-frame className="relative w-[1040px] overflow-clip bg-field" style={{ height }}>
       {variant === 'sheet' ? (
         <div
           ref={setSheet}
