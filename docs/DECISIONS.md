@@ -6,6 +6,9 @@ commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
 Cierre del caso 3 (manda sobre las entradas de abajo):
+- **18 es: un segundo menos al final**, `--hold-start 1.5 --end 16.45`: 18,0 s, con
+  2,1 s quietos después de Guardar (antes, 19,0 s y 3,0 s). *Porqué: corrección de
+  Augusto; se detenía mucho.*
 - **La 15 se re-exportó con las reglas nuevas** (es y en, 1600 × 1040): hoja centrada,
   badges en regular con 8 px de relleno, estilos de §6, Estado como badge y en la segunda
   línea de filtros, y "Esperando al cliente" cortado por el borde. *Porqué: aprobada por
