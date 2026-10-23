@@ -146,7 +146,8 @@ divisores.
     lado de la lista, que se angosta. Muestra la clave como título y, de arriba abajo:
     - vista previa del badge sobre un fondo gray 1, de borde a borde del panel;
     - **Jerarquía**: 4 botones, cada uno con un badge de muestra;
-    - **Color**: 7 muestras circulares; la elegida lleva un anillo sky 5.
+    - **Color**: 7 muestras cuadradas (radio 4) [RECREACIÓN]; la elegida lleva un anillo
+      sky 5.
 - [RECREACIÓN] No hay selección múltiple. Los estados no tienen subestados.
 
 ## 5. Detalle (vista del PM)

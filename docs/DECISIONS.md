@@ -5,6 +5,14 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+Corrección final de la pieza 14 (manda sobre las entradas de abajo):
+- **Anillo de hover de las muestras de color en gray 4**, un tono más oscuro que gray 3.
+  *Porqué: corrección de Augusto.*
+- **Muestras cuadradas de 28 px con radio 4** (antes, círculos de 24 px); los anillos de
+  hover y de seleccionado siguen la forma. Los círculos "Aa" de la lista no cambian. En
+  `DESIGN.md` y en §4. *Porqué: corrección de Augusto; 28 px dan más área de clic y caben
+  las 7 en el panel (268 de 288 px).*
+
 Ajuste de la pieza 14 (aprobada, sin grabar; manda sobre las entradas de abajo):
 - **Hover en las muestras de color**: el anillo del seleccionado (2 px, separado 2 px), en
   **gray 3**; el seleccionado sigue en sky 5. En `DESIGN.md` (Selector de color).
