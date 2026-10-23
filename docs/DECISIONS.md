@@ -5,6 +5,9 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-23
+- **Muestras de color de 24 × 24** (no 28), con el mismo radio 4 y los mismos anillos.
+  *Porqué: corrección de Augusto.*
+
 Corrección final de la pieza 14 (manda sobre las entradas de abajo):
 - **Anillo de hover de las muestras de color en gray 4**, un tono más oscuro que gray 3.
   *Porqué: corrección de Augusto.*

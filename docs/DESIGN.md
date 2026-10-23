@@ -70,7 +70,7 @@ Escalas de 10 pasos (0–9). El paso 5 es el color de referencia.
 colores van en este orden: azul (sky), azul oscuro (royal), gris, rojo, naranja, amarillo
 y verde. Sky es el color por defecto.
 
-Selector de color: cuadrados de 28 px con radio 4 (el de los badges), a 12 px entre sí.
+Selector de color: cuadrados de 24 px con radio 4 (el de los badges), a 12 px entre sí.
 El elegido lleva un anillo sky 5 de 2 px separado 2 px; los demás, al hover, el mismo
 anillo en gray 4. Los anillos siguen la forma de la muestra. La muestra de estilo "Aa"
 sigue siendo un círculo.

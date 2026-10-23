@@ -71,7 +71,7 @@ export function StylePanel({ itemKey, name, color, emphasis, onColor, onEmphasis
               aria-pressed={option === color}
               onClick={() => onColor(option)}
               className={cn(
-                'size-7 rounded-badge outline-none focus-visible:ring-2 focus-visible:ring-sky-5',
+                'size-6 rounded-badge outline-none focus-visible:ring-2 focus-visible:ring-sky-5',
                 swatches[option],
                 // The same ring on hover, in gray, for the colors not picked.
                 option === color ? 'ring-2 ring-sky-5 ring-offset-2' : 'hover:ring-2 hover:ring-gray-4 hover:ring-offset-2',
