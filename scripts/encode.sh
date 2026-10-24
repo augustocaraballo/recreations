@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # Turns a screen recording of a piece into the site's MP4 and poster.
-#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]…
+#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]
 #     --hold-start <s>  shows the first frame for <s> extra seconds at the start
 #     --end <s>         cuts the recording at <s> seconds (of the recording, before the hold)
 #     --cut <a>-<b>     removes seconds <a> to <b> of the recording and joins what is left;
 #                       repeatable. Times are the recording's, like --end.
+#     --speed <f>       plays the take <f> times faster: from the start to the recording's
+#                       last frame (the last change on screen, cursor included). The still
+#                       after it (up to --end) and --hold-start keep their length. Up to 1.4;
+#                       takes with a drag, a lower factor.
 # Finds the frame (the #2A5263 field on the white page of ?rec=1) in the first frame of
 # the recording, crops to it, corrects the color of macOS recordings, scales to 1600 px
 # wide and encodes with the site's specs: H.264, 30 fps, no audio, yuv420p, faststart,
@@ -21,7 +25,7 @@ set -euo pipefail
 CURVES="r='0.0000/0.0000 0.0745/0.0941 0.1020/0.1333 0.1333/0.1647 0.1882/0.2235 0.2706/0.3176 0.8471/0.8627 0.9843/1.0000 1.0000/1.0000':g='0.0000/0.0000 0.1020/0.1412 0.1882/0.2353 0.2706/0.3255 0.4392/0.4902 0.8667/0.8745 0.9843/1.0000 1.0000/1.0000':b='0.0000/0.0000 0.1294/0.1961 0.2353/0.2980 0.3294/0.3941 0.6784/0.7216 0.9059/0.9333 0.9843/1.0000 1.0000/1.0000'"
 
 usage() {
-  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]…" >&2
+  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]" >&2
   exit 1
 }
 
@@ -31,6 +35,7 @@ lang="es"
 hold=0
 end=""
 cuts=()
+speed=1
 [ -n "$input" ] && [ -n "$id" ] || usage
 shift 2
 while [ $# -gt 0 ]; do
@@ -39,6 +44,7 @@ while [ $# -gt 0 ]; do
     --hold-start) hold="${2:-}"; shift 2 ;;
     --end) end="${2:-}"; shift 2 ;;
     --cut) [[ "${2:-}" =~ ^[0-9.]+-[0-9.]+$ ]] || usage; cuts+=("$2"); shift 2 ;;
+    --speed) [[ "${2:-}" =~ ^[0-9]*\.?[0-9]+$ ]] || usage; speed="$2"; shift 2 ;;
     *) usage ;;
   esac
 done
@@ -46,6 +52,8 @@ done
 [ -f "$input" ] || { echo "No such recording: $input" >&2; exit 1; }
 [ -f "src/pieces/$id/index.tsx" ] || { echo "Unknown piece: $id" >&2; exit 1; }
 command -v ffmpeg > /dev/null || { echo "ffmpeg is missing: brew install ffmpeg" >&2; exit 1; }
+awk -v f="$speed" 'BEGIN { exit !(f > 0) }' || usage
+awk -v f="$speed" 'BEGIN { exit !(f > 1.4) }' && echo "Warning: --speed $speed is over 1.4, hard to follow." >&2
 
 # The output keeps the frame's proportion: 1600 × (1600 / 1040 × frame height), rounded
 # to the nearest even number (yuv420p needs one): 672 gives 1033.8, so 1034, not 1032.
@@ -83,6 +91,9 @@ echo "Frame: $crop (w:h:x:y in recording pixels)"
 #    Each --cut drops the frames between its two seconds and shifts the later ones back
 #    by its length, before fps=30: the last frame before the cut lasts until the first
 #    one after it, so a cut in a still stretch does not show.
+#    --speed divides the timestamps after the cuts. Only the take speeds up: the still at
+#    the end has no frames (see above), so it stays as long as in the recording, from the
+#    last frame to --end. The total adds it back at its own length.
 duration="${end:-$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$input")}"
 cut_filter=""
 removed=0
@@ -98,9 +109,24 @@ if [ ${#cuts[@]} -gt 0 ]; then
   done
   cut_filter="select='$keep',setpts='PTS-($shift_by)/TB',"
 fi
+speed_filter=""
 total="$(awk -v h="$hold" -v d="$duration" -v r="$removed" 'BEGIN { print h + d - r }')"
+if [ "$speed" != "1" ]; then
+  last="$(ffprobe -v error -select_streams v -show_entries frame=pts_time -of csv=p=0 "$input" |
+    awk -v d="$duration" '$1 < d && $1 > m { m = $1 } END { print m + 0 }')"
+  # The take, with the cuts before its last frame taken out, and the still after it.
+  take="$(awk -v l="$last" -v c="${cuts[*]:-}" 'BEGIN {
+    t = l; n = split(c, list, " ")
+    for (i = 1; i <= n; i++) { split(list[i], ab, "-"); a = ab[1] < l ? ab[1] : l; b = ab[2] < l ? ab[2] : l; t -= b - a }
+    print t }')"
+  total="$(awk -v h="$hold" -v t="$take" -v f="$speed" -v d="$duration" -v r="$removed" -v l="$take" \
+    'BEGIN { print h + t / f + (d - r - l) }')"
+  speed_filter="setpts='PTS/$speed',"
+  printf 'Speed: %s× on the first %.2f s of the take, still of %.2f s after it\n' \
+    "$speed" "$take" "$(awk -v d="$duration" -v r="$removed" -v l="$take" 'BEGIN { print d - r - l }')"
+fi
 ffmpeg -v error -y -i "$input" -an -map_metadata -1 -t "$total" \
-  -vf "$cut_filter$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,tpad=start_mode=clone:start_duration=$hold:stop_mode=clone:stop_duration=10,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
+  -vf "$cut_filter$speed_filter$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,tpad=start_mode=clone:start_duration=$hold:stop_mode=clone:stop_duration=10,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
   -c:v libx264 -preset slow -crf 20 -maxrate 1100k -bufsize 2200k \
   -movflags +faststart "$mp4"
 

@@ -4,6 +4,20 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-24
+Videos del caso 3 acelerados (manda sobre las entradas de abajo):
+- **`encode.sh --speed <f>`**: acelera la toma hasta su último cuadro; el `--hold-start`
+  y el quieto final conservan su duración. Máximo 1,4× y un factor menor si hay un
+  arrastre. En `ARCHITECTURE.md` y `CLAUDE.md`. *Porqué: los videos se sentían lentos; se
+  acelera la acción sin tocar los quietos, para no perder el ritmo de lectura.*
+- **Factores**, con los recortes de antes:
+  - 18: `--speed 1.25`. es 18,0 → 15,2 s; en 17,7 → 15,0 s.
+  - 14: `--speed 1.25`. es 12,0 → 10,5 s; en 13,3 → 11,5 s.
+  - 17: `--speed 1.15` (menor por el arrastre) y **2 s quietos al final**, no 3: es
+    `--end 7.36`, en `--end 7.81` (último cuadro + 2 s). es 9,9 → 8,2 s; en 9,95 → 8,2 s.
+    *Porqué: después de que entra el panel ya se entendió todo.*
+  - 16: sin cambios.
+
 ## 2026-10-23
 Cierre del caso 3 (manda sobre las entradas de abajo):
 - **18 es: un segundo menos al final**, `--hold-start 1.5 --end 16.45`: 18,0 s, con

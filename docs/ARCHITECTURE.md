@@ -83,7 +83,7 @@ exports/            salida, fuera de git
 | --- | --- | --- |
 | `npm run shot <id>` | Captura rápida es + en a 1x para que Claude revise | `exports/_review/` |
 | `npm run capture -- <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
-| `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]…` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
+| `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
 | `node scripts/calibrate.ts <video>` | Mide los colores de referencia e imprime la curva de color (ver abajo) | consola |
 
 Las opciones que empiezan con `--` van después de un `--` separador
@@ -110,6 +110,12 @@ Opciones de ritmo, para ajustar una toma sin regrabar:
   el cursor está quieto: en medio de un movimiento, el cursor salta. Para encontrar esos
   tramos, `ffprobe -show_entries frame=pts_time` lista los cuadros; los huecos entre
   ellos son pantalla quieta.
+- `--speed <f>`: reproduce la toma `<f>` veces más rápido, desde el inicio hasta el
+  último cuadro de la grabación (el último cambio en pantalla, cursor incluido). El quieto
+  final (de ese cuadro al `--end`) y el `--hold-start` conservan su duración, así que el
+  `--end` se sigue midiendo igual: último cuadro + la pausa que se quiere. Las
+  transiciones de la interfaz también se aceleran. **No pasar de 1,4×** (el script avisa);
+  si la toma tiene un arrastre, un factor menor, porque es la acción que más cuesta seguir.
 
 Ritmo por defecto: 1,5 s quieto al inicio, unos 3 s quietos después de la última acción
 y más de 5 s en total, para que el sitio muestre el botón de pausa. Para el `--end`: el
