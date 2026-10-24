@@ -87,7 +87,11 @@ echo "Frame: $crop (w:h:x:y in recording pixels)"
 #    lighter). The rate cap keeps it under 150 KB/s (1200 kbit/s).
 #    macOS records no new frames while the screen is still, so the last frame can come
 #    seconds before the end: tpad repeats it, and -t keeps the full length (or --end).
-#    The same tpad repeats the first frame for --hold-start.
+#    That tpad goes before fps=30, on the same timeline as the cuts and --speed: fps
+#    rounds where the input ends, and a last frame that lasts only one recording frame
+#    (1/60 s, less after --speed) can fall outside the last 1/30 s slot and be dropped.
+#    Often that frame is the last click. A second tpad, after fps, repeats the first
+#    frame for --hold-start.
 #    Each --cut drops the frames between its two seconds and shifts the later ones back
 #    by its length, before fps=30: the last frame before the cut lasts until the first
 #    one after it, so a cut in a still stretch does not show.
@@ -126,7 +130,7 @@ if [ "$speed" != "1" ]; then
     "$speed" "$take" "$(awk -v d="$duration" -v r="$removed" -v l="$take" 'BEGIN { print d - r - l }')"
 fi
 ffmpeg -v error -y -i "$input" -an -map_metadata -1 -t "$total" \
-  -vf "$cut_filter$speed_filter$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,tpad=start_mode=clone:start_duration=$hold:stop_mode=clone:stop_duration=10,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
+  -vf "$cut_filter$speed_filter$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,tpad=stop_mode=clone:stop_duration=10,fps=30,tpad=start_mode=clone:start_duration=$hold,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
   -c:v libx264 -preset slow -crf 20 -maxrate 1100k -bufsize 2200k \
   -movflags +faststart "$mp4"
 

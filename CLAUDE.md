@@ -63,7 +63,9 @@ Lee solo lo que la tarea necesita. Cada archivo de más gasta tokens.
   - campo, hoja y un color de acento medidos **en Chrome** (Playwright con
     `channel: 'chrome'`), no en Vista Previa ni con ffmpeg, a ±2 del token;
   - MP4 y póster de 1600 × el alto exacto del frame;
-  - póster sin etiquetas de color.
+  - póster sin etiquetas de color;
+  - confirmar, mirando los cuadros, que la última acción se ve completa antes del quieto
+    final (el póster muestra su resultado).
 - Si algo no cuadra, se corrige el script, no la grabación.
 
 Una pieza por sesión. Al terminar, yo hago `/clear` y la siguiente arranca desde estos

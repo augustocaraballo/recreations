@@ -5,6 +5,19 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-24
+Corrección de `--speed` (manda sobre las entradas de abajo):
+- **`encode.sh` perdía el último cuadro de la toma con `--speed`**: `setpts` acorta
+  también su duración (1/60 s → 1/75 s) y `fps=30` redondeaba el final hacia abajo. En la
+  14 ese cuadro es el clic en royal: el video en español terminaba con otp en gris. Ahora
+  el `tpad` que alarga el último cuadro va antes de `fps`, en la misma línea de tiempo que
+  los cortes y la velocidad. Regenerados 14, 17 y 18 (es y en) con los mismos factores:
+  royal en el segundo 7,50 (es) y 8,50 (en), con 3,0 s quietos y el póster en royal. En
+  la 17 y la 18 el último cuadro solo movía el cursor; su última acción ya estaba
+  completa. *Porqué: corrección de Augusto; el corte se calcula sobre la línea de tiempo
+  en que se aplica, y se corrige el script, no la grabación.*
+- **Verificación nueva** (en `CLAUDE.md`): confirmar mirando los cuadros que la última
+  acción se ve completa antes del quieto final.
+
 Videos del caso 3 acelerados (manda sobre las entradas de abajo):
 - **`encode.sh --speed <f>`**: acelera la toma hasta su último cuadro; el `--hold-start`
   y el quieto final conservan su duración. Máximo 1,4× y un factor menor si hay un
