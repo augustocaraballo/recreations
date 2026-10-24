@@ -5,6 +5,11 @@ Si una corrección es una regla general, también se actualiza `DESIGN.md` en el
 commit. Claude lee solo las 10 entradas más recientes.
 
 ## 2026-10-24
+- **17: los 2 s quietos cuentan desde que el cursor se detiene**, no desde que entra el
+  panel (desde el panel quedan ~3 s; los primeros ~0,8 s el cursor aún se mueve). Se
+  queda con `--end 7.36` (es) y `--end 7.81` (en). *Porqué: decisión de Augusto; adelantar
+  el `--end` congelaría el cursor a medio camino.*
+
 Corrección de `--speed` (manda sobre las entradas de abajo):
 - **`encode.sh` perdía el último cuadro de la toma con `--speed`**: `setpts` acorta
   también su duración (1/60 s → 1/75 s) y `fps=30` redondeaba el final hacia abajo. En la
