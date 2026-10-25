@@ -28,8 +28,22 @@ Ninguna: el caso 3 está cerrado y exportado (es y en). Falta copiar `exports/` 
 `public/media/case-3/`).
 
 ## Fase 2 · Caso 1 (Fleet UI)
-Pendiente. Primero se definen las piezas por preguntas y se escribe
-`docs/products/fleet.md`.
+Productos: `products/fleet.md` y `products/app-banco.md`. El orden va de las bases a las
+piezas que las reusan.
+
+| Orden | Pieza | Tipo | Construye | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | `base-app-banco` (A4, Norte) | Base, sin export | Tokens por banco, Manrope, las 8 pantallas de la app a tamaño real y a escala | ⏳ |
+| 2 | `c1-flujo-en-fleet-ui` | PNG | Shell de Fleet, canvas, nodos, conectores y cables | ⏳ |
+| 3 | `c1-modal-instanciar` | PNG | Listado de plantillas con procedencia, versiones y descripción | ⏳ |
+| 4 | `c1-otp-como-nodo` | MP4 | Añadir un nodo, abrir un subflujo, conectar cables | ⏳ |
+| 5 | `base-app-banco` (Cardinal) | Base | Tokens de Cardinal, Source Serif 4 e IBM Plex Sans | ⏳ |
+| 6 | `c1-instanciar-y-cambiar-banco` | MP4 | Galería del flow y selector de modo | ⏳ |
+| 7 | `c1-dos-versiones-plantilla` | PNG | Dos versiones de un paso | ⏳ |
+| 8 | `c1-arbol-espejo-de-layers` | MP4 | Editor: árbol, visualizador y panel de propiedades | ⏳ |
+| 9 | `c1-auditoria-de-layers`, `c1-espejo-de-variables` | PNG | Captura real de Figma (archivo ficticio) + lado de Fleet | ⏳ |
+
+Las specs se escriben una a una: hoy solo existe `pieces/base-app-banco.md`.
 
 ## Preguntas abiertas
 - Versión para celular de las recreaciones: se decide después de ver las piezas en el
