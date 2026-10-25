@@ -1,0 +1,15 @@
+// The bank app's fixtures (docs/products/app-banco.md §5): the same business as base A2.
+export const business = {
+  name: 'Panadería Los Almendros',
+  rut: '76.482.193-9',
+}
+
+export const maskedPhone = '+56 9 •••• 4821'
+
+// Chile, for both banks: the prefix inside the phone field.
+export const phonePrefix = '+56'
+
+export const otpLength = 6
+
+// The stepper's steps, in order (app-banco.md §2). Labels live in src/i18n/.
+export const stepCount = 4

@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 @import './tokens.css';
 @import './theme.css';
+@import '../bank/bank.css';
 
 @layer base {
   body {

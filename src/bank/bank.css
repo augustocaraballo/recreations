@@ -1,0 +1,90 @@
+/* The bank app's brand (docs/products/app-banco.md §1). Every bank defines the same
+   --bank-* names under its own [data-bank] attribute; the utilities below read them at
+   paint time (`inline`), so switching banks is switching the attribute on BankScope.
+   Outside a BankScope they resolve to nothing: Fleet and the Backoffice never see them.
+   The content background (`page`) is white for every bank: the brand never paints it. */
+
+@theme inline {
+  --color-brand-0: var(--bank-brand-0);
+  --color-brand-1: var(--bank-brand-1);
+  --color-brand-2: var(--bank-brand-2);
+  --color-brand-3: var(--bank-brand-3);
+  --color-brand-4: var(--bank-brand-4);
+  --color-brand-5: var(--bank-brand-5);
+  --color-brand-6: var(--bank-brand-6);
+  --color-brand-7: var(--bank-brand-7);
+  --color-brand-8: var(--bank-brand-8);
+  --color-brand-9: var(--bank-brand-9);
+
+  --color-primary: var(--bank-primary);
+  --color-primary-hover: var(--bank-primary-hover);
+  --color-primary-pressed: var(--bank-primary-pressed);
+  --color-on-primary: var(--bank-on-primary);
+  --color-accent: var(--bank-accent);
+  --color-subtle-bg: var(--bank-subtle-bg);
+  --color-subtle-border: var(--bank-subtle-border);
+  --color-subtle-text: var(--bank-subtle-text);
+  --color-link: var(--bank-link);
+  --color-page: var(--bank-page);
+
+  --font-bank-title: var(--bank-font-title);
+  --font-bank-text: var(--bank-font-text);
+
+  --radius-control: var(--bank-radius-control);
+  --radius-button: var(--bank-radius-button);
+  --radius-card: var(--bank-radius-card);
+
+  /* The type scale is the same for every bank; only the title face and weight change. */
+  --text-bank-title: 24px;
+  --text-bank-title--line-height: 32px;
+  --text-bank-title--font-weight: var(--bank-title-weight);
+  --text-bank-subtitle: 18px;
+  --text-bank-subtitle--line-height: 26px;
+  --text-bank-subtitle--font-weight: var(--bank-title-weight);
+  --text-bank-body: 16px;
+  --text-bank-body--line-height: 24px;
+  --text-bank-small: 14px;
+  --text-bank-small--line-height: 20px;
+  --text-bank-label: 14px;
+  --text-bank-label--line-height: 20px;
+  --text-bank-label--font-weight: 600;
+  --text-bank-button: 16px;
+  --text-bank-button--line-height: 24px;
+  --text-bank-button--font-weight: 600;
+}
+
+[data-bank='norte'] {
+  --bank-brand-0: #f1fdf9;
+  --bank-brand-1: #dff9ef;
+  --bank-brand-2: #c1f1e0;
+  --bank-brand-3: #96e3cb;
+  --bank-brand-4: #62cbac;
+  --bank-brand-5: #23aa8a;
+  --bank-brand-6: #008668;
+  --bank-brand-7: #006d52;
+  --bank-brand-8: #00563f;
+  --bank-brand-9: #003a29;
+
+  --bank-primary: var(--bank-brand-6);
+  --bank-primary-hover: var(--bank-brand-7);
+  --bank-primary-pressed: var(--bank-brand-8);
+  --bank-on-primary: #fff;
+  --bank-accent: var(--bank-brand-5);
+  --bank-subtle-bg: var(--bank-brand-1);
+  --bank-subtle-border: var(--bank-brand-3);
+  --bank-subtle-text: var(--bank-brand-8);
+  --bank-link: var(--bank-brand-7);
+  --bank-page: #fff;
+
+  --bank-font-title: 'Manrope', sans-serif;
+  --bank-font-text: 'Manrope', sans-serif;
+  --bank-title-weight: 700;
+
+  --bank-radius-control: 12px;
+  --bank-radius-button: 999px;
+  --bank-radius-card: 16px;
+
+  /* The panel photo, 1200 px wide, framed on the two people; both faces stay whole. */
+  --bank-photo: url('../assets/banks/norte.jpg');
+  --bank-photo-position: 65% center;
+}

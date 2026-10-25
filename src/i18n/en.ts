@@ -140,4 +140,76 @@ export const en: Dict = {
       },
     },
   },
+  bank: {
+    panel: {
+      product: 'Business Checking Account',
+      tagline: 'Open it 100% online in just a few minutes.',
+      steps: [
+        "Have your ID card, your company's SII password and your phone ready.",
+        'The review takes less than a minute. Your SII password is only used for this check.',
+        'Review your account terms before you continue.',
+        "You'll sign online with your ID card and a photo from your phone.",
+      ],
+    },
+    stepper: {
+      progress: 'Step {n} of {total}',
+      steps: ['Sign-up', 'Review', 'Offer', 'Signing'],
+    },
+    continue: 'Continue',
+    register: {
+      title: 'Register your business',
+      description: "We'll use these details to verify your business and open your account.",
+      businessRut: 'Business RUT',
+      applicantName: 'Applicant name',
+      applicantRut: 'Applicant RUT',
+      phone: 'Mobile phone',
+      email: 'Email',
+      consent: ['I agree to the ', 'processing of my personal data', '.'],
+    },
+    otp: {
+      title: 'Enter the verification code',
+      description: 'We sent a 6-digit code to {phone}.',
+      notReceived: "Didn't get it?",
+      resendIn: 'Resend code in 0:30',
+      changeNumber: 'Change number',
+    },
+    modal: {
+      close: 'Close',
+      gotIt: 'Got it',
+      otpError: {
+        title: 'Too many attempts',
+        description: "For your security, we've paused verification for a few minutes. Please try again later.",
+      },
+      evaluationError: {
+        title: "We can't open your account right now",
+        description:
+          "We reviewed your business's records and it doesn't meet the requirements at this time. You can apply again later.",
+      },
+    },
+    evaluation: {
+      title: 'Connect your business with the SII',
+      description: "We use your SII password to review your business's tax records. We don't store it.",
+      verified: 'Business verified',
+      password: 'SII password',
+      showPassword: 'Show password',
+      authorize: ['I authorize Banco Norte to ', "access my business's tax records", ' from the SII.'],
+      terms: ['I accept the ', 'review terms', '.'],
+    },
+    offer: {
+      title: 'Congratulations, your business is approved!',
+      description: 'Your account is one step away. Review the offer and continue to sign.',
+      includes: 'Includes a debit card, digital checkbook and free transfers.',
+    },
+    documents: {
+      title: 'Review and accept your documents',
+      description: 'Open each document to read it.',
+      items: ['Checking account agreement', 'General terms', 'Fees and charges'],
+      goToSigning: 'Go to signing',
+    },
+    confirmation: {
+      title: 'Your checking account is ready!',
+      description: "We've emailed you your login details. A banker will call you to activate your products.",
+      goToAccount: 'Go to my account',
+    },
+  },
 }

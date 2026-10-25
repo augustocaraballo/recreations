@@ -2,9 +2,11 @@ import { useState, type ReactNode } from 'react'
 import { PortalContainerContext } from '@/system/lib/portal'
 
 type FrameProps = {
-  height: number
+  // Required for 'sheet' and 'loose'; a bare frame grows with its content.
+  height?: number
   // 'sheet': the work view, cropped. 'loose': one component in place of the sheet.
-  variant?: 'sheet' | 'loose'
+  // 'bare': a review page that is not exported (base-app-banco), with no field or sheet.
+  variant?: 'sheet' | 'loose' | 'bare'
   children: ReactNode
 }
 
@@ -16,6 +18,14 @@ type FrameProps = {
 // field must not scroll the frame to show the 16 px of sheet below its edge.
 export function Frame({ height, variant = 'sheet', children }: FrameProps) {
   const [sheet, setSheet] = useState<HTMLDivElement | null>(null)
+
+  if (variant === 'bare') {
+    return (
+      <div data-frame className="bg-gray-2 p-8">
+        {children}
+      </div>
+    )
+  }
 
   return (
     <div data-frame className="relative w-[1040px] overflow-clip bg-field" style={{ height }}>

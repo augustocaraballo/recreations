@@ -33,7 +33,7 @@ piezas que las reusan.
 
 | Orden | Pieza | Tipo | Construye | Estado |
 | --- | --- | --- | --- | --- |
-| 1 | `base-app-banco` (A4, Norte) | Base, sin export | Tokens por banco, Manrope, las 8 pantallas de la app a tamaño real y a escala | ⏳ |
+| 1 | `base-app-banco` (A4, Norte) | Base, sin export | Tokens por banco, Manrope, las 8 pantallas de la app a tamaño real y a escala | ✅ (Norte) |
 | 2 | `c1-flujo-en-fleet-ui` | PNG | Shell de Fleet, canvas, nodos, conectores y cables | ⏳ |
 | 3 | `c1-modal-instanciar` | PNG | Listado de plantillas con procedencia, versiones y descripción | ⏳ |
 | 4 | `c1-otp-como-nodo` | MP4 | Añadir un nodo, abrir un subflujo, conectar cables | ⏳ |

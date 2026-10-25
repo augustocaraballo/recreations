@@ -41,6 +41,7 @@ desarrolla nada que no se vea o no se use en una pieza.
 | tailwindcss v4 y su plugin de Vite | Estilos |
 | Lo que instale `shadcn` por cada componente (Radix, react-day-picker para el calendario, etc.) | Comportamiento de los componentes |
 | @fontsource/poppins | Poppins 400 y 600 servida en local: las capturas no dependen de la red |
+| @fontsource/manrope | Manrope 400, 600 y 700 de la app de Banco Norte (caso 1), en local |
 | @phosphor-icons/react | Íconos (Regular) |
 | @dnd-kit/core, @dnd-kit/sortable | Reordenar arrastrando |
 | playwright (dev) | Capturas para revisar y exportar PNG |
@@ -54,13 +55,14 @@ ffmpeg no es del repo: se instala en la Mac con `brew install ffmpeg`.
 CLAUDE.md
 docs/
   ARCHITECTURE.md   DESIGN.md   DECISIONS.md   PLAN.md   GLOSSARY.md
-  products/         backoffice.md, fleet.md
+  products/         backoffice.md, fleet.md, app-banco.md
   pieces/           <id>.md, una spec por pieza
 tokens/             recreaciones-primitivos.tokens.json (fuente de los colores)
 src/
   main.tsx          lee la URL y monta la pieza
   stage/            Frame (campo azul + hoja), índice de piezas, tecla R, modo grabación
   system/           tokens.css, ui/ (shadcn re-estilizado), componentes compartidos
+  bank/             la app del banco (caso 1): tokens por banco, BankScope, Scaled, pantallas
   data/             fixtures tipados (base A2), con claves iguales en los dos idiomas
   i18n/             es.ts y en.ts: todas las cadenas visibles
   pieces/<id>/      la pieza: index.tsx y lo que solo ella usa

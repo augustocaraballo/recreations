@@ -4,6 +4,63 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-25 · base-app-banco, ronda 2 (Augusto; manda sobre la ronda 1)
+Reglas generales de la app del banco (también en `products/app-banco.md`):
+- **Bloque de contenido centrado** en vertical y en horizontal bajo el stepper, en todas
+  las pantallas, con un ancho máximo de 480 px; por dentro, a la izquierda (salvo OTP,
+  confirmación y modales). Los 120 px del main quedan como mínimo. *Porqué: decisión de
+  Augusto; las pantallas se veían cargadas arriba y vacías abajo.*
+- **Cada checkbox en su propia caja** gray 1 (radio 12, relleno 16), a 8 px. Reemplaza la
+  caja que los agrupaba. *Porqué: decisión de Augusto.*
+- **Cada checkbox enlaza su política**: parte del texto en `primary`, subrayada; no abre
+  nada. *Porqué: el consentimiento siempre remite a una política, que pone el sitio del
+  banco.*
+- **Sin logo del banco** en la app ni sombra sobre la foto. *Porqué: la app va embebida en
+  el sitio del banco, que ya muestra su logo.*
+
+En `base-app-banco`, además: el panel muestra **la lista numerada de los 4 pasos en todas
+las pantallas** (ya no cambia por paso, y se quita el texto de la confirmación). La foto
+toma el alto que deja el texto (455 px) y se reencuadra al 65 %. *Porqué: el bloque verde
+crece y la foto se recorta menos; con el texto igual en todas, la foto ya no salta.*
+
+## 2026-10-25 · base-app-banco, ronda 1 (Augusto)
+Reglas generales de la app del banco (también en `products/app-banco.md`):
+- **Fondo siempre blanco** (`page` = blanco en todos los bancos). *Porqué: la marca no
+  debe pintar el fondo del contenido.*
+- **Sin header del banco.** *Porqué: la app va embebida en el sitio del
+  banco, que ya tiene su header.*
+- **Panel de marca a la derecha** (480 px), foto de alto fijo, título en title y la ayuda
+  del paso en un bloque aparte. *Porqué: decisión de Augusto; el alto fijo evita que la
+  foto salte cuando la ayuda cambia de largo.*
+- **Main con 120 px a los lados** y campos uno debajo del otro. *Porqué: los campos eran
+  demasiado anchos.*
+- **Label flotante** dentro del campo, sube al borde con foco o valor. Se hace solo con CSS
+  (`:placeholder-shown` con un placeholder de un espacio). *Porqué: decisión de Augusto.*
+- **Checkboxes agrupados** en una caja gray 1, radio 12, relleno 16. **Botón** con 24 px
+  a los lados (antes 32). *Porqué: decisión de Augusto.*
+- **Stepper pendiente en gray 3** (gray 2 no se veía) e **íconos de los modales en
+  naranja**. *Porqué: ni el rechazo es error del usuario ni el bloqueo es definitivo.*
+
+## 2026-10-25
+- **La app del banco vive en `src/bank/`**, no en `src/system/` ni en `src/pieces/`.
+  *Porqué: la usan cuatro piezas del caso 1 (canvas, galería, cambio de banco, dos
+  versiones), así que no es de una pieza; y no es la interfaz interna, así que no va con
+  los componentes de Fleet y del Backoffice.*
+- **La marca entra por tokens bajo `[data-bank='<banco>']`** (`src/bank/bank.css`): cada
+  banco define las mismas `--bank-*` y Tailwind las expone con `@theme inline`
+  (`bg-primary`, `rounded-control`, `font-bank-title`…). `BankScope` es el único lugar que
+  elige el banco. *Porqué: cambiar de banco es cambiar un atributo, sin props de color;
+  fuera de un `BankScope` esos nombres no valen nada, así que los tokens de Fleet no se
+  tocan. La escala de texto lleva prefijo (`text-bank-body`) porque `text-body` ya mide
+  14 px en la interfaz interna.*
+- **`Scaled` mide el tamaño ya escalado** (200 de ancho → 200 × 125) y, a escala, la
+  pantalla va con `pointer-events: none` e `inert`. *Porqué: `transform` no cambia el
+  espacio que ocupa la caja, y el canvas se descuadraría; en el canvas el clic es del nodo.*
+- **`Frame` tiene una variante `'bare'`**: sin campo azul ni hoja, crece con su contenido y
+  conserva `data-frame`. *Porqué: la revisión de `base-app-banco` muestra pantallas de 1280
+  que no caben en el frame de 1040 y no se exporta; `data-frame` deja que `npm run shot`
+  la capture igual.*
+
 ## 2026-10-24
 - **17: los 2 s quietos cuentan desde que el cursor se detiene**, no desde que entra el
   panel (desde el panel quedan ~3 s; los primeros ~0,8 s el cursor aún se mueve). Se

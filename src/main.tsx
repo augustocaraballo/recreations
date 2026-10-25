@@ -1,5 +1,8 @@
 import '@fontsource/poppins/400.css'
 import '@fontsource/poppins/600.css'
+import '@fontsource/manrope/400.css'
+import '@fontsource/manrope/600.css'
+import '@fontsource/manrope/700.css'
 import './system/index.css'
 
 import { StrictMode } from 'react'

@@ -2,7 +2,7 @@ import type { ComponentType } from 'react'
 
 type PieceModule = {
   default: ComponentType
-  frame: { height: number; variant?: 'sheet' | 'loose' }
+  frame: { height?: number; variant?: 'sheet' | 'loose' | 'bare' }
 }
 
 export type Piece = PieceModule & { id: string }

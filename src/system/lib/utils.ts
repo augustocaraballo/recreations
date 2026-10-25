@@ -6,8 +6,22 @@ import { extendTailwindMerge } from 'tailwind-merge'
 const twMerge = extendTailwindMerge({
   extend: {
     theme: {
-      text: ['heading-lg', 'heading-md', 'heading-sm', 'body', 'label', 'caption'],
-      radius: ['badge', 'sm', 'md', 'lg'],
+      text: [
+        'heading-lg',
+        'heading-md',
+        'heading-sm',
+        'body',
+        'label',
+        'caption',
+        // The bank app (src/bank/bank.css).
+        'bank-title',
+        'bank-subtitle',
+        'bank-body',
+        'bank-small',
+        'bank-label',
+        'bank-button',
+      ],
+      radius: ['badge', 'sm', 'md', 'lg', 'control', 'button', 'card'],
       shadow: ['sm', 'md', 'lg', 'xl'],
     },
   },

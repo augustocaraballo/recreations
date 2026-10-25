@@ -142,4 +142,81 @@ export const es = {
       },
     },
   },
+  // The bank app (docs/products/app-banco.md §2–§4). Screen names are not strings: they
+  // are component names, the same in both languages.
+  bank: {
+    panel: {
+      product: 'Cuenta Corriente Pyme',
+      tagline: 'Ábrela 100 % en línea en pocos minutos.',
+      steps: [
+        'Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular.',
+        'La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta.',
+        'Revisa las condiciones de tu cuenta antes de continuar.',
+        'Firmarás en línea con tu cédula de identidad y una foto desde tu celular.',
+      ],
+    },
+    stepper: {
+      progress: 'Paso {n} de {total}',
+      steps: ['Registro', 'Evaluación', 'Oferta', 'Firma'],
+    },
+    continue: 'Continuar',
+    register: {
+      title: 'Registra tu empresa',
+      description: 'Usaremos estos datos para validar tu empresa y crear tu cuenta.',
+      businessRut: 'RUT de la empresa',
+      applicantName: 'Nombre del solicitante',
+      applicantRut: 'RUT del solicitante',
+      phone: 'Teléfono celular',
+      email: 'Correo electrónico',
+      // Each checkbox links its policy: [before, link, after].
+      consent: ['Acepto el ', 'tratamiento de mis datos personales', '.'],
+    },
+    otp: {
+      title: 'Ingresa el código de verificación',
+      description: 'Te enviamos un código de 6 dígitos al {phone}.',
+      notReceived: '¿No te llegó?',
+      resendIn: 'Reenviar código en 0:30',
+      changeNumber: 'Cambiar número',
+    },
+    modal: {
+      close: 'Cerrar',
+      gotIt: 'Entendido',
+      otpError: {
+        title: 'Superaste los intentos permitidos',
+        description:
+          'Por tu seguridad, bloqueamos la verificación por unos minutos. Vuelve a intentarlo más tarde.',
+      },
+      evaluationError: {
+        title: 'Por ahora no podemos abrir tu cuenta',
+        description:
+          'Revisamos los antecedentes de tu empresa y hoy no cumple con los requisitos. Puedes volver a solicitarla más adelante.',
+      },
+    },
+    evaluation: {
+      title: 'Conecta tu empresa con el SII',
+      description: 'Con tu clave SII revisamos los antecedentes tributarios de tu empresa. No la guardamos.',
+      verified: 'Empresa verificada',
+      password: 'Clave SII',
+      showPassword: 'Mostrar clave',
+      authorize: ['Autorizo a Banco Norte a ', 'consultar los antecedentes tributarios', ' de mi empresa en el SII.'],
+      terms: ['Acepto las ', 'condiciones de la evaluación', '.'],
+    },
+    offer: {
+      title: '¡Felicitaciones, tu empresa fue aprobada!',
+      description: 'Tu cuenta está a un paso. Revisa la oferta y continúa para firmar.',
+      includes: 'Incluye tarjeta de débito, chequera digital y transferencias sin costo.',
+    },
+    documents: {
+      title: 'Revisa y acepta tus documentos',
+      description: 'Abre cada documento para leerlo.',
+      items: ['Contrato de cuenta corriente', 'Condiciones generales', 'Tarifas y comisiones'],
+      goToSigning: 'Ir a firmar',
+    },
+    confirmation: {
+      title: '¡Tu cuenta corriente está lista!',
+      description:
+        'Te enviamos un correo con tus datos de acceso. Un ejecutivo te llamará para activar tus productos.',
+      goToAccount: 'Ir a mi cuenta',
+    },
+  },
 }
