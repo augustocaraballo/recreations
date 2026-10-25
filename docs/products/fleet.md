@@ -17,6 +17,7 @@ pantalla se conecta con la siguiente. Las pantallas de la app están en
 - Comparte el sistema de diseño de las recreaciones (`DESIGN.md`) tal cual. Lo nuevo es el
   canvas (§3).
 - Fleet es solo de escritorio.
+- En Fleet se tutea, en todas las piezas.
 
 ## 1. Shell
 Orden: header de la app · sidebar · main (cabecera de la vista, canvas y footer).
@@ -33,7 +34,7 @@ abajo:
 2. **Selector de espacio** [HECHO]: dentro de la cuenta. Un espacio es **UI** o **Logic**, con
    su ícono y su color (royal para UI, verde aguamarina para Logic). En las piezas siempre
    está seleccionado un espacio UI: ícono `Layout` en royal 5. Logic no se construye.
-   - [HECHO] El espacio lleva el nombre del equipo. [RECREACIÓN] **Squad Huemul**.
+   - [HECHO] El espacio lleva el nombre del equipo. [RECREACIÓN] **Squad Onboarding**.
 3. **Menú del espacio**:
    - **Componentes** [HECHO]: screens, compuestos, basics y flows. Siempre activo: abrir un
      flow es estar dentro de Componentes.
@@ -115,7 +116,7 @@ se traducen.
 - Acción: id y mapa de datos.
 
 ## 4. El flow de las piezas
-- Título: **Cuenta corriente para empresas**. Cuenta: Banco Norte. Espacio: Squad Huemul.
+- Título: **Cuenta corriente para empresas**. Cuenta: Banco Norte. Espacio: Squad Onboarding.
 - De izquierda a derecha:
   1. Entrada
   2. `ScreenRegister`
@@ -139,5 +140,5 @@ se traducen.
 | Entrada · Salida | Start · End |
 | OTP (subflujo) | OTP |
 
-No se traducen: Fleet, Banco Norte, Squad Huemul, dev / homo / prod y los nombres de
+No se traducen: Fleet, Banco Norte, Squad Onboarding, dev / homo / prod y los nombres de
 componentes y nodos.
