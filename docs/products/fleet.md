@@ -29,11 +29,18 @@ Norte y la bandera de Chile.
 ### 1.2 Sidebar
 El mismo sidebar gris colapsable del Backoffice (mismos ítems, íconos y estados). De arriba
 abajo:
-1. **Selector de cuenta** [HECHO]: la cuenta está ligada a un banco. "Banco Norte" con la
-   bandera de Chile.
+1. **Selector de cuenta** [HECHO]: la cuenta está ligada a un banco. "Banco Norte", con el
+   ícono `Buildings` en royal 5, como el del espacio (sin bandera: la bandera de Chile queda solo en el header).
+   - **Cuenta y espacio van juntos en una sola caja**, porque son dos niveles de lo mismo
+     (si cambias de cuenta, cambia el espacio): fondo royal 1 con borde royal 3 de 1 px (royal
+     1 solo no se distinguía del gray 2), radio 8. Colapsado: la caja
+     centrada con los dos íconos uno encima del otro (botones de 32 × 32). Abierto
+     (contexto, sin construir): una fila por nivel, ícono + nombre + chevron, con un
+     divisor royal 2 entre las dos.
 2. **Selector de espacio** [HECHO]: dentro de la cuenta. Un espacio es **UI** o **Logic**, con
    su ícono y su color (royal para UI, verde aguamarina para Logic). En las piezas siempre
-   está seleccionado un espacio UI: ícono `Layout` en royal 5. Logic no se construye.
+   está seleccionado un espacio UI: ícono `PencilRuler` en royal 5, que se lee como la parte
+   de front y diseño. Logic no se construye; si aparece, `Function` en aguamarina.
    - [HECHO] El espacio lleva el nombre del equipo. [RECREACIÓN] **Squad Onboarding**.
 3. **Menú del espacio**:
    - **Componentes** [HECHO]: screens, compuestos, basics y flows. Siempre activo: abrir un
@@ -45,15 +52,17 @@ abajo:
    de actividad `ClockCounterClockwise`.
 
 ### 1.3 Cabecera de la vista (un flow) [HECHO]
-La del Backoffice: botón volver (`ArrowLeft`) y el título del flow a la izquierda; a la
+La del Backoffice: botón volver (`ArrowLeft`) y el título del flow, con su ícono de tipo
+(`FlowArrow`, 20 px, royal 5), a la izquierda; a la
 derecha, el control segmentado **Configuración / Diseño**. Diseño es el canvas. **Sin
 Guardar**: Guardar vive en el footer.
 - Contexto: los flows que son plantilla tienen una tercera pestaña, **Variables**.
 
 ### 1.4 Footer [HECHO]
 Barra bajo el canvas, de toda la vista (la misma en Configuración y en Diseño): **Test
-bench** (nunca abierto) a la izquierda; a la derecha, **DevTools**, el selector de ambiente
-(**dev**, homo, prod; se ve "dev"), **Compilar** (secundario) y **Guardar** (primario).
+bench** (ícono `Play`, nunca abierto) a la izquierda; a la derecha, **DevTools** (`Code`),
+el selector de ambiente (**dev**, homo, prod; se ve "dev"; abre hacia arriba), **Compilar**
+(secundario) y **Guardar** (primario). Test bench y DevTools van sin borde.
 
 ## 2. Íconos de tipo [HECHO: cada tipo tiene su ícono y lo acompaña siempre]
 | Tipo | Ícono (Phosphor) |
@@ -77,6 +86,14 @@ con `c1-modal-instanciar`.
   la esquina superior derecha del canvas.
 - **Botón del navegador de nodos** arriba a la izquierda, fijo. [RECREACIÓN] Siempre
   cerrado.
+- **Zoom y pan:** el canvas se arrastra (cursor `grab`; `grabbing` mientras se arrastra) y
+  todo su contenido va a la misma escala. Los cables mantienen 1,5 px en pantalla a
+  cualquier zoom. El navegador, el + y el footer quedan fijos.
+  - [RECREACIÓN] En las piezas, pan libre en los dos ejes, como en Fleet, con tope: el flow
+    no sale del todo de la vista; se permiten como mucho 160 px de pantalla de canvas
+    vacío junto al flow, en los cuatro lados. Sin zoom: la escala es fija y la fija el
+    estado inicial de cada pieza, con el flow centrado en vertical y **al menos 32 px de
+    canvas libre arriba y abajo**.
 
 ### 3.1 Nodos
 Todos claros, con un borde un paso más oscuro. Seleccionado: outline royal 5 de 2 px.
@@ -84,8 +101,8 @@ Todos claros, con un borde un paso más oscuro. Seleccionado: outline royal 5 de
 | Nodo | Forma | Color | Ícono |
 | --- | --- | --- | --- |
 | Screen | Título arriba (ícono + nombre del componente) y debajo la miniatura de la pantalla | Título sin fondo; miniatura con borde gray 3 | `Browser` |
-| Decisión | Rombo | green 1, borde green 3 | `ArrowsSplit` |
-| Acción | Cuadrado, con su nombre | red 1, borde red 3 | `Lightning` |
+| Decisión | Rombo (caja de 64, su diagonal), con su nombre (su id) arriba, centrado | green 1, borde green 3 | `ArrowsSplit` girado −90° desde el original: el tallo a la izquierda, donde entra el cable, y las ramas abriéndose hacia la derecha, con las puntas de flecha a la derecha, en la dirección del flow |
+| Acción | Cuadrado de lado 0,75 de la diagonal del rombo (48), para que pese lo mismo que la Decisión, con su nombre arriba, centrado | red 1, borde red 3 | `Lightning` (mismo tamaño que el de la Decisión) |
 | Entrada · Salida | Píldora con el texto, sin ícono | royal 1, borde royal 3, texto royal 7 | — |
 | Subflujo (plantilla) | Recuadro con borde royal 5, fondo transparente, el nombre del flow arriba y sus screens dentro | royal | — |
 
@@ -128,6 +145,9 @@ se traducen.
        [HECHO: la firma biométrica la hacía un proveedor externo, fuera de Fleet] →
        `ScreenConfirmation` → Salida.
      - `rejected` → `ModalEvaluationError` → la misma Salida.
+  - La Decisión se llama **`EvaluationDecision`**.
+  - La Salida va **entre las dos filas**, a la derecha de `ScreenConfirmation`: los dos
+    cables que llegan a ella son curvas en S suaves, sin cruzar nodos.
 
 ## 5. Textos en inglés
 | Español | Inglés |

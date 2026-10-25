@@ -32,7 +32,7 @@ export function Stage({ piece, rec }: StageProps) {
 
   const Content = piece.default
   const frame = (
-    <Frame height={piece.frame.height} variant={piece.frame.variant}>
+    <Frame height={piece.frame.height} width={piece.frame.width} variant={piece.frame.variant}>
       <Content key={take} />
     </Frame>
   )
@@ -43,7 +43,7 @@ export function Stage({ piece, rec }: StageProps) {
 
   return (
     <main className="flex min-h-screen flex-col items-center gap-6 bg-gray-2 p-8">
-      <nav className="flex w-[1040px] items-center gap-4 text-body">
+      <nav className="flex items-center gap-4 text-body" style={{ width: piece.frame.width ?? 1040 }}>
         <a className="text-royal-5 hover:text-royal-6" href="/">
           {t.stage.index}
         </a>

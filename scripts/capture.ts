@@ -23,18 +23,27 @@ if (lang !== 'es' && lang !== 'en') {
 const jobs = review
   ? (['es', 'en'] as const).map((l) => ({ lang: l, path: `exports/_review/${id}-${l}.png` }))
   : [{ lang, path: `exports/${lang}/${id}.png` }]
-// The frame is 1040 px wide at 1x (src/stage/Frame.tsx); final PNGs are 1600 px wide.
-const scale = review ? 1 : 1600 / 1040
 
 const server = await createServer({ logLevel: 'error', server: { port: 5199 } })
 await server.listen()
 const base = server.resolvedUrls!.local[0]
 const browser = await chromium.launch()
 
+// Final PNGs are 1600 px wide whatever the frame's width at 1x (1040, or 1280 panoramic),
+// so the frame is measured once before setting the device scale factor.
+async function frameWidth() {
+  const page = await browser.newPage({ viewport: { width: 1600, height: 1400 } })
+  await page.goto(`${base}${id}?rec=1`)
+  const box = await page.locator('[data-frame]').boundingBox()
+  await page.close()
+  return box!.width
+}
+const scale = review ? 1 : 1600 / (await frameWidth())
+
 try {
   for (const job of jobs) {
     const page = await browser.newPage({
-      viewport: { width: 1400, height: 1400 },
+      viewport: { width: 1600, height: 1400 },
       deviceScaleFactor: scale,
     })
     await page.goto(`${base}${id}?rec=1&lang=${job.lang}`)

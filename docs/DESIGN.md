@@ -132,6 +132,9 @@ del texto que acompaña.
 - El botón de acciones (menú de una fila, de una cabecera, de cualquier objeto) usa **tres
   puntos verticales** (`DotsThreeVertical`), en todas las interfaces de todos los casos.
 - Volver: flecha a la izquierda (`ArrowLeft`) en un botón secundario de 32 × 32.
+- **Un componente con nombre lleva su ícono de tipo** (`fleet.md` §2) a la izquierda del
+  nombre, en todas las piezas: en el título de la cabecera de la vista, a 20 px en royal 5. Si es una
+  instancia de plantilla, el ícono con su indicador (se define en `c1-modal-instanciar`).
 
 ## Movimiento
 - Lo que traen shadcn/Radix (popover, modal, select), sin cambios.
@@ -185,7 +188,8 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   celdas de la columna (o del elemento).
 - **Campos (input, select):** 32 px, borde gray 3, radio 8, body gray 8. Rótulo encima en
   label gray 7. Foco: anillo sky 5, solo con teclado (`focus-visible`): elegir con el mouse
-  no deja el campo marcado.
+  no deja el campo marcado. Un select pegado al borde inferior (como el del footer de
+  Fleet) abre hacia arriba (`side="top"`).
 - **Switch:** activo sky 6, inactivo gray 4.
 - **Control segmentado:** contenedor gray 2, radio 8. Segmento activo: blanco, shadow-sm,
   texto gray 9 600.

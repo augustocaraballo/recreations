@@ -2,7 +2,8 @@ import type { ComponentType } from 'react'
 
 type PieceModule = {
   default: ComponentType
-  frame: { height?: number; variant?: 'sheet' | 'loose' | 'bare' }
+  // width: 1040 by default; 1280 for the panoramic exception (DESIGN.md).
+  frame: { height?: number; width?: number; variant?: 'sheet' | 'loose' | 'bare' }
 }
 
 export type Piece = PieceModule & { id: string }

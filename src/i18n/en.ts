@@ -140,6 +140,35 @@ export const en: Dict = {
       },
     },
   },
+  fleet: {
+    product: 'Fleet',
+    space: 'Squad Onboarding',
+    sidebar: {
+      components: 'Components',
+      info: 'Info',
+      users: 'Users & permissions',
+      apis: 'APIs',
+      tests: 'Tests',
+      activity: 'Activity log',
+    },
+    flowTitle: 'Business checking account',
+    modes: {
+      settings: 'Settings',
+      design: 'Design',
+    },
+    footer: {
+      testBench: 'Test bench',
+      devTools: 'DevTools',
+      compile: 'Compile',
+      save: 'Save',
+    },
+    canvas: {
+      start: 'Start',
+      end: 'End',
+      navigator: 'Node navigator',
+      addNode: 'Add node',
+    },
+  },
   bank: {
     panel: {
       product: 'Business Checking Account',

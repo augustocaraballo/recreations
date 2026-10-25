@@ -204,3 +204,17 @@ export function ScreenConfirmation() {
     </ScreenLayout>
   )
 }
+
+// The screens by component name, for whoever places them by name (the Fleet canvas).
+export const screens = {
+  ScreenRegister,
+  ScreenOtp,
+  ModalOtpError,
+  ScreenEvaluation,
+  ModalEvaluationError,
+  ScreenOffer,
+  ScreenDocuments,
+  ScreenConfirmation,
+}
+
+export type ScreenName = keyof typeof screens

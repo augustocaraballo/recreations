@@ -37,8 +37,9 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
 // focus is not returned to the trigger; after a keyboard pick it is, ring included.
 let closedByPointer = false
 
-// Opens below the trigger, at its width, like a popover (radius 12, shadow-md), and
-// never flips, so every take looks the same.
+// Opens below the trigger (or above, with side="top", near the bottom edge), at its
+// width, like a popover (radius 12, shadow-md), and never flips, so every take looks the
+// same.
 function SelectContent({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
     <SelectPrimitive.Portal container={usePortalContainer()}>
@@ -55,7 +56,7 @@ function SelectContent({ className, children, ...props }: React.ComponentProps<t
           closedByPointer = false
         }}
         className={cn(
-          'relative z-50 min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) rounded-md bg-white text-body text-gray-8 shadow-md data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2',
+          'relative z-50 min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) rounded-md bg-white text-body text-gray-8 shadow-md data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2',
           className,
         )}
         {...props}

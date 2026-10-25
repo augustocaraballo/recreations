@@ -4,6 +4,54 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-25 · c1-flujo-en-fleet-ui, ronda 3 (Augusto; manda sobre la ronda 2)
+- **Zoom 0,915** (antes 1,047), con el frame de 1040 × 676: la escala sale del alto, con el
+  flow centrado y **al menos 32 px de canvas libre arriba y abajo**; la Entrada a 24 px del
+  borde izquierdo (en `fleet.md` §3). *Porqué: el recuadro del subflujo OTP tocaba los
+  bordes de arriba y de abajo.* Con 32 px exactos da 0,915, no 0,94: manda la regla.
+- **Estado final: la Salida, `ScreenConfirmation` y el cable del rechazo llegando, sin el
+  modal.** *Porqué: con zoom, la Salida y el modal no entran juntos; la rama ya se vio en el
+  arrastre del medio.*
+- **Cuenta (`Buildings`) en royal 5**, como el espacio. *Porqué: decisión de Augusto.*
+- **Ícono de la Decisión girado −90° desde el original**: tallo a la izquierda, puntas de
+  flecha a la derecha, verificado en una captura ampliada. *Porqué: en la ronda 2 quedó al
+  revés del flow (+90°).*
+
+## 2026-10-25 · c1-flujo-en-fleet-ui, ronda 2 (Augusto; manda sobre la ronda 1)
+- **Frame de 1040 × 676**, como `c3-backoffice-chile` (export 1600 × 1040). **Más zoom
+  (1,047)**: la escala sale del estado inicial (la Entrada junto al borde izquierdo y el
+  borde derecho cortando `ModalOtpError` por la mitad). *Porqué: las miniaturas tienen que
+  leerse como pantallas en el sitio.*
+- **Pan libre en los dos ejes**, con tope a 160 px de canvas vacío junto al flow (en
+  `fleet.md` §3). *Porqué: así se arrastra en Fleet; el tope evita perder el flow.*
+- **Ícono del título de la vista en royal 5** (en `DESIGN.md`). *Porqué: decisión de
+  Augusto.*
+- **Decisión con nombre (`EvaluationDecision`) e ícono apuntando a la derecha; Acción de 48
+  (0,75 de la diagonal del rombo)**, con el mismo ícono de 24 (en `fleet.md` §3.1).
+  *Porqué: el ícono sigue la dirección del flow y los dos nodos pesan lo mismo.*
+- **La Salida entre las dos filas**, y fuera la opción `bendAt` de los cables. *Porqué: el
+  cable del rechazo se veía como una escuadra; ahora los dos que llegan a la Salida son S
+  suaves.*
+- **Caja de cuenta y espacio con borde royal 3.** *Porqué: royal 1 solo no se distinguía del
+  gray 2 del sidebar.*
+
+## 2026-10-25 · c1-flujo-en-fleet-ui, ronda 1 (Augusto)
+- **La pieza pasa a video, con frame normal de 1040** y pan horizontal del canvas, con tope
+  en los dos extremos. Escala fija de la Entrada a la Decisión (0,626) y alto de 600. Se
+  deja la excepción panorámica (el soporte de `width` en Frame y capture.ts se queda).
+  *Porqué: en el sitio, el PNG panorámico se veía a ×0,23 y las miniaturas (~55 px) no se
+  entendían como pantallas.*
+- **Cables a 1,5 px en pantalla**, con el grosor dividido por la escala. *Porqué: a escala
+  quedaban de ~0,6 px y se perdían en la retícula. `vector-effect: non-scaling-stroke` no
+  sirve: Chrome no cuenta el `transform` CSS de un ancestro HTML.*
+- **Un componente con nombre lleva su ícono de tipo** (en `DESIGN.md`): el título del flow
+  con `FlowArrow`. *Porqué: el tipo acompaña siempre al componente (`fleet.md` §2).*
+- **Test bench con `Play`** y **el select de ambiente abre hacia arriba** (en `DESIGN.md`
+  y `fleet.md`). *Porqué: el footer está abajo de todo y se reusa en los videos que siguen.*
+- **Cuenta y espacio en una sola caja royal 1** en el sidebar; cuenta con `Buildings` (sin
+  bandera) y espacio UI con `PencilRuler` (en `fleet.md` §1.2). *Porqué: son dos niveles
+  de lo mismo y se veían como dos cosas sueltas; la bandera queda solo en el header.*
+
 ## 2026-10-25 · base-app-banco, ronda 2 (Augusto; manda sobre la ronda 1)
 Reglas generales de la app del banco (también en `products/app-banco.md`):
 - **Bloque de contenido centrado** en vertical y en horizontal bajo el stepper, en todas

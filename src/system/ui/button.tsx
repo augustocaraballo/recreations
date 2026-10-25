@@ -12,6 +12,7 @@ const buttonVariants = cva(
         primary: 'bg-sky-6 text-white hover:bg-sky-7',
         secondary: 'border border-gray-3 bg-white text-gray-8 hover:bg-gray-1',
         destructive: 'bg-red-6 text-white hover:bg-red-7',
+        ghost: 'text-gray-8 hover:bg-gray-1',
       },
     },
     defaultVariants: {

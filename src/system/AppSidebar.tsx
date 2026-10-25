@@ -1,5 +1,5 @@
 import { CaretDoubleLeftIcon, CaretDoubleRightIcon, type Icon } from '@phosphor-icons/react'
-import { Fragment } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { cn } from '@/system/lib/utils'
 
 export type SidebarItem = {
@@ -15,9 +15,11 @@ type AppSidebarProps = {
   activeKey: string
   // Closed: 56 px, icons only.
   collapsed?: boolean
+  // Above the menu: Fleet's account and space selectors.
+  selectors?: ReactNode
 }
 
-export function AppSidebar({ title, groups, activeKey, collapsed = false }: AppSidebarProps) {
+export function AppSidebar({ title, groups, activeKey, collapsed = false, selectors }: AppSidebarProps) {
   const Toggle = collapsed ? CaretDoubleRightIcon : CaretDoubleLeftIcon
 
   return (
@@ -28,6 +30,7 @@ export function AppSidebar({ title, groups, activeKey, collapsed = false }: AppS
           <Toggle size={16} />
         </button>
       </div>
+      {selectors}
       <nav className="flex flex-col gap-1">
         {groups.map((items, index) => (
           <Fragment key={index}>

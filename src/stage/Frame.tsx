@@ -4,19 +4,21 @@ import { PortalContainerContext } from '@/system/lib/portal'
 type FrameProps = {
   // Required for 'sheet' and 'loose'; a bare frame grows with its content.
   height?: number
+  // 1040, or 1280 for the panoramic exception (DESIGN.md).
+  width?: number
   // 'sheet': the work view, cropped. 'loose': one component in place of the sheet.
   // 'bare': a review page that is not exported (base-app-banco), with no field or sheet.
   variant?: 'sheet' | 'loose' | 'bare'
   children: ReactNode
 }
 
-// The blue field (1040 px wide) with the white sheet centered: 32 px of blue above and
+// The blue field (1040 px wide, or 1280 panoramic) with the white sheet centered: 32 px of blue above and
 // on both sides, top corners rounded, running off the bottom edge. Popovers portal into
 // the sheet; `contain: paint` makes it their containing block, so they are clipped with
 // it. A loose component takes the sheet's place: centered, the same top margin and top
 // radius, cut by the bottom edge, with no shadow. `overflow-clip`, not hidden: focusing a
 // field must not scroll the frame to show the 16 px of sheet below its edge.
-export function Frame({ height, variant = 'sheet', children }: FrameProps) {
+export function Frame({ height, width = 1040, variant = 'sheet', children }: FrameProps) {
   const [sheet, setSheet] = useState<HTMLDivElement | null>(null)
 
   if (variant === 'bare') {
@@ -28,7 +30,7 @@ export function Frame({ height, variant = 'sheet', children }: FrameProps) {
   }
 
   return (
-    <div data-frame className="relative w-[1040px] overflow-clip bg-field" style={{ height }}>
+    <div data-frame className="relative overflow-clip bg-field" style={{ width, height }}>
       {variant === 'sheet' ? (
         <div
           ref={setSheet}

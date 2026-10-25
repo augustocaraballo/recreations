@@ -142,6 +142,37 @@ export const es = {
       },
     },
   },
+  // Fleet UI (docs/products/fleet.md §5). Node and component names are identifiers and
+  // live in src/data/fleet.ts.
+  fleet: {
+    product: 'Fleet',
+    space: 'Squad Onboarding',
+    sidebar: {
+      components: 'Componentes',
+      info: 'Información',
+      users: 'Usuarios y permisos',
+      apis: 'APIs',
+      tests: 'Pruebas',
+      activity: 'Registro de actividad',
+    },
+    flowTitle: 'Cuenta corriente para empresas',
+    modes: {
+      settings: 'Configuración',
+      design: 'Diseño',
+    },
+    footer: {
+      testBench: 'Test bench',
+      devTools: 'DevTools',
+      compile: 'Compilar',
+      save: 'Guardar',
+    },
+    canvas: {
+      start: 'Entrada',
+      end: 'Salida',
+      navigator: 'Navegador de nodos',
+      addNode: 'Añadir nodo',
+    },
+  },
   // The bank app (docs/products/app-banco.md §2–§4). Screen names are not strings: they
   // are component names, the same in both languages.
   bank: {
