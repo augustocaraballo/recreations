@@ -229,3 +229,82 @@ Para `en.ts`. Los nombres de pantalla, de banco y de empresa, y el RUT, no se tr
 
 "Review" y no "Underwriting" en el stepper: lo lee el solicitante, no el banco. El glosario
 del Backoffice (Underwriting) sigue igual.
+
+## 7. Banco Cardinal
+Se agrega con los mismos nombres de token que Norte: cambiar de banco es cambiar
+`data-bank`. Mismas pantallas, mismo layout (fondo blanco, panel a la derecha, stepper,
+bloque centrado). Lo que cambia es la marca y el trato: **usted**.
+
+### 7.1 Marca
+| Token | Cardinal |
+| --- | --- |
+| `brand-0` … `brand-9` | #FFF5FB · #FFE7F4 · #FFD1E8 · #FFB2D6 · #FA8BBA · #DA6399 · #B33F76 · #95295F · #78194A · #540932 |
+| `primary` (botón) | brand 6 · #B33F76 |
+| `primary-hover` · `primary-pressed` | brand 7 · brand 8 |
+| `on-primary` | blanco |
+| `accent` | brand 5 · #DA6399 |
+| `subtle-bg` · `subtle-border` · `subtle-text` | brand 1 · brand 3 · brand 8 |
+| `link` | brand 7 |
+| `page` | blanco (como en todos los bancos) |
+| Tipografía | Títulos **Source Serif 4** 600; texto **IBM Plex Sans** 400 y 600 |
+| Radio de controles · botón · cards y avisos | **0 · 0 · 0** (sin radios) |
+| Trato | usted |
+
+- Fuentes nuevas, aprobadas por Augusto: `@fontsource/source-serif-4` y
+  `@fontsource/ibm-plex-sans`, servidas en local.
+- Foto: `src/assets/banks/cardinal.jpg` (Pexels, 6016 × 4016, horizontal). Reducirla a
+  1200 px de ancho. Mismo criterio de encuadre: nunca cortar una cara.
+
+### 7.2 Textos de Cardinal (español)
+Lo que no aparece aquí es igual que en Norte (rótulos de campos, nombres de documentos,
+producto, datos). En inglés, Cardinal usa los mismos textos que Norte, salvo los títulos de
+`ScreenRegister`, `ScreenOtp`, `ScreenEvaluation` y `ScreenDocuments`, que empiezan con
+"Please" ("Please register your business", "Please enter the verification code", "Please
+connect your business with the SII", "Please review and accept your documents"). El nombre
+del banco sale del banco, no del texto ("Autorizo a Banco Cardinal…").
+
+| Dónde | Norte (tú) | Cardinal (usted) |
+| --- | --- | --- |
+| Panel | Ábrela 100 % en línea en pocos minutos. | Ábrala 100 % en línea en pocos minutos. |
+| Panel, paso 1 | Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular. | Tenga a mano su cédula de identidad, la clave SII de su empresa y su celular. |
+| Panel, paso 2 | La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta. | La evaluación toma menos de un minuto. Su clave SII solo se usa para esta consulta. |
+| Panel, paso 3 | Revisa las condiciones de tu cuenta antes de continuar. | Revise las condiciones de su cuenta antes de continuar. |
+| Panel, paso 4 | Firmarás en línea con tu cédula de identidad y una foto desde tu celular. | Firmará en línea con su cédula de identidad y una foto desde su celular. |
+| `ScreenRegister` | Registra tu empresa / Usaremos estos datos para validar tu empresa y crear tu cuenta. | Registre su empresa / Usaremos estos datos para validar su empresa y crear su cuenta. |
+| `ScreenOtp` | Ingresa el código de verificación / Te enviamos un código de 6 dígitos al +56 9 •••• 4821. / ¿No te llegó? | Ingrese el código de verificación / Le enviamos un código de 6 dígitos al +56 9 •••• 4821. / ¿No le llegó? |
+| `ModalOtpError` | Superaste los intentos permitidos / Por tu seguridad… Vuelve a intentarlo más tarde. | Superó los intentos permitidos / Por su seguridad, bloqueamos la verificación por unos minutos. Vuelva a intentarlo más tarde. |
+| `ScreenEvaluation` | Conecta tu empresa con el SII / Con tu clave SII revisamos los antecedentes tributarios de tu empresa. No la guardamos. | Conecte su empresa con el SII / Con su clave SII revisamos los antecedentes tributarios de su empresa. No la guardamos. |
+| `ModalEvaluationError` | Por ahora no podemos abrir tu cuenta / Revisamos los antecedentes de tu empresa… Puedes volver a solicitarla más adelante. | Por ahora no podemos abrir su cuenta / Revisamos los antecedentes de su empresa y hoy no cumple con los requisitos. Puede volver a solicitarla más adelante. |
+| `ScreenOffer` | ¡Felicitaciones, tu empresa fue aprobada! / Tu cuenta está a un paso. Revisa la oferta y continúa para firmar. | ¡Felicitaciones, su empresa fue aprobada! / Su cuenta está a un paso. Revise la oferta y continúe para firmar. |
+| `ScreenDocuments` | Revisa y acepta tus documentos / Abre cada documento para leerlo. | Revise y acepte sus documentos / Abra cada documento para leerlo. |
+| `ScreenConfirmation` | ¡Tu cuenta corriente está lista! / Te enviamos un correo con tus datos de acceso. Un ejecutivo te llamará para activar tus productos. | ¡Su cuenta corriente está lista! / Le enviamos un correo con sus datos de acceso. Un ejecutivo lo llamará para activar sus productos. |
+
+### 7.3 La app de contacto de Cardinal (solo Cardinal)
+Una app chica que Squad Cuentas ya tenía publicada: aparece como miniaturas en el listado
+de Componentes de `c1-modal-instanciar`. Mismo layout, **sin stepper** (es de un solo paso).
+Panel de marca con la foto de Cardinal y otro texto: "Banca Empresas" (title) / "Un
+ejecutivo lo contactará en horario hábil." (small), sin lista de pasos.
+
+**`ScreenContactForm`**
+- "Hable con un ejecutivo" / "Déjenos sus datos y un ejecutivo de empresas lo contactará."
+- Campos (label flotante): RUT de la empresa · Nombre · Teléfono celular (+56) · Correo
+  electrónico.
+- Checkbox en su caja: "Acepto el [tratamiento de mis datos personales]."
+- Botón "Enviar", deshabilitado.
+
+**`ScreenContactSuccess`**
+- Centrado. `CheckCircle` grande, verde.
+- "Recibimos sus datos" / "Un ejecutivo lo contactará en las próximas horas hábiles."
+- Botón "Volver al inicio", habilitado.
+
+| Español | Inglés |
+| --- | --- |
+| Banca Empresas | Business Banking |
+| Un ejecutivo lo contactará en horario hábil. | A banker will contact you during business hours. |
+| Hable con un ejecutivo | Talk to a banker |
+| Déjenos sus datos y un ejecutivo de empresas lo contactará. | Leave your details and a business banker will contact you. |
+| Nombre | Name |
+| Enviar | Send |
+| Recibimos sus datos | We've received your details |
+| Un ejecutivo lo contactará en las próximas horas hábiles. | A banker will contact you within the next business hours. |
+| Volver al inicio | Back to home |

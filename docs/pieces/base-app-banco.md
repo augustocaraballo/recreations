@@ -138,3 +138,29 @@ Mandan sobre la ronda 1. Las reglas 1 a 4 también van a `products/app-banco.md`
    3. Revisa las condiciones de tu cuenta antes de continuar.
    4. Firmarás en línea con tu cédula de identidad y una foto desde tu celular.
    - El texto de la confirmación ("Desde tu cuenta podrás descargar…") se elimina.
+
+## Fase Cardinal (25 oct 2026)
+Se adelanta antes de `c1-modal-instanciar` (decisión de Augusto): las cards del listado de
+Squad Cuentas llevan miniaturas reales de Banco Cardinal.
+
+**Qué se construye** (`products/app-banco.md` §7):
+- El bloque `[data-bank='cardinal']` con sus tokens, y las dos fuentes nuevas
+  (`@fontsource/source-serif-4` y `@fontsource/ibm-plex-sans`, aprobadas).
+- Los textos de Cardinal (usted) en es y en, para las 8 pantallas. El texto que cambia por
+  banco sale del banco elegido, igual que la marca.
+- `ScreenContactForm` y `ScreenContactSuccess`, solo para Cardinal.
+- La foto `cardinal.jpg` reducida a 1200 px.
+
+**Página de revisión:** la misma de la base, con un selector Norte / Cardinal (o
+`?bank=cardinal`) que cambia `data-bank` sin tocar nada más. Las dos pantallas de
+contacto aparecen solo con Cardinal.
+
+**Checklist**
+- [ ] Cambiar de banco es cambiar `data-bank`: ningún componente recibe el banco por props
+      de color o de texto.
+- [ ] Cardinal sin radios en controles, botones y cards; títulos en Source Serif 4.
+- [ ] Fondo blanco en los dos bancos.
+- [ ] Trato de usted en todo Cardinal (es); "Please" en los cuatro títulos (en).
+- [ ] Ninguna cara cortada en la foto.
+- [ ] Norte se ve igual que antes (comparar capturas).
+- [ ] `npm run check` pasa; capturas de revisión en es y en, de los dos bancos.
