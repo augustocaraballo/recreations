@@ -35,7 +35,7 @@ piezas que las reusan.
 | --- | --- | --- | --- | --- |
 | 1 | `base-app-banco` (A4, Norte) | Base, sin export | Tokens por banco, Manrope, las 8 pantallas de la app a tamaño real y a escala | ✅ (Norte) |
 | 2 | `c1-flujo-en-fleet-ui` | MP4 | Shell de Fleet, canvas, nodos, conectores y cables; pan libre en los dos ejes | ✅ aprobada, sin grabar |
-| 3 | `base-app-banco` (Cardinal) | Base | Tokens de Cardinal, Source Serif 4 e IBM Plex Sans, textos de usted y la app de contacto (2 pantallas). Se adelanta para las miniaturas del listado | ⏳ |
+| 3 | `base-app-banco` (Cardinal) | Base | Tokens de Cardinal, Source Serif 4 e IBM Plex Sans, textos de usted y la app de contacto (2 pantallas). Se adelanta para las miniaturas del listado | ✅ |
 | 4 | `c1-otp-como-nodo` | MP4 | Añadir un nodo, abrir un subflujo, conectar cables | ⏳ |
 | 5 | `c1-modal-instanciar` | MP4 | Modal de Crear componente en 4 pasos: tipo, plantilla, versión con su Markdown y loading | ⏳ |
 | 6 | `c1-instanciar-y-cambiar-banco` | MP4 | Arranca después del loading del modal: listado con lo instanciado, canvas, galería y selector de modo | ⏳ |

@@ -229,7 +229,7 @@ export const es = {
       verified: 'Empresa verificada',
       password: 'Clave SII',
       showPassword: 'Mostrar clave',
-      authorize: ['Autorizo a Banco Norte a ', 'consultar los antecedentes tributarios', ' de mi empresa en el SII.'],
+      authorize: ['Autorizo a {bank} a ', 'consultar los antecedentes tributarios', ' de mi empresa en el SII.'],
       terms: ['Acepto las ', 'condiciones de la evaluación', '.'],
     },
     offer: {
@@ -248,6 +248,76 @@ export const es = {
       description:
         'Te enviamos un correo con tus datos de acceso. Un ejecutivo te llamará para activar tus productos.',
       goToAccount: 'Ir a mi cuenta',
+    },
+    // The contact app, published by Banco Cardinal only (app-banco.md §7.3). It reuses
+    // the field labels and the consent of `register`.
+    contact: {
+      panel: {
+        title: 'Banca Empresas',
+        tagline: 'Un ejecutivo lo contactará en horario hábil.',
+      },
+      form: {
+        title: 'Hable con un ejecutivo',
+        description: 'Déjenos sus datos y un ejecutivo de empresas lo contactará.',
+        name: 'Nombre',
+        send: 'Enviar',
+      },
+      success: {
+        title: 'Recibimos sus datos',
+        description: 'Un ejecutivo lo contactará en las próximas horas hábiles.',
+        backToHome: 'Volver al inicio',
+      },
+    },
+  },
+  // What Banco Cardinal says differently (usted, app-banco.md §7.2); the rest of `bank`
+  // is shared. Arrays replace the whole array.
+  bankCardinal: {
+    panel: {
+      tagline: 'Ábrala 100 % en línea en pocos minutos.',
+      steps: [
+        'Tenga a mano su cédula de identidad, la clave SII de su empresa y su celular.',
+        'La evaluación toma menos de un minuto. Su clave SII solo se usa para esta consulta.',
+        'Revise las condiciones de su cuenta antes de continuar.',
+        'Firmará en línea con su cédula de identidad y una foto desde su celular.',
+      ],
+    },
+    register: {
+      title: 'Registre su empresa',
+      description: 'Usaremos estos datos para validar su empresa y crear su cuenta.',
+    },
+    otp: {
+      title: 'Ingrese el código de verificación',
+      description: 'Le enviamos un código de 6 dígitos al {phone}.',
+      notReceived: '¿No le llegó?',
+    },
+    modal: {
+      otpError: {
+        title: 'Superó los intentos permitidos',
+        description:
+          'Por su seguridad, bloqueamos la verificación por unos minutos. Vuelva a intentarlo más tarde.',
+      },
+      evaluationError: {
+        title: 'Por ahora no podemos abrir su cuenta',
+        description:
+          'Revisamos los antecedentes de su empresa y hoy no cumple con los requisitos. Puede volver a solicitarla más adelante.',
+      },
+    },
+    evaluation: {
+      title: 'Conecte su empresa con el SII',
+      description: 'Con su clave SII revisamos los antecedentes tributarios de su empresa. No la guardamos.',
+    },
+    offer: {
+      title: '¡Felicitaciones, su empresa fue aprobada!',
+      description: 'Su cuenta está a un paso. Revise la oferta y continúe para firmar.',
+    },
+    documents: {
+      title: 'Revise y acepte sus documentos',
+      description: 'Abra cada documento para leerlo.',
+    },
+    confirmation: {
+      title: '¡Su cuenta corriente está lista!',
+      description:
+        'Le enviamos un correo con sus datos de acceso. Un ejecutivo lo llamará para activar sus productos.',
     },
   },
 }

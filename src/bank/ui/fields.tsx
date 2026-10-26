@@ -55,8 +55,8 @@ type CheckboxProps = {
 // Each checkbox in its own gray 1 box; stack them with 8 px between boxes.
 export function Checkbox({ text: [before, link, after] }: CheckboxProps) {
   return (
-    <span className="flex items-start gap-3 rounded-md bg-gray-1 p-4 text-bank-small">
-      <span className="size-5 shrink-0 rounded-badge border border-gray-4 bg-white" />
+    <span className="flex items-start gap-3 rounded-control bg-gray-1 p-4 text-bank-small">
+      <span className="size-5 shrink-0 rounded-mark border border-gray-4 bg-white" />
       <span>
         {before}
         <span className="text-primary underline underline-offset-2">{link}</span>

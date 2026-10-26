@@ -37,6 +37,8 @@ banco. Cardinal se define después con los mismos nombres.
 | `page` (fondo) | blanco, en todos los bancos: la marca nunca pinta el fondo del contenido |
 | Tipografía | **Manrope**: títulos 700, texto 400 y 600 |
 | Radio de controles · botón · cards y avisos | 12 · píldora (999) · 16 |
+| Radio de marcas (`radius-mark`: cuadrito del checkbox, segmentos del stepper) | 4 |
+| Título de pantalla (`title`) · alto del botón | 24 / 32 · 48 |
 | Trato | tú |
 
 - Neutros y semánticos: los de `DESIGN.md` (texto principal gray 9, secundario gray 7,
@@ -48,7 +50,7 @@ banco. Cardinal se define después con los mismos nombres.
 ### Escala tipográfica
 | Rol | Tamaño / interlineado | Peso |
 | --- | --- | --- |
-| title | 24 / 32 | título de la marca |
+| title | 24 / 32 (token por banco: Cardinal 28 / 36) | título de la marca |
 | subtitle | 18 / 26 | título de la marca |
 | body | 16 / 24 | 400 |
 | small | 14 / 20 | 400 |
@@ -247,7 +249,9 @@ bloque centrado). Lo que cambia es la marca y el trato: **usted**.
 | `link` | brand 7 |
 | `page` | blanco (como en todos los bancos) |
 | Tipografía | Títulos **Source Serif 4** 600; texto **IBM Plex Sans** 400 y 600 |
-| Radio de controles · botón · cards y avisos | **0 · 0 · 0** (sin radios) |
+| Radio de controles · botón · cards, avisos y modales | **4 · 4 · 4**: el banco más sobrio, pero no 100 % puntiagudo |
+| Radio de marcas (`radius-mark`) | 2 |
+| Título de pantalla (`title`) · alto del botón | **28 / 36** · **40** |
 | Trato | usted |
 
 - Fuentes nuevas, aprobadas por Augusto: `@fontsource/source-serif-4` y

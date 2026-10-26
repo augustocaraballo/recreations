@@ -33,10 +33,13 @@
   --radius-control: var(--bank-radius-control);
   --radius-button: var(--bank-radius-button);
   --radius-card: var(--bank-radius-card);
+  /* Small marks: the checkbox square and the stepper segments (4 px tall, so 4 rounds
+     them fully). Circles (icon backdrops, the modal's X) stay round in every bank. */
+  --radius-mark: var(--bank-radius-mark);
 
-  /* The type scale is the same for every bank; only the title face and weight change. */
-  --text-bank-title: 24px;
-  --text-bank-title--line-height: 32px;
+  /* The type scale is the same for every bank, except the title's size, face and weight. */
+  --text-bank-title: var(--bank-title-size);
+  --text-bank-title--line-height: var(--bank-title-line-height);
   --text-bank-title--font-weight: var(--bank-title-weight);
   --text-bank-subtitle: 18px;
   --text-bank-subtitle--line-height: 26px;
@@ -79,12 +82,60 @@
   --bank-font-title: 'Manrope', sans-serif;
   --bank-font-text: 'Manrope', sans-serif;
   --bank-title-weight: 700;
+  --bank-title-size: 24px;
+  --bank-title-line-height: 32px;
 
   --bank-radius-control: 12px;
   --bank-radius-button: 999px;
   --bank-radius-card: 16px;
+  --bank-radius-mark: 4px;
+
+  --bank-button-height: 48px;
 
   /* The panel photo, 1200 px wide, framed on the two people; both faces stay whole. */
   --bank-photo: url('../assets/banks/norte.jpg');
   --bank-photo-position: 65% center;
+}
+
+/* Banco Cardinal (app-banco.md §7.1): same names; small radii, shorter buttons and a
+   larger serif title, the soberest of the banks. */
+[data-bank='cardinal'] {
+  --bank-brand-0: #fff5fb;
+  --bank-brand-1: #ffe7f4;
+  --bank-brand-2: #ffd1e8;
+  --bank-brand-3: #ffb2d6;
+  --bank-brand-4: #fa8bba;
+  --bank-brand-5: #da6399;
+  --bank-brand-6: #b33f76;
+  --bank-brand-7: #95295f;
+  --bank-brand-8: #78194a;
+  --bank-brand-9: #540932;
+
+  --bank-primary: var(--bank-brand-6);
+  --bank-primary-hover: var(--bank-brand-7);
+  --bank-primary-pressed: var(--bank-brand-8);
+  --bank-on-primary: #fff;
+  --bank-accent: var(--bank-brand-5);
+  --bank-subtle-bg: var(--bank-brand-1);
+  --bank-subtle-border: var(--bank-brand-3);
+  --bank-subtle-text: var(--bank-brand-8);
+  --bank-link: var(--bank-brand-7);
+  --bank-page: #fff;
+
+  --bank-font-title: 'Source Serif 4', serif;
+  --bank-font-text: 'IBM Plex Sans', sans-serif;
+  --bank-title-weight: 600;
+  --bank-title-size: 28px;
+  --bank-title-line-height: 36px;
+
+  --bank-radius-control: 4px;
+  --bank-radius-button: 4px;
+  --bank-radius-card: 4px;
+  --bank-radius-mark: 2px;
+
+  --bank-button-height: 40px;
+
+  /* The panel photo, 1200 px wide, framed on the two people; both faces stay whole. */
+  --bank-photo: url('../assets/banks/cardinal.jpg');
+  --bank-photo-position: 53% center;
 }

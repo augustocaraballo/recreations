@@ -4,6 +4,15 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-26 · base-app-banco (Cardinal), ronda 1 (Augusto)
+Solo Cardinal; Norte no cambia (en `app-banco.md` §1 y §7.1).
+- **Título de pantalla de 28 / 36** (antes 24 / 32), en Source Serif 4. El tamaño del
+  título pasa a ser un token por banco; Norte sigue en 24 / 32.
+- **Radios de 4 px, no 0**, en inputs, botón, cards, avisos y modales; `radius-mark`
+  (cuadrito del checkbox y segmentos del stepper) de 2. Los círculos siguen redondos.
+  *Porqué: Cardinal sigue siendo el banco más sobrio, pero no 100 % puntiagudo.*
+- **Botones de 40 px** (Norte sigue en 48). El alto del botón pasa a ser un token por banco.
+
 ## 2026-10-25 · c1-flujo-en-fleet-ui, ronda 3 (Augusto; manda sobre la ronda 2)
 - **Zoom 0,915** (antes 1,047), con el frame de 1040 × 676: la escala sale del alto, con el
   flow centrado y **al menos 32 px de canvas libre arriba y abajo**; la Entrada a 24 px del

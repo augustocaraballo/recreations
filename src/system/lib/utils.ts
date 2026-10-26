@@ -21,7 +21,7 @@ const twMerge = extendTailwindMerge({
         'bank-label',
         'bank-button',
       ],
-      radius: ['badge', 'sm', 'md', 'lg', 'control', 'button', 'card'],
+      radius: ['badge', 'sm', 'md', 'lg', 'control', 'button', 'card', 'mark'],
       shadow: ['sm', 'md', 'lg', 'xl'],
     },
   },

@@ -5,7 +5,13 @@ import { es } from './es'
 type Widen<T> = {
   [K in keyof T]: T[K] extends string ? string : T[K] extends string[] ? string[] : Widen<T[K]>
 }
-export type Dict = Widen<typeof es>
+// A bank's own copy: only the strings that differ from the shared `bank`, at any depth.
+export type Overrides<T> = {
+  [K in keyof T]?: T[K] extends string | string[] ? T[K] : Overrides<T[K]>
+}
+export type Dict = Omit<Widen<typeof es>, 'bankCardinal'> & {
+  bankCardinal: Overrides<Widen<typeof es>['bank']>
+}
 export type Lang = 'es' | 'en'
 
 export const lang: Lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'es'

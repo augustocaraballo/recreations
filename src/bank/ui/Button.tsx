@@ -8,14 +8,14 @@ type ButtonProps = {
   children: ReactNode
 }
 
-// 48 px, the bank's button radius (app-banco.md §3). Drawn only: no screen wires a click.
+// The bank's button height and radius (app-banco.md §3). Drawn only: no screen wires a click.
 export function Button({ variant = 'primary', disabled = false, className, children }: ButtonProps) {
   return (
     <button
       type="button"
       disabled={disabled}
       className={cn(
-        'inline-flex h-12 min-w-[160px] items-center justify-center rounded-button px-6 disabled:pointer-events-none text-bank-button whitespace-nowrap',
+        'inline-flex h-(--bank-button-height) min-w-[160px] items-center justify-center rounded-button px-6 disabled:pointer-events-none text-bank-button whitespace-nowrap',
         variant === 'primary' && 'bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-pressed',
         variant === 'secondary' && 'border border-gray-4 bg-white text-gray-9',
         disabled && 'bg-gray-3 text-gray-6',

@@ -42,6 +42,7 @@ desarrolla nada que no se vea o no se use en una pieza.
 | Lo que instale `shadcn` por cada componente (Radix, react-day-picker para el calendario, etc.) | Comportamiento de los componentes |
 | @fontsource/poppins | Poppins 400 y 600 servida en local: las capturas no dependen de la red |
 | @fontsource/manrope | Manrope 400, 600 y 700 de la app de Banco Norte (caso 1), en local |
+| @fontsource/source-serif-4, @fontsource/ibm-plex-sans | Source Serif 4 600 (títulos) e IBM Plex Sans 400 y 600 de la app de Banco Cardinal (caso 1), en local |
 | @phosphor-icons/react | Íconos (Regular) |
 | @dnd-kit/core, @dnd-kit/sortable | Reordenar arrastrando |
 | playwright (dev) | Capturas para revisar y exportar PNG |

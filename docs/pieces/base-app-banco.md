@@ -156,11 +156,22 @@ Squad Cuentas llevan miniaturas reales de Banco Cardinal.
 contacto aparecen solo con Cardinal.
 
 **Checklist**
-- [ ] Cambiar de banco es cambiar `data-bank`: ningún componente recibe el banco por props
+- [x] Cambiar de banco es cambiar `data-bank`: ningún componente recibe el banco por props
       de color o de texto.
-- [ ] Cardinal sin radios en controles, botones y cards; títulos en Source Serif 4.
-- [ ] Fondo blanco en los dos bancos.
-- [ ] Trato de usted en todo Cardinal (es); "Please" en los cuatro títulos (en).
-- [ ] Ninguna cara cortada en la foto.
-- [ ] Norte se ve igual que antes (comparar capturas).
-- [ ] `npm run check` pasa; capturas de revisión en es y en, de los dos bancos.
+- [x] Cardinal sin radios en controles, botones y cards; títulos en Source Serif 4.
+- [x] Fondo blanco en los dos bancos.
+- [x] Trato de usted en todo Cardinal (es); "Please" en los cuatro títulos (en).
+- [x] Ninguna cara cortada en la foto.
+- [x] Norte se ve igual que antes (comparar capturas).
+- [x] `npm run check` pasa; capturas de revisión en es y en, de los dos bancos.
+
+### Fase Cardinal · ronda 1 de correcciones (Augusto, 26 oct 2026)
+Solo Cardinal; Norte no cambia. Pasa también a `products/app-banco.md` §7.1 y a
+`DECISIONS.md`.
+- **Título de pantalla de 28 px** (antes 24), en Source Serif 4. La escala del título pasa a
+  ser un token por banco (Norte sigue en 24/32; Cardinal 28/36).
+- **Radios de 4 px, no 0**: controles (inputs), botón, cards, avisos y modales. Cardinal
+  sigue siendo el banco más sobrio, pero no 100 % puntiagudo. `radius-mark` (cuadrito del
+  checkbox y segmentos del stepper): 2. Los círculos siguen redondos.
+- **Botones de 40 px de alto** (Norte sigue en 48). El alto del botón pasa a ser un token
+  por banco.

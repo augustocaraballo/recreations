@@ -1,4 +1,12 @@
 // The bank app's fixtures (docs/products/app-banco.md §5): the same business as base A2.
+// The banks that publish the app (app-banco.md §1 and §7). Names are not translated.
+export const banks = {
+  norte: { name: 'Banco Norte' },
+  cardinal: { name: 'Banco Cardinal' },
+}
+
+export type BankId = keyof typeof banks
+
 export const business = {
   name: 'Panadería Los Almendros',
   rut: '76.482.193-9',

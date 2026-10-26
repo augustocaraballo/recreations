@@ -221,7 +221,7 @@ export const en: Dict = {
       verified: 'Business verified',
       password: 'SII password',
       showPassword: 'Show password',
-      authorize: ['I authorize Banco Norte to ', "access my business's tax records", ' from the SII.'],
+      authorize: ['I authorize {bank} to ', "access my business's tax records", ' from the SII.'],
       terms: ['I accept the ', 'review terms', '.'],
     },
     offer: {
@@ -240,5 +240,29 @@ export const en: Dict = {
       description: "We've emailed you your login details. A banker will call you to activate your products.",
       goToAccount: 'Go to my account',
     },
+    contact: {
+      panel: {
+        title: 'Business Banking',
+        tagline: 'A banker will contact you during business hours.',
+      },
+      form: {
+        title: 'Talk to a banker',
+        description: 'Leave your details and a business banker will contact you.',
+        name: 'Name',
+        send: 'Send',
+      },
+      success: {
+        title: "We've received your details",
+        description: 'A banker will contact you within the next business hours.',
+        backToHome: 'Back to home',
+      },
+    },
+  },
+  // In English Cardinal only adds "Please" to four titles (app-banco.md §7.2).
+  bankCardinal: {
+    register: { title: 'Please register your business' },
+    otp: { title: 'Please enter the verification code' },
+    evaluation: { title: 'Please connect your business with the SII' },
+    documents: { title: 'Please review and accept your documents' },
   },
 }
