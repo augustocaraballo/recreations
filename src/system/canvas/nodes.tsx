@@ -1,26 +1,35 @@
-import { ArrowsSplitIcon, BrowserIcon, FlowArrowIcon, LightningIcon } from '@phosphor-icons/react'
+import { ArrowsSplitIcon, BrowserIcon, FlowArrowIcon, LightningIcon, PlaceholderIcon } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
 import type { FlowNode } from '@/data/fleet'
 import { t } from '@/i18n'
+import { cn } from '@/system/lib/utils'
+import { TemplateIcon } from '@/system/TemplateIcon'
 import { connectorSize, nodeBox, screenSize, type Point } from './geometry'
 
 // The canvas nodes (fleet.md §3.1), absolutely placed in canvas units. All light, with a
-// border one step darker; no node looks different for coming from another team.
+// border one step darker. A subflow that is an instanced template (from another team)
+// only differs in its title's icon. Each carries `data-node-id`, so the canvas knows
+// which one a click lands on.
+
+// Selected: a royal 5 outline, 2 px on screen at any zoom (the canvas sets --canvas-2px).
+const selectedOutline = 'outline-solid outline-(length:--canvas-2px) outline-royal-5'
 
 type NodeProps = {
   node: FlowNode
+  selected?: boolean
   // The thumbnail of a screen node: the real screen, scaled (the caller picks the bank).
   renderScreen: (name: Extract<FlowNode, { kind: 'screen' }>['screen']) => ReactNode
 }
 
-export function CanvasNode({ node, renderScreen }: NodeProps) {
+export function CanvasNode({ node, selected = false, renderScreen }: NodeProps) {
   const box = nodeBox(node)
   const style = { left: box.left, top: box.top, width: box.right - box.left, height: box.bottom - box.top }
+  const hit = { 'data-node-id': node.id }
 
   switch (node.kind) {
     case 'screen':
       return (
-        <div className="absolute flex flex-col gap-2" style={style}>
+        <div {...hit} className="absolute flex flex-col gap-2" style={style}>
           <p className="flex h-5 items-center gap-1.5 text-body text-gray-9">
             <BrowserIcon size={16} className="shrink-0 text-gray-7" />
             {node.screen}
@@ -37,6 +46,7 @@ export function CanvasNode({ node, renderScreen }: NodeProps) {
     case 'end':
       return (
         <div
+          {...hit}
           className="absolute flex items-center justify-center rounded-full border border-royal-3 bg-royal-1 text-heading-sm text-royal-7"
           style={style}
         >
@@ -45,7 +55,7 @@ export function CanvasNode({ node, renderScreen }: NodeProps) {
       )
     case 'decision':
       return (
-        <div className="absolute flex items-center justify-center" style={style}>
+        <div {...hit} className="absolute flex items-center justify-center" style={style}>
           {/* A square turned 45°, whose corners touch the box: the connectors sit on them. */}
           <span className="absolute size-[45.25px] rotate-45 rounded-badge border border-green-3 bg-green-1" />
           {/* Turned to follow the flow: stem on the left, where the cable comes in, and
@@ -57,6 +67,7 @@ export function CanvasNode({ node, renderScreen }: NodeProps) {
     case 'action':
       return (
         <div
+          {...hit}
           className="absolute flex items-center justify-center rounded-sm border border-red-3 bg-red-1"
           style={style}
         >
@@ -66,11 +77,30 @@ export function CanvasNode({ node, renderScreen }: NodeProps) {
       )
     case 'subflow':
       return (
-        <div className="absolute rounded-md border border-royal-5" style={style}>
+        <div {...hit} className={cn('absolute rounded-md border border-royal-5', selected && selectedOutline)} style={style}>
           <p className="absolute top-3 left-4 flex items-center gap-1.5 text-heading-sm text-royal-7">
-            <FlowArrowIcon size={16} className="text-royal-5" />
+            {node.template ? <TemplateIcon /> : <FlowArrowIcon size={16} className="text-royal-5" />}
+            {t.fleet.flows[node.flow]}
+          </p>
+        </div>
+      )
+    case 'empty':
+      return (
+        <div {...hit} className="absolute flex flex-col gap-2" style={style}>
+          <p className="flex h-5 items-center gap-1.5 text-body text-gray-9">
+            <FlowArrowIcon size={16} className="shrink-0 text-gray-7" />
             {node.name}
           </p>
+          <div
+            className={cn(
+              'flex flex-col items-center justify-center gap-2 rounded-sm bg-white ring-1 ring-gray-3',
+              selected && selectedOutline,
+            )}
+            style={{ height: screenSize.thumbHeight }}
+          >
+            <PlaceholderIcon size={32} className="text-gray-4" />
+            <span className="text-body text-gray-5">{t.fleet.canvas.notSet}</span>
+          </div>
         </div>
       )
   }
@@ -82,11 +112,24 @@ function NodeName({ children }: { children: string }) {
 }
 
 // A connector: half inside the node, half out. Always white, attached or free; the
-// border darkens on hover (fleet.md §3.2).
-export function Connector({ at }: { at: Point }) {
+// border darkens on hover or while a cable is dragged from or over it, and the cursor is
+// a crosshair: a cable starts here (fleet.md §3.2).
+type ConnectorProps = {
+  at: Point
+  node: string
+  port: 'in' | 'out'
+  active?: boolean
+}
+
+export function Connector({ at, node, port, active = false }: ConnectorProps) {
   return (
     <span
-      className="absolute rounded-full border-[1.5px] border-gray-5 bg-white hover:border-gray-7"
+      data-port={port}
+      data-port-node={node}
+      className={cn(
+        'absolute cursor-crosshair rounded-full border-[1.5px] bg-white hover:border-gray-7',
+        active ? 'border-gray-7' : 'border-gray-5',
+      )}
       style={{
         left: at.x - connectorSize / 2,
         top: at.y - connectorSize / 2,

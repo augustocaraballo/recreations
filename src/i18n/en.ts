@@ -167,6 +167,22 @@ export const en: Dict = {
       end: 'End',
       navigator: 'Node navigator',
       addNode: 'Add node',
+      nodeTypes: {
+        screen: 'Screen',
+        flow: 'Flow',
+        action: 'Action',
+        decision: 'Decision',
+      },
+      notSet: 'Not set',
+    },
+    nodePanel: {
+      component: 'Choose a component',
+      dataMapping: 'Data mapping',
+      alerts: 'Alerts',
+    },
+    flows: {
+      otp: 'SMS OTP',
+      sii: 'SII review',
     },
   },
   bank: {

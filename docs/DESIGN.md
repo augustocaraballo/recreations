@@ -24,7 +24,9 @@ se registra en `DECISIONS.md`.
   ~8,8 px (13 px) y ~9,5 px (14 px), por debajo de 10 px, y se acepta: las piezas se leen
   como capturas de una interfaz. La regla aplica al render, no a los valores del catálogo:
   una opción "12 px" en un select se escribe tal cual. Excepción: lo decorativo, que no
-  hace falta leer, como la "Aa" de la muestra de estilo (11 px).
+  hace falta leer, como la "Aa" de la muestra de estilo (11 px). Otra excepción: el texto
+  de consola (las alertas del panel de Fleet), a 12 px en monoespaciada, porque se lee como
+  bloque.
 - **Si el mensaje de una pieza depende de leer un texto de 13–14 px**, se encuadra más de
   cerca y se escala el componente (como la pieza 16, a ×1,5) en vez de mostrar la
   pantalla completa a ×1.
@@ -133,8 +135,11 @@ del texto que acompaña.
   puntos verticales** (`DotsThreeVertical`), en todas las interfaces de todos los casos.
 - Volver: flecha a la izquierda (`ArrowLeft`) en un botón secundario de 32 × 32.
 - **Un componente con nombre lleva su ícono de tipo** (`fleet.md` §2) a la izquierda del
-  nombre, en todas las piezas: en el título de la cabecera de la vista, a 20 px en royal 5. Si es una
-  instancia de plantilla, el ícono con su indicador (se define en `c1-modal-instanciar`).
+  nombre, en todas las piezas: en el título de la cabecera de la vista, a 20 px en
+  royal 5. Si es una plantilla o una instancia, el de plantilla (abajo).
+- **Plantilla o instancia de plantilla: `PuzzlePiece` outline en royal 5** (`TemplateIcon`),
+  **en lugar** del ícono de flow, sin fondo ni otro ícono. En todas las piezas: canvas,
+  panel, select, listado y modal.
 
 ## Movimiento
 - Lo que traen shadcn/Radix (popover, modal, select), sin cambios.
@@ -173,6 +178,8 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   (26 oct 2026). Los tres colores quedan como constantes con nombre, fuera de la escala:
   solo los usa este botón.
 - **Popover / menú:** radio 12, shadow-md, ítems de 32 px.
+- **Panel de propiedades de Fleet:** el panel lateral a 256 px, con la cabecera del nodo y
+  el botón + empujado a su izquierda (`fleet.md` §3 y §3.4).
 - **Tabla:**
   - Cabecera: 36 px, fondo gray 1, label gray 7 y borde inferior gray 3.
   - Filas: separadas por borde gray 3; hover gray 1.

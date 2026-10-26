@@ -131,3 +131,82 @@ Mandan sobre lo de arriba.
 3. **Nodo vacío sin borde punteado:** el mismo recuadro de una miniatura (borde gray 3,
    fondo blanco) con el ícono `Placeholder` de Phosphor en gray 4, centrado, y "Sin
    seleccionar" en gray 5 debajo.
+
+## Ronda 1 de correcciones (Augusto, 26 oct 2026)
+Manda sobre todo lo de arriba. Lo general pasa a `DESIGN.md` y `fleet.md`, con su entrada
+en `DECISIONS.md`.
+
+### Popover de añadir nodo
+1. **Sin Entrada ni Salida.** Un flow siempre las tiene: no se añaden ni se borran, solo se
+   mueven. El popover queda con Screen · Flow · Acción · Decisión.
+2. **Íconos con el color de su nodo:** Acción en red (el del nodo), Decisión en green, Screen
+   y Flow en royal 5.
+
+### Panel de propiedades
+3. **20 % más angosto** (de 320 a 256 px).
+4. **Cabecera del panel = el nodo**: el ícono del nodo, el **nombre del nodo como título**
+   ("OTP" después de elegirlo; antes, "Sin seleccionar" en gray 5) y, debajo del título,
+   el **id en monoespaciada** (`node_07`, caption gray 7). Relleno de 8 px arriba y abajo
+   (distinto del panel del caso 3, a propósito). La X a la derecha.
+5. Divisor. Debajo: el select **Flow** a todo el ancho y el botón **Mapa de datos** a todo el
+   ancho, debajo del select. El par "ID" se quita (el id ya está en la cabecera).
+6. **"Avisos" pasa a "Alertas"** ("Alerts" en inglés).
+7. **Texto de las alertas a 12 px** (antes 13), en monoespaciada. Excepción aceptada por
+   Augusto a la regla de 13 px mínimo: es texto de consola, se lee como bloque.
+8. **Posición: el panel se alinea abajo con el botón +, y lo empuja a la izquierda.** El
+   panel va pegado a la derecha del canvas, desde 8 px bajo el borde superior hasta abajo;
+   con el panel abierto, el botón + queda a su izquierda, alineado por abajo con el panel.
+   Al cerrarse el panel, el + vuelve a su esquina.
+
+### Indicador de plantilla (regla general, reemplaza la del chip gris)
+9. **Doble ícono**: en un mismo contenedor royal 1 (radio 4), `PuzzlePiece` **outline** en
+   royal 5 a la **izquierda** y el ícono de flow en royal 5 a la derecha. **Reemplaza** al
+   ícono de flow donde la cosa sea una plantilla o una instancia (es cambiar un ícono por
+   otro).
+10. **También dentro del canvas** (cambia lo de "en el canvas no se muestra"): el título de
+    un subflujo que es una plantilla instanciada lleva el doble ícono en vez del de flow.
+    Aplica al OTP de esta pieza y al de `c1-flujo-en-fleet-ui`. En el select del panel,
+    las opciones también lo llevan.
+
+### Conectores y cables (afecta a `c1-flujo-en-fleet-ui`)
+11. **Conectores de 14 px** (antes 12), para atinarles. Revisar que no tapen los nodos
+    chicos (la Decisión, la Acción, la Entrada y la Salida); si hace falta, alargar unos
+    píxeles los cables cortos para que respire.
+12. **Cursor sobre un conector: `crosshair`** (no `grab`), para que se entienda que de ahí
+    sale un cable. Mientras se arrastra un cable, también `crosshair`.
+13. **Zoom del canvas (a evaluar por costo):** pinch del trackpad y Ctrl/Cmd + rueda, con
+    el punto bajo el cursor fijo, entre ×0,5 y ×1,5 de la escala inicial. Así en la toma se
+    acerca para conectar cada cable y se vuelve a alejar. Si cuesta más que un cambio
+    acotado al canvas (que ya escala con un solo transform), avisar antes y quedarse solo
+    con los conectores de 14 px. R vuelve también a la escala inicial.
+
+## Ronda 2 de correcciones (Augusto, 26 oct 2026)
+Manda sobre la ronda 1. Lo general a `DESIGN.md`, `fleet.md` y `DECISIONS.md`.
+
+### Indicador de plantilla: un solo ícono (reemplaza el doble ícono de la ronda 1, punto 9)
+1. **Sin doble ícono y sin fondo.** Un flow lleva su ícono de flow; **una plantilla (o una
+   instancia de plantilla) lleva solo `PuzzlePiece` outline en royal 5**, en lugar del de
+   flow. Regla general, en todas las piezas (canvas, panel, select, listado, modal y la
+   estrella). Motivo: el doble ícono era entendible en la empresa, que tenía demasiados
+   tipos de ícono, pero para alguien que mira la pieza se ve recargado.
+2. **El popover sigue sin un tipo "Plantilla"**: se añade un **Flujo**, y en el select se
+   elige qué flujo es; las opciones que son plantillas llevan el ícono de puzzle. Así se
+   respeta la decisión del caso: una plantilla no es una entidad nueva, es un flujo que se
+   puede compartir. Al elegir "OTP por SMS", el nodo y la cabecera del panel pasan al ícono
+   de puzzle.
+
+### Nombres
+3. **"Flow" se traduce como "Flujo" en español** en toda la interfaz de Fleet (popover,
+   panel, lista de tipos del modal de Crear componente). En inglés sigue "Flow".
+4. **El componente se llama "OTP por SMS" en todas partes**: título del subflujo en el canvas
+   (aquí y en `c1-flujo-en-fleet-ui`), cabecera del panel y select. ("SMS OTP" en inglés.)
+
+### Panel
+5. **Nodo recién creado:** la cabecera muestra solo el ícono del tipo, el id `node_07` y la
+   X. Sin "Sin seleccionar" ni título.
+6. **Con el flujo elegido:** título "OTP por SMS" en **14 px** (heading.sm, antes 16) y el id
+   debajo, **2 px más pegado** que ahora.
+7. **El rótulo del select dice "Elige un componente"** ("Choose a component"), igual para
+   cualquier tipo de nodo.
+8. **"Alertas" con el mismo tamaño que ese rótulo** (label, 13/18, 600), no como título de
+   sección.

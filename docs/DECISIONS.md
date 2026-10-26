@@ -4,6 +4,43 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-26 · c1-otp-como-nodo, ronda 2 (Augusto; manda sobre la ronda 1)
+En `DESIGN.md` (Íconos) y `fleet.md` §2, §3, §3.1, §3.4, §4 y §5.
+- **Ícono de plantilla: solo `PuzzlePiece` outline royal 5**, en lugar del de flow, sin
+  fondo ni doble ícono, en todas las piezas. *Porqué: el doble ícono se entendía en la
+  empresa, que tenía demasiados tipos de ícono, pero para quien mira la pieza se ve
+  recargado.* Sigue sin haber un tipo "Plantilla": se añade un Flujo y se elige cuál.
+- **"Flow" es "Flujo" en español** en la interfaz de Fleet (popover, panel, modal); en
+  inglés sigue "Flow".
+- **El componente se llama "OTP por SMS"** ("SMS OTP") en todas partes, también en el
+  título del subflujo de `c1-flujo-en-fleet-ui`. El nombre del subflujo sale de los
+  textos, no de los datos.
+- **Cabecera del panel:** recién creado, solo el ícono, el id y la X; con el componente
+  elegido, su nombre en heading.sm (14 px) y el id 2 px más pegado.
+- **Rótulo del select: "Elige un componente"**, para cualquier tipo de nodo.
+- **"Alertas" con el estilo del rótulo** (label, gray 7), no como título de sección.
+
+## 2026-10-26 · c1-otp-como-nodo, ronda 1 (Augusto)
+En `DESIGN.md` (13 px mínimo, Íconos, Componentes) y `fleet.md` §2, §3, §3.1, §3.2 y §3.4.
+- **Popover del + sin Entrada ni Salida**, con cada ícono en el color de su nodo.
+  *Porqué: un flow siempre las tiene; no se añaden ni se borran, solo se mueven.*
+- **Panel de propiedades de 256 px** (antes 320), con **la cabecera como el nodo**: ícono,
+  nombre (o "Sin seleccionar" en gray 5) e id en monoespaciada, con 8 px arriba y abajo.
+  El select y Mapa de datos van a todo el ancho; el par "ID" se quita.
+- **"Avisos" pasa a "Alertas"**, con el texto a **12 px** en monoespaciada: excepción a los
+  13 px mínimos, porque es texto de consola y se lee como bloque.
+- **El panel va de arriba abajo y empuja el + a su izquierda**, alineado por abajo.
+- **Indicador de plantilla: doble ícono** (`PuzzlePiece` + flow, royal 5 sobre royal 1),
+  que reemplaza al de flow, **también dentro del canvas**. Reemplaza al chip gris y a la
+  regla "en el canvas no se muestra".
+- **Conectores de 14 px** (antes 12) y **cursor `crosshair`** sobre ellos y al arrastrar un
+  cable. *Porqué: atinarles.* Consecuencia: la entrada del OTP y la de `ScreenOtp` casi se
+  tocaban, así que las screens del OTP van 24 dentro del recuadro (antes 16), que crece a
+  576, y lo que sigue se corre 16. Cambia también `c1-flujo-en-fleet-ui`.
+- **Zoom** (pinch o Ctrl/Cmd + rueda, ×0,5–×1,5, punto bajo el cursor fijo), solo en esta
+  pieza. *Porqué: acercarse para conectar cada cable.* Era un cambio acotado al canvas.
+- **La X del panel cierra el panel**, como el clic en el vacío.
+
 ## 2026-10-26 · Botón + del canvas aprobado (Augusto)
 - **El degradado del + (sky 6 → #40E0D0) y su hover (#2F6BC4 → #2BB8CC, 150 ms) dejan de
   ser prueba.** En `DESIGN.md` (Botón + del canvas) y `fleet.md` §3. Los tres colores

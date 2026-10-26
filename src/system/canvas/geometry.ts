@@ -8,14 +8,16 @@ export const terminalSize = { width: 96, height: 40 }
 // that, so both weigh the same.
 export const decisionSize = 64
 export const actionSize = 48
-export const connectorSize = 12
+// 14, big enough to hit with the cursor.
+export const connectorSize = 14
 
 type Box = { left: number; top: number; right: number; bottom: number }
 
 // The node's box; its connectors sit on `cy`, at the left and right edges.
 export function nodeBox(node: FlowNode): Box {
   switch (node.kind) {
-    case 'screen': {
+    case 'screen':
+    case 'empty': {
       // Connectors at the middle of the thumbnail.
       const top = node.cy - screenSize.titleHeight - screenSize.gap - screenSize.thumbHeight / 2
       const bottom = top + screenSize.titleHeight + screenSize.gap + screenSize.thumbHeight

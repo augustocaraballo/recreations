@@ -171,6 +171,23 @@ export const es = {
       end: 'Salida',
       navigator: 'Navegador de nodos',
       addNode: 'Añadir nodo',
+      nodeTypes: {
+        screen: 'Screen',
+        flow: 'Flujo',
+        action: 'Acción',
+        decision: 'Decisión',
+      },
+      notSet: 'Sin seleccionar',
+    },
+    nodePanel: {
+      component: 'Elige un componente',
+      dataMapping: 'Mapa de datos',
+      alerts: 'Alertas',
+    },
+    // Templates by Squad Identidad, instanced in this space.
+    flows: {
+      otp: 'OTP por SMS',
+      sii: 'Evaluación con SII',
     },
   },
   // The bank app (docs/products/app-banco.md §2–§4). Screen names are not strings: they
