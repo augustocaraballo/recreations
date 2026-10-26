@@ -167,6 +167,11 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 - **Botón de filtro:**
   - 32 px, borde gray 3, radio 8, body gray 8 y caret.
   - Con valor aplicado: fondo royal 1, borde royal 3, texto royal 7 y el valor resumido.
+- **Botón + del canvas (Fleet):** círculo de 40 px, abajo a la derecha, shadow-md, ícono
+  blanco de 20 px. Degradado en diagonal de sky 6 (abajo a la izquierda) a #40E0D0 (arriba
+  a la derecha); hover, de #2F6BC4 a #2BB8CC, con fundido de 150 ms. **Aprobado**
+  (26 oct 2026). Los tres colores quedan como constantes con nombre, fuera de la escala:
+  solo los usa este botón.
 - **Popover / menú:** radio 12, shadow-md, ítems de 32 px.
 - **Tabla:**
   - Cabecera: 36 px, fondo gray 1, label gray 7 y borde inferior gray 3.

@@ -84,10 +84,10 @@ con `c1-modal-instanciar`.
 - **Botón +** abajo a la derecha, fijo, flotando sobre el canvas: abre un popover con los
   tipos de nodo. Es el llamado a la acción del canvas: **degradado en diagonal**, de sky 6
   abajo a la izquierda a #40E0D0 arriba a la derecha, para no competir con Guardar.
-  [Prueba de Augusto] #40E0D0 está fuera de los tokens: es una constante con nombre en el
-  código hasta que se apruebe. **Hover:** el mismo degradado, más oscuro y sutil, de
-  #2F6BC4 (mitad entre sky 6 y royal 6) a #2BB8CC (mitad entre #40E0D0 y sky 5), con una
-  transición de 150 ms; también son constantes de prueba.
+  **Hover:** el mismo degradado, más oscuro y sutil, de #2F6BC4 (mitad entre sky 6 y
+  royal 6) a #2BB8CC (mitad entre #40E0D0 y sky 5), con una transición de 150 ms.
+  Aprobado (26 oct 2026); los tres colores son constantes con nombre, fuera de los tokens
+  (`DESIGN.md`).
 - **Panel de propiedades:** al seleccionar un nodo aparece encima del botón +, fijo, hasta
   la esquina superior derecha del canvas.
 - **Botón del navegador de nodos** arriba a la izquierda, fijo. [RECREACIÓN] Siempre

@@ -4,6 +4,11 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-26 · Botón + del canvas aprobado (Augusto)
+- **El degradado del + (sky 6 → #40E0D0) y su hover (#2F6BC4 → #2BB8CC, 150 ms) dejan de
+  ser prueba.** En `DESIGN.md` (Botón + del canvas) y `fleet.md` §3. Los tres colores
+  siguen fuera de los tokens, como constantes con nombre: solo los usa este botón.
+
 ## 2026-10-26 · 14 y 17 re-exportadas por el lote del shell (es y en)
 Tomas nuevas de Augusto, con las reglas de siempre: 1,5 s quietos al inicio (el
 `--hold-start` descuenta lo que la toma ya trae quieto, a su velocidad), más de 5 s.
