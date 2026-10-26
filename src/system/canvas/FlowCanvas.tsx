@@ -19,6 +19,13 @@ import { CanvasNode, ConditionLabel, Connector } from './nodes'
 const startMargin = { x: 24, y: 32 }
 // How much empty canvas a drag can show beside the flow, on any side, in screen px.
 const panSlack = 160
+// Augusto's trial for the + (fleet.md §3): a gradient from sky 6 (bottom left) to this
+// turquoise (top right), so the canvas's call to action no longer matches Guardar. On
+// hover, darker and subtler: halfway from sky 6 to royal 6, and from the turquoise to
+// sky 5. Outside the tokens until he approves them.
+const TRIAL_ADD_GRADIENT_END = '#40E0D0'
+const TRIAL_ADD_HOVER_START = '#2F6BC4'
+const TRIAL_ADD_HOVER_END = '#2BB8CC'
 
 type Pan = { x: number; y: number }
 
@@ -149,12 +156,8 @@ export function FlowCanvas({ flow, renderScreen }: FlowCanvasProps) {
             output and End only an input. */}
         {flow.nodes.map((node) => (
           <Fragment key={node.id}>
-            {node.kind !== 'start' && (
-              <Connector at={inputPort(node)} connected={flow.edges.some((edge) => edge.to === node.id)} />
-            )}
-            {node.kind !== 'end' && (
-              <Connector at={outputPort(node)} connected={flow.edges.some((edge) => edge.from === node.id)} />
-            )}
+            {node.kind !== 'start' && <Connector at={inputPort(node)} />}
+            {node.kind !== 'end' && <Connector at={outputPort(node)} />}
           </Fragment>
         ))}
       </div>
@@ -167,9 +170,15 @@ export function FlowCanvas({ flow, renderScreen }: FlowCanvasProps) {
       </Button>
       <Button
         aria-label={t.fleet.canvas.addNode}
-        className="absolute right-4 bottom-4 size-10 cursor-default rounded-full px-0 shadow-md"
+        className="group absolute right-4 bottom-4 size-10 cursor-default overflow-hidden rounded-full px-0 shadow-md"
+        style={{ backgroundImage: `linear-gradient(to top right, var(--color-sky-6), ${TRIAL_ADD_GRADIENT_END})` }}
       >
-        <PlusIcon size={20} />
+        {/* A gradient can't transition, so the hover one fades in on top (150 ms). */}
+        <span
+          className="absolute inset-0 opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+          style={{ backgroundImage: `linear-gradient(to top right, ${TRIAL_ADD_HOVER_START}, ${TRIAL_ADD_HOVER_END})` }}
+        />
+        <PlusIcon size={20} className="relative" />
       </Button>
     </div>
   )

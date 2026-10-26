@@ -210,10 +210,11 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   deslizándose con el fundido. Cabecera fija con el título en heading.md y un botón X (32 × 32, ícono de 16 px gray 7,
   hover gray 1) a la derecha. Debajo, secciones con relleno 16 y divisores gray 3 de borde
   a borde, que hacen scroll si no caben. Títulos de sección en heading.sm.
-- **Cabecera de la vista (configurador):** a todo el ancho del main, relleno de 12 arriba y
-  abajo y 16 a los lados, y borde
-  inferior gray 3; el main no lleva relleno propio. Título en heading.lg a la izquierda;
-  a la derecha, el control segmentado y el botón primario, a 8 px.
+- **Cabecera de la vista (configurador)** (`ViewHeader`): a todo el ancho del main, relleno
+  de 8 arriba y abajo y 16 a los lados, y borde inferior gray 3; el main no lleva relleno
+  propio. A la izquierda, el botón volver (`ArrowLeft`, secundario de 32 × 32) y, a 12 px,
+  el título en heading.md (con su ícono de tipo, si lo tiene); a la derecha, el control
+  segmentado y el botón primario, a 8 px. En todas las cabeceras de vista.
 - **Lista de ítems a todo el ancho (árbol):** la lista lleva 8 px a los lados; filas de
   32 px en body (como las celdas de la tabla), con relleno 12 a la izquierda y 16 a la
   derecha y radio 8 (como los ítems de la 17): el fondo sky 1 del seleccionado y el gray 1

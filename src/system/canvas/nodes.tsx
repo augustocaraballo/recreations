@@ -2,7 +2,6 @@ import { ArrowsSplitIcon, BrowserIcon, FlowArrowIcon, LightningIcon } from '@pho
 import type { ReactNode } from 'react'
 import type { FlowNode } from '@/data/fleet'
 import { t } from '@/i18n'
-import { cn } from '@/system/lib/utils'
 import { connectorSize, nodeBox, screenSize, type Point } from './geometry'
 
 // The canvas nodes (fleet.md §3.1), absolutely placed in canvas units. All light, with a
@@ -82,14 +81,12 @@ function NodeName({ children }: { children: string }) {
   return <p className="absolute bottom-full mb-2 text-body whitespace-nowrap text-gray-9">{children}</p>
 }
 
-// A connector: half inside the node, half out. Filled once a cable is attached.
-export function Connector({ at, connected }: { at: Point; connected: boolean }) {
+// A connector: half inside the node, half out. Always white, attached or free; the
+// border darkens on hover (fleet.md §3.2).
+export function Connector({ at }: { at: Point }) {
   return (
     <span
-      className={cn(
-        'absolute rounded-full border-[1.5px] border-gray-5',
-        connected ? 'bg-gray-6' : 'bg-white',
-      )}
+      className="absolute rounded-full border-[1.5px] border-gray-5 bg-white hover:border-gray-7"
       style={{
         left: at.x - connectorSize / 2,
         top: at.y - connectorSize / 2,

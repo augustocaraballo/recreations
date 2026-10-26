@@ -11,7 +11,7 @@ export function FleetFooter() {
   const footer = t.fleet.footer
 
   return (
-    <footer className="flex shrink-0 items-center gap-2 border-t border-gray-3 bg-white px-4 py-3">
+    <footer className="flex shrink-0 items-center gap-2 border-t border-gray-3 bg-white px-4 py-2">
       <Button variant="ghost">
         <PlayIcon size={16} className="text-gray-7" />
         {footer.testBench}

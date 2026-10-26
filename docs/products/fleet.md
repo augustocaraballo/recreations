@@ -52,7 +52,7 @@ abajo:
    de actividad `ClockCounterClockwise`.
 
 ### 1.3 Cabecera de la vista (un flow) [HECHO]
-La del Backoffice: botón volver (`ArrowLeft`) y el título del flow, con su ícono de tipo
+La del Backoffice (`DESIGN.md` › Cabecera de la vista: heading.md, 8 px arriba y abajo): botón volver (`ArrowLeft`) y el título del flow, con su ícono de tipo
 (`FlowArrow`, 20 px, royal 5), a la izquierda; a la
 derecha, el control segmentado **Configuración / Diseño**. Diseño es el canvas. **Sin
 Guardar**: Guardar vive en el footer.
@@ -62,7 +62,8 @@ Guardar**: Guardar vive en el footer.
 Barra bajo el canvas, de toda la vista (la misma en Configuración y en Diseño): **Test
 bench** (ícono `Play`, nunca abierto) a la izquierda; a la derecha, **DevTools** (`Code`),
 el selector de ambiente (**dev**, homo, prod; se ve "dev"; abre hacia arriba), **Compilar**
-(secundario) y **Guardar** (primario). Test bench y DevTools van sin borde.
+(secundario) y **Guardar** (primario). Test bench y DevTools van sin borde. Relleno de 8 px
+arriba y abajo y 16 a los lados.
 
 ## 2. Íconos de tipo [HECHO: cada tipo tiene su ícono y lo acompaña siempre]
 | Tipo | Ícono (Phosphor) |
@@ -81,7 +82,12 @@ con `c1-modal-instanciar`.
 - **Fondo:** gris muy claro con una retícula de puntos casi imperceptible. Gray 1, puntos
   gray 3 de 1 px cada 16 px.
 - **Botón +** abajo a la derecha, fijo, flotando sobre el canvas: abre un popover con los
-  tipos de nodo.
+  tipos de nodo. Es el llamado a la acción del canvas: **degradado en diagonal**, de sky 6
+  abajo a la izquierda a #40E0D0 arriba a la derecha, para no competir con Guardar.
+  [Prueba de Augusto] #40E0D0 está fuera de los tokens: es una constante con nombre en el
+  código hasta que se apruebe. **Hover:** el mismo degradado, más oscuro y sutil, de
+  #2F6BC4 (mitad entre sky 6 y royal 6) a #2BB8CC (mitad entre #40E0D0 y sky 5), con una
+  transición de 150 ms; también son constantes de prueba.
 - **Panel de propiedades:** al seleccionar un nodo aparece encima del botón +, fijo, hasta
   la esquina superior derecha del canvas.
 - **Botón del navegador de nodos** arriba a la izquierda, fijo. [RECREACIÓN] Siempre
@@ -115,8 +121,8 @@ Todos claros, con un borde un paso más oscuro. Seleccionado: outline royal 5 de
 
 ### 3.2 Conectores
 Dos círculos en cada nodo: **entrada a la izquierda, salida a la derecha**, por encima del
-nodo, mitad dentro y mitad fuera. 12 px, relleno blanco y borde gray 5; con hover o con
-un cable conectado, relleno gray 6. La Entrada solo tiene salida; la Salida, solo
+nodo, mitad dentro y mitad fuera. 12 px, **siempre con relleno blanco** (conectados o libres) y borde gray 5; con hover o
+con un cable arrastrándose sobre él, borde gray 7. La Entrada solo tiene salida; la Salida, solo
 entrada.
 
 ### 3.3 Cables

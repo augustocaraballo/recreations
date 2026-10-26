@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, FlowArrowIcon, StackIcon } from '@phosphor-icons/react'
+import { FlowArrowIcon, StackIcon } from '@phosphor-icons/react'
 import { BankScope } from '@/bank/BankScope'
 import { Scaled } from '@/bank/Scaled'
 import { screens } from '@/bank/screens'
@@ -10,8 +10,8 @@ import { FlowCanvas } from '@/system/canvas/FlowCanvas'
 import { FleetFooter } from '@/system/FleetFooter'
 import { FleetSidebar } from '@/system/FleetSidebar'
 import { SegmentedControl } from '@/system/SegmentedControl'
+import { ViewHeader } from '@/system/ViewHeader'
 import { screenSize } from '@/system/canvas/geometry'
-import { Button } from '@/system/ui/button'
 
 // As tall as c3-backoffice-chile: both export at 1600 × 1040.
 export const frame = { height: 676 }
@@ -31,15 +31,8 @@ export default function FlowInFleetUi() {
         sidebar={<FleetSidebar />}
         mainClassName="flex flex-col p-0"
       >
-        <div className="flex shrink-0 items-center gap-3 border-b border-gray-3 px-4 py-3">
-          <Button variant="secondary" className="w-8 px-0">
-            <ArrowLeftIcon size={16} className="text-gray-7" />
-          </Button>
-          {/* A named component carries its type icon (DESIGN.md); royal 5 in the title. */}
-          <h1 className="flex flex-1 items-center gap-2 text-heading-lg text-gray-9">
-            <FlowArrowIcon size={20} className="shrink-0 text-royal-5" />
-            {fleet.flowTitle}
-          </h1>
+        {/* A named component carries its type icon (DESIGN.md). */}
+        <ViewHeader title={fleet.flowTitle} icon={FlowArrowIcon}>
           <SegmentedControl
             activeKey="design"
             options={[
@@ -47,7 +40,7 @@ export default function FlowInFleetUi() {
               { key: 'design', label: fleet.modes.design },
             ]}
           />
-        </div>
+        </ViewHeader>
         <FlowCanvas
           flow={accountFlow}
           renderScreen={(name) => {

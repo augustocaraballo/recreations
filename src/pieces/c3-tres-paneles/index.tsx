@@ -58,8 +58,9 @@ type PreviewProps = {
   selected: ListColumnId | null
 }
 
-// The table as a preview: filters on one line, then one row with the key of each data
-// field (not the executive's data, backoffice.md §3). Both are clipped by main.
+// The table as a preview: the list's title and its filters (wrapping, as in piece 15),
+// then one row with the key of each data field (not the executive's data, backoffice.md
+// §3). Both are clipped by main.
 function Preview({ order, selected }: PreviewProps) {
   const list = t.backoffice.list
   const tableRef = useRef<HTMLDivElement>(null)
@@ -75,7 +76,9 @@ function Preview({ order, selected }: PreviewProps) {
 
   return (
     <>
-      <div className="flex gap-2">
+      <h1 className="text-heading-lg text-gray-9">{list.title}</h1>
+
+      <div className="mt-4 flex flex-wrap gap-2">
         <FilterButton label={list.filters.requestId} />
         <FilterButton label={list.filters.business} />
         <FilterButton label={list.filters.createdAt} />

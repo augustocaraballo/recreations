@@ -4,6 +4,33 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-26 · 14 y 17 re-exportadas por el lote del shell (es y en)
+Tomas nuevas de Augusto, con las reglas de siempre: 1,5 s quietos al inicio (el
+`--hold-start` descuenta lo que la toma ya trae quieto, a su velocidad), más de 5 s.
+- **14:** `--speed 1.25` y 3 s quietos desde el clic en royal. es `--hold-start 1.15 --end
+  10.32` (9,8 s); en `--hold-start 0.99 --end 11.09` (10,5 s).
+- **17:** `--speed 1.15` (arrastre) y 2 s quietos desde que el cursor se detiene. es
+  `--hold-start 1.49 --end 8.65` (9,2 s); en `--hold-start 0.66 --end 8.49` (8,2 s).
+- Verificado en Chrome 155: campo, hoja y sky 6 (Guardar en la 14, el switch en la 17) a ±1
+  del token en el MP4 y el póster; 1600 × 860 y 1600 × 1034, como antes (el ratio no
+  cambia); pósters sin etiquetas de color, con la cabecera nueva y, en la 17, el título.
+- Copia de los exports anteriores en `exports/_backup-2026-10-26/` (fuera de git).
+
+## 2026-10-26 · Lote de ajustes del shell y del canvas (Augusto)
+En `DESIGN.md` (Cabecera de la vista) y `fleet.md` §1.3, §1.4, §3 y §3.2.
+- **Cabecera de la vista: título en heading.md** (antes heading.lg), **8 px arriba y abajo**
+  (antes 12) y **botón volver en todas**; nace `ViewHeader`. "Etapas y estados" gana el
+  botón volver.
+- **Footer de Fleet con 8 px arriba y abajo** (antes 12).
+- **Conectores siempre blancos**, conectados o libres; hover o cable encima: borde gray 7.
+- **Botón + con degradado** de sky 6 a #40E0D0, en diagonal. *Porqué: competía con
+  Guardar.* #40E0D0 es una prueba: constante con nombre, no token. Hover: de #2F6BC4 a
+  #2BB8CC (más oscuro y sutil), 150 ms; también constantes de prueba.
+- **`c3-tres-paneles`: título "Solicitudes" sobre los filtros, y los filtros hacen wrap**,
+  como en `c3-backoffice-chile` (`backoffice.md` §2).
+- Consecuencia en `c1-flujo-en-fleet-ui`: el canvas gana 16 px de alto y, con la regla de
+  32 px libres arriba y abajo, el zoom pasa de 0,915 a ≈0,95.
+
 ## 2026-10-26 · base-app-banco (Cardinal), ronda 1 (Augusto)
 Solo Cardinal; Norte no cambia (en `app-banco.md` §1 y §7.1).
 - **Título de pantalla de 28 / 36** (antes 24 / 32), en Source Serif 4. El tamaño del

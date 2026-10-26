@@ -23,9 +23,10 @@ Estados: ⏳ pendiente · 🔨 en curso · 👀 en revisión de Augusto · ✅ a
 | 5 | `c3-pestanas-del-detalle` (18) | MP4 | Cabecera del detalle, `Tab` compartido, Dialog y Select | ✅ es y en |
 
 ### Tareas pendientes
-Ninguna: el caso 3 está cerrado y exportado (es y en). Falta copiar `exports/` a
-`mi-portafolio` (imágenes y pósters en `visuals/assets/case-3/`, videos en
-`public/media/case-3/`).
+- Ninguna pieza exportada quedó distinta de su export: `c3-estilos-de-etapa` y
+  `c3-tres-paneles` se re-exportaron el 26 oct (es y en) con el lote del shell.
+- Copiar `exports/` a `mi-portafolio` (imágenes y pósters en `visuals/assets/case-3/`,
+  videos en `public/media/case-3/`).
 
 ## Fase 2 · Caso 1 (Fleet UI)
 Productos: `products/fleet.md` y `products/app-banco.md`. El orden va de las bases a las

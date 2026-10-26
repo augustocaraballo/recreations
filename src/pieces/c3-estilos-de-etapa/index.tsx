@@ -7,6 +7,7 @@ import { AppShell } from '@/system/AppShell'
 import type { BadgeColor, BadgeEmphasis } from '@/system/Badge'
 import { ConfiguratorSidebar } from '@/system/ConfiguratorSidebar'
 import { SegmentedControl } from '@/system/SegmentedControl'
+import { ViewHeader } from '@/system/ViewHeader'
 import { Button } from '@/system/ui/button'
 import { StageTree } from './StageTree'
 import { StylePanel } from './StylePanel'
@@ -38,8 +39,7 @@ export default function StageStyles() {
       sidebar={<ConfiguratorSidebar active="stages" collapsed={false} />}
       mainClassName="flex flex-col p-0"
     >
-      <div className="flex shrink-0 items-center gap-2 border-b border-gray-3 px-4 py-3">
-        <h1 className="flex-1 text-heading-lg text-gray-9">{bo.sidebar.stages}</h1>
+      <ViewHeader title={bo.sidebar.stages}>
         <SegmentedControl
           activeKey="style"
           options={[
@@ -48,7 +48,7 @@ export default function StageStyles() {
           ]}
         />
         <Button>{sv.save}</Button>
-      </div>
+      </ViewHeader>
       <div className="flex flex-1">
         <div className="min-w-0 flex-1">
           <StageTree
