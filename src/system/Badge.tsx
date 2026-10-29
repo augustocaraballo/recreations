@@ -53,6 +53,7 @@ type BadgeProps = {
   color: BadgeColor
   emphasis: BadgeEmphasis
   children: ReactNode
+  className?: string
 }
 
 // The colors of one style, for anything drawn in it (the badge, a sample of the style).
@@ -60,12 +61,13 @@ export function badgeStyle(color: BadgeColor, emphasis: BadgeEmphasis) {
   return styles[emphasis][color]
 }
 
-export function Badge({ color, emphasis, children }: BadgeProps) {
+export function Badge({ color, emphasis, children, className }: BadgeProps) {
   return (
     <span
       className={cn(
         'inline-flex h-5 items-center rounded-badge px-2 text-caption whitespace-nowrap',
         styles[emphasis][color],
+        className,
       )}
     >
       {children}

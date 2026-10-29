@@ -18,10 +18,17 @@ export const lang: Lang = new URLSearchParams(location.search).get('lang') === '
 export const t: Dict = lang === 'en' ? en : es
 
 // ISO date to "12 mar 2025" (es) or "Mar 12, 2025" (en), backoffice.md §6.
+// A date alone ("2025-03-12") reads as local midnight; JS would take it as UTC and show the
+// day before west of Greenwich.
 export function formatDate(iso: string) {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'es', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  }).format(new Date(iso))
+  }).format(new Date(iso.length === 10 ? `${iso}T00:00` : iso))
+}
+
+// ISO date and "HH:mm" to "12 mar 2025, 10:05" (es) or "Mar 12, 2025, 10:05" (en).
+export function formatDateTime(iso: string, time: string) {
+  return `${formatDate(iso)}, ${time}`
 }

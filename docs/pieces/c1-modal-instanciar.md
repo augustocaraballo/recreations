@@ -192,3 +192,120 @@ in v2.1 · - Clearer OTP messages · - Fix in the signing step indicator".
 - [ ] La card nueva aparece arriba, con el ícono de plantilla (puzzle) y v1.0 en amarillo.
 - [ ] R vuelve al estado inicial.
 - [ ] `npm run check` pasa; `npm run shot` en es y en.
+
+## Ronda 1 de correcciones (Augusto, 29 oct 2026)
+Augusto rediseñó el listado en Figma. Manda sobre todo lo de arriba. **Nada de esto toca el
+Backoffice ni las piezas del caso 3**: el sidebar nuevo es solo de Fleet (`FleetSidebar`);
+`AppSidebar` del Backoffice queda igual. Lo general va a `DESIGN.md`, `fleet.md` y
+`DECISIONS.md`.
+
+### Sidebar de Fleet (abierto y colapsado)
+1. **Sin el título "Fleet UI" ni su botón de colapsar arriba.** Arriba de todo, la caja de
+   cuenta y espacio.
+2. **Caja de cuenta y espacio con jerarquía:** contenedor con fondo blanco, **borde gray 4**
+   (un paso más oscuro que el gray 3 de las demás cajas; ajuste de Augusto, 29 oct) y radio
+   8; divisor gray 3 entre las dos filas.
+   - Fila de **cuenta** más alta (44 px), fondo blanco: `Buildings` royal 5, "Banco
+     Cardinal" en body gray 9 y chevron gray 7.
+   - Fila de **espacio** más baja (36 px) y con **otro gris** de fondo (gray 1): se lee que el
+     espacio vive dentro de la cuenta. `PencilRuler` royal 5, "Squad Cuentas", chevron.
+3. **Debajo de la caja, el botón de colapsar**: texto "Colapsar" con el ícono de doble
+   flecha a la izquierda (`CaretDoubleLeft`, el mismo de expandir, volteado), centrado, en
+   body gray 7, sin borde. Colapsado, solo el ícono (`CaretDoubleRight`).
+4. **Un divisor debajo de Colapsar**, y después el menú: separa la cuenta, el espacio y
+   Colapsar del menú normal.
+5. **El menú va todo junto:** Componentes · Información · Usuarios y permisos · APIs ·
+   Pruebas · Registro de actividad, sin divisor entre Componentes y el resto. Componentes
+   activo, fondo blanco.
+6. **Versión colapsada** (para las piezas con sidebar cerrado): la misma caja con los dos
+   íconos uno encima del otro (la fila de cuenta más alta, la de espacio en gray 1), el botón
+   de expandir debajo, el divisor y los íconos del menú. Revisar que las piezas ya aprobadas
+   con sidebar colapsado (`c1-flujo-en-fleet-ui`, `c1-otp-como-nodo`) se vean bien con ella.
+
+### Cabecera del listado
+7. "Componentes" (heading.lg) a la izquierda. A la derecha, **control segmentado UI · Figma**
+   (UI activo) y, a 12 px, el botón primario **Crear componente con ícono `Plus`**.
+8. **Sin la fila de pestañas subrayadas.** Los filtros suben justo debajo del título (16 px).
+   El buscador conserva su lupa.
+
+### Cards de componente
+9. **Franja de arriba:** ícono de tipo + nombre (heading.sm) y debajo las fechas (caption
+   gray 7). Relleno 16; borde inferior gray 3 (Augusto no está seguro de que haga falta: se
+   deja y lo revisa).
+10. **Cuerpo en dos columnas:**
+    - **Miniatura grande a la izquierda**, de borde a borde del cuerpo (sin marco ni radio
+      propio, salvo el de la esquina de la card), ~288 px de ancho y el alto proporcional
+      (1280 × 800). Sobre ella, abajo a la derecha, un botón blanco de 32 × 32 con borde y el
+      ícono **`ArrowsOut`** (expandir la imagen en un modal grande; no se construye).
+    - **Versiones a la derecha**, sobre fondo gray 1, relleno 12: filas blancas de 40 px,
+      radio 8, 8 px entre filas. Cada fila: badge de versión **en azul** (fondo sky 1, texto
+      sky 7) · punto de estado · "Actualizado 12 mar 2025, 10:05" (caption gray 7) · a la
+      derecha, los botones **abrir** (`ArrowSquareOut`) y **tres puntos**, **blancos con
+      borde gray 3, 32 × 32**, a 8 px.
+    - **"Ver más"** en royal 5, debajo de las versiones.
+11. **Cuántas versiones se ven:** las que quepan en el alto de la miniatura (hasta 3), y "Ver
+    más" si hay más. Datos realistas (reemplazan los de arriba):
+    | Componente | Versiones visibles | Ver más |
+    | --- | --- | --- |
+    | Contacto con un ejecutivo | v1.4 · 12 mar 2025, 10:05 · v1.3 · 28 feb 2025, 16:40 · v1.2 · 14 feb 2025, 11:20 (todas Publicadas) | Sí (v1.1, v1.0) |
+    | `ScreenContactForm` | v1.2 · 12 mar 2025, 09:58 · v1.1 · 21 feb 2025, 15:12 (Publicadas) | No |
+    | `ScreenContactSuccess` | v1.0 · 11 mar 2025, 18:12 (Pendiente) | No |
+    | Cuenta corriente para empresas (la nueva, tras el loading) | v1.0 · 24 mar 2025, 11:42 (Pendiente) | No |
+
+### Logo de Fleet
+12. **Se queda Stack** (decisión del 29 oct): no se usa el logo real de Fleet, porque las
+    recreaciones prometen marcas ficticias.
+
+## Ronda 2 de correcciones: el modal (Augusto, 29 oct 2026)
+Diseño de Augusto en Figma (tres capturas del modal sobre el listado). Reemplaza lo que
+diga arriba sobre el modal.
+
+### Tamaño y posición
+1. **Ancho por paso:** pasos 1 y 2 y el loading a **600 px**; el paso 3 se expande a
+   **~760 px** (lo que necesita para las dos columnas). Al pasar de 2 a 3 el modal crece, y al
+   entrar al loading se contrae otra vez a 600.
+2. **El cambio de tamaño se anima** (ancho y alto, ~200 ms, ease-out), para que en el video
+   se lea como el mismo modal que crece y no como un modal nuevo. Si la animación del alto
+   da problemas, se anima solo el ancho y se dice.
+3. **Centrado de verdad**, en horizontal y en vertical, respecto al frame (hoy no lo está en
+   localhost). Se mantiene centrado mientras cambia de tamaño.
+
+### Estructura común
+4. Header: título (heading.sm semibold) y la X a la derecha; divisor gray 3 debajo.
+5. **Los nombres de opción van en semibold**: los tipos (Screen, Compuesto, Basic, Flujo),
+   las dos opciones de plantilla, los nombres de plantilla del paso 2 y el nombre en la
+   cabecera del paso 3. Las descripciones y "Banco Norte · Squad…" siguen en regular, gray 7.
+
+### Paso 1 · Crear componente
+6. **Grilla de dos columnas**, 8 px entre cards: Screen | Compuesto, Basic | Flujo. Cards de
+   una línea (~44 px): ícono royal + nombre. Divisor. Debajo, en otra fila de dos columnas:
+   Crear plantilla | Instanciar plantilla (nombre + descripción, puzzle royal).
+7. Footer: **Cancelar** (secundario, cierra el modal) y Continuar (deshabilitado hasta
+   elegir). Texto nuevo: Cancelar / Cancel.
+
+### Paso 2 · Elige una plantilla
+8. Buscador a todo el ancho del contenido (con su lupa; en el Figma se sale del modal por
+   un desliz, no copiar) y las tres cards en una columna, 8 px entre ellas. Footer: Volver y
+   Continuar.
+
+### Paso 3 · Elige una versión
+9. **Sin la cabecera de plantilla arriba del todo**: el cuerpo arranca directo en las dos
+   columnas, con relleno 16.
+10. **Izquierda (~220 px):** cards de versión (badge sky + fecha debajo), 8 px entre ellas;
+    la elegida con el outline sky 2 px. La más nueva lleva, junto a su badge, un segundo
+    badge **"Latest"** en verde (relleno green 1, texto green 7): marca la última versión
+    subida. No es un estado.
+11. **Derecha: un contenedor propio** (borde gray 3, radio 8) con:
+    - arriba, **fija**, la cabecera de la plantilla (puzzle royal + nombre semibold +
+      "Banco Norte · Squad Onboarding"), con divisor gray 3 debajo;
+    - debajo, **el Markdown, y solo el Markdown, con scroll propio y barra visible**
+      (relleno 24). Todo lo demás del modal (header, columna de versiones, cabecera de la
+      plantilla, footer) queda fijo.
+12. El alto del modal en el paso 3 lo pone el frame (~560 px, con margen arriba y abajo),
+    no el largo del Markdown: lo que no quepa se lee con el scroll.
+
+### Textos
+| Español | Inglés |
+| --- | --- |
+| Cancelar | Cancel |
+| Latest | Latest |

@@ -23,31 +23,35 @@ pantalla se conecta con la siguiente. Las pantallas de la app están en
 Orden: header de la app · sidebar · main (cabecera de la vista, canvas y footer).
 
 ### 1.1 Header de la app
-El del Backoffice con "Fleet" y el ícono Stack. A la derecha, igual: avatar "AC", Banco
-Norte y la bandera de Chile.
+El del Backoffice con "Fleet" y el ícono Stack (se queda Stack, decisión del 29 oct 2026:
+no se usa el logo real de Fleet). A la derecha, igual: avatar "AC", **el banco de la
+cuenta elegida** (Banco Norte; Banco Cardinal en las piezas de Squad Cuentas) y la bandera
+de Chile.
 
 ### 1.2 Sidebar
-El mismo sidebar gris colapsable del Backoffice (mismos ítems, íconos y estados). De arriba
-abajo:
-1. **Selector de cuenta** [HECHO]: la cuenta está ligada a un banco. "Banco Norte", con el
-   ícono `Buildings` en royal 5, como el del espacio (sin bandera: la bandera de Chile queda solo en el header).
-   - **Cuenta y espacio van juntos en una sola caja**, porque son dos niveles de lo mismo
-     (si cambias de cuenta, cambia el espacio): fondo royal 1 con borde royal 3 de 1 px (royal
-     1 solo no se distinguía del gray 2), radio 8. Colapsado: la caja
-     centrada con los dos íconos uno encima del otro (botones de 32 × 32). Abierto
-     (contexto, sin construir): una fila por nivel, ícono + nombre + chevron, con un
-     divisor royal 2 entre las dos.
-2. **Selector de espacio** [HECHO]: dentro de la cuenta. Un espacio es **UI** o **Logic**, con
-   su ícono y su color (royal para UI, verde aguamarina para Logic). En las piezas siempre
-   está seleccionado un espacio UI: ícono `PencilRuler` en royal 5, que se lee como la parte
-   de front y diseño. Logic no se construye; si aparece, `Function` en aguamarina.
-   - [HECHO] El espacio lleva el nombre del equipo. [RECREACIÓN] **Squad Onboarding**.
-3. **Menú del espacio**:
+Propio de Fleet (`FleetSidebar`, `DESIGN.md` › Sidebar de Fleet; ronda 1 de
+`c1-modal-instanciar`, 29 oct 2026). Mismo fondo, anchos e ítems que el del Backoffice, pero
+sin título ni botón arriba. De arriba abajo:
+1. **Caja de cuenta y espacio**, juntos porque son dos niveles de lo mismo (si cambias de
+   cuenta, cambia el espacio): blanca, radio 8, borde gray 4 y divisor gray 3. Abierto, cada
+   fila lleva ícono + nombre + chevron; colapsado, solo los íconos.
+   - **Cuenta** [HECHO], ligada a un banco: fila de 44 px en blanco, `Buildings` royal 5 y
+     el nombre del banco (sin bandera: la bandera de Chile queda solo en el header).
+   - **Espacio** [HECHO], dentro de la cuenta: fila de 36 px en gray 1. Un espacio es **UI**
+     o **Logic**, con su ícono y su color (royal para UI, verde aguamarina para Logic). En
+     las piezas siempre está seleccionado un espacio UI: `PencilRuler` royal 5. Logic no se
+     construye; si aparece, `Function` en aguamarina.
+   - [HECHO] El espacio lleva el nombre del equipo. [RECREACIÓN] **Squad Onboarding**
+     (Squad Cuentas en las piezas de Banco Cardinal).
+2. **Colapsar**: doble flecha a la izquierda + "Colapsar", centrado, body gray 7, sin borde.
+   Colapsado, solo la doble flecha a la derecha.
+3. Un divisor gray 3.
+4. **Menú del espacio**, todo en un grupo, sin divisores:
    - **Componentes** [HECHO]: screens, compuestos, basics y flows. Siempre activo: abrir un
      flow es estar dentro de Componentes.
-   - [RECREACIÓN, inspirada en DecisionRules] Una sección **Espacio**: Información ·
-     Usuarios y permisos · APIs · Pruebas · Registro de actividad. Ninguno se abre.
-4. Íconos (Phosphor Regular, 20 px): Componentes `SquaresFour` · Información `Info` ·
+   - [RECREACIÓN, inspirada en DecisionRules] Información · Usuarios y permisos · APIs ·
+     Pruebas · Registro de actividad. Ninguno se abre.
+5. Íconos (Phosphor Regular, 20 px): Componentes `SquaresFour` · Información `Info` ·
    Usuarios y permisos `UsersThree` · APIs `PlugsConnected` · Pruebas `TestTube` · Registro
    de actividad `ClockCounterClockwise`.
 
@@ -184,12 +188,61 @@ Contexto para los videos, por tipo de nodo:
   - La Salida va **entre las dos filas**, a la derecha de `ScreenConfirmation`: los dos
     cables que llegan a ella son curvas en S suaves, sin cruzar nodos.
 
-## 5. Textos en inglés
+## 5. Componentes y plantillas [HECHO en `c1-modal-instanciar`, aprobada el 29 oct 2026]
+Lo que la pieza estrella (`c1-instanciar-y-cambiar-banco`) reusa tal cual. Medidas y
+colores en `DESIGN.md` (Card de componente, Badge de versión, Modal por pasos); datos en
+`src/data/fleet.ts`.
+
+### 5.1 Listado de Componentes (`ComponentList`, `src/system/`)
+- Vista de primer nivel, sin botón volver. "Componentes" (heading.lg) a la izquierda; a la
+  derecha, el control segmentado **UI · Figma** (UI activo) y, a 12 px, **Crear componente**
+  (primario, con `Plus`). Sin pestañas.
+- 16 px debajo, los filtros (no se abren): buscador "Buscar componente" con lupa · Tipo ·
+  Ordenar por: Última actualización (en estilo normal, blanco).
+- Las cards de componente, a 12 px entre sí, de la última actualización a la más vieja; la
+  lista hace scroll dentro del main si no cabe. Cada card: franja con el ícono de tipo (o
+  `TemplateIcon` si es una instancia de plantilla) + nombre y "Creado … · Actualizado …";
+  debajo, la miniatura de la última versión (304 × 190, la pantalla de `src/bank/` en el
+  banco de la card) con `ArrowsOut`, y las versiones: badge azul, punto de estado (green 5
+  Publicada, yellow 5 Pendiente), "Actualizado 12 mar 2025, 10:05", abrir y tres puntos.
+  Hasta 3, y "Ver más" si hay más. Las cards no tienen acciones; nada de esto se abre.
+- Una instancia recién creada llega arriba, con su propio versionado desde **v1.0**
+  (Pendiente) y los valores del banco que la publicó (Norte), no los de la cuenta.
+- El header de la app muestra el banco de la cuenta, y el sidebar abierto la cuenta y el
+  espacio (§1.1 y §1.2).
+
+### 5.2 Modal Crear componente (`CreateComponentModal`, en la pieza)
+Modal por pasos, **centrado en el frame**, que cambia de tamaño animado entre pasos.
+Título en heading.sm; sin selects: todo son cards con ícono y nombre en semibold; la
+elegida, con el outline de selección. Continuar está deshabilitado hasta elegir.
+1. **Crear componente** (600 px): Screen · Compuesto · Basic · Flujo en 2 × 2, un divisor y
+   Crear plantilla · Instanciar plantilla (puzzle, nombre y descripción). Cancelar y
+   Continuar. Solo Instanciar plantilla avanza.
+2. **Elige una plantilla** (600 px): buscador a todo el ancho (no funciona) y las
+   plantillas publicadas en una columna: puzzle, nombre y "Banco Norte · Squad …", **sin
+   descripción**. Volver y Continuar.
+3. **Elige una versión** (760 × 560): a la izquierda (220 px), las versiones de la más nueva
+   a la más vieja, con "Latest" junto a la más nueva y la fecha debajo; la más nueva viene
+   elegida. A la derecha, un contenedor con la plantilla fija arriba y **el Markdown de la
+   versión elegida**, lo único que hace scroll. Volver y Continuar.
+4. **Loading** (600 px): sin título de paso, sin botones y sin X; nada lo cierra. Spinner
+   royal 5, "Instanciando plantilla" y "Estamos generando los componentes de la plantilla
+   en tu espacio." Dura 2 s y se cierra solo.
+
+## 6. Textos en inglés
 | Español | Inglés |
 | --- | --- |
 | Cuenta corriente para empresas (título del flow) | Business checking account |
 | Componentes | Components |
 | Espacio · Información · Usuarios y permisos · APIs · Pruebas · Registro de actividad | Space · Info · Users & permissions · APIs · Tests · Activity log |
+| Colapsar | Collapse |
+| Crear componente · Buscar componente · Tipo · Ordenar por: Última actualización · Ver más | Create component · Search components · Type · Sort by: Last updated · Show more |
+| Creado … · Actualizado … | Created … · Updated … |
+| Elige una plantilla · Buscar plantilla · Elige una versión · Latest | Choose a template · Search templates · Choose a version · Latest |
+| Screen · Compuesto · Basic · Flujo | Screen · Composite · Basic · Flow |
+| Crear plantilla · Desde un archivo de Figma · Instanciar plantilla · Publicada por otro espacio | Create template · From a Figma file · Instantiate template · Published by another space |
+| Cancelar · Volver · Continuar | Cancel · Back · Continue |
+| Instanciando plantilla · Estamos generando los componentes de la plantilla en tu espacio. | Instantiating template · We're generating the template's components in your space. |
 | Configuración / Diseño | Settings / Design |
 | Test bench · DevTools · Compilar · Guardar | Test bench · DevTools · Compile · Save |
 | Entrada · Salida | Start · End |

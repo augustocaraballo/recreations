@@ -155,8 +155,10 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 
 - **Header de la app:** 56 px, blanco, borde inferior gray 3. A la izquierda, logo
   ficticio + nombre del producto ("Backoffice" o "Fleet"). El logo es solo un ícono Phosphor
-  en peso Bold, 24 px, royal 5, sin fondo: Tray en Backoffice, Stack en Fleet. A la derecha, la cuenta: avatar
-  "AC", el banco (Banco Norte) y la bandera de su país (Chile).
+  en peso Bold, 24 px, royal 5, sin fondo: Tray en Backoffice, Stack en Fleet (se queda
+  Stack: las recreaciones prometen marcas ficticias). A la derecha, la cuenta: avatar
+  "AC", el banco **de la cuenta elegida** (Banco Norte, o Banco Cardinal si la pieza está en
+  esa cuenta) y la bandera de su país (Chile).
 - **Sidebar de la app:**
   - Fondo gray 2. Ancho de 232 px abierto y 56 px cerrado (solo íconos).
   - Header propio con el nombre del producto y un botón pequeño con flecha para colapsar.
@@ -164,6 +166,17 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
     royal 5. Hover: gray 3.
   - Subítem: sangría de 28 px, sin ícono, body gray 7. Activo: gray 9 600 con una barra
     royal 5 de 2 px a la izquierda.
+- **Sidebar de Fleet** (`FleetSidebar`, solo Fleet; el del Backoffice no cambia). Mismo
+  fondo, anchos e ítems, pero sin título ni botón arriba. De arriba abajo:
+  - **Caja de cuenta y espacio:** blanca, radio 8, **borde gray 4** (un paso más oscuro que las demás cajas) y divisor
+    gray 3. Fila de
+    cuenta de 44 px en blanco; fila de espacio de 36 px en gray 1 (el espacio vive dentro de
+    la cuenta). Cada una: ícono royal 5 de 20 px, nombre en body gray 9 y chevron gray 7.
+  - **Colapsar:** `CaretDoubleLeft` + "Colapsar", centrado, body gray 7, sin borde.
+    Colapsado, solo `CaretDoubleRight`.
+  - Un divisor gray 3 y el menú, todo en un grupo (sin divisores dentro).
+  - Colapsado (56 px): la misma caja con los dos íconos (cuenta más alta, espacio en
+    gray 1), el botón de expandir, el divisor y los íconos del menú.
 - **Botón:**
   - Primario: sky 6.
   - Secundario: blanco con borde gray 3.
@@ -206,6 +219,18 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
 - **Control segmentado:** contenedor gray 2, radio 8. Segmento activo: blanco, shadow-sm,
   texto gray 9 600.
 - **Card:** blanca, borde gray 3, radio 12, relleno 16.
+- **Badge de versión** (v1.4, v2.0…): siempre en azul, fondo sky 1 y texto sky 7, en el
+  listado y en el modal. La versión más nueva lleva al lado un badge **"Latest"** en
+  verde (green 1, texto green 7): la última subida, no un estado.
+- **Card de componente (listado de Fleet):** blanca, borde gray 3, radio 12, sin relleno
+  propio ni acciones. Franja de arriba con relleno 16 y borde inferior gray 3: ícono de
+  tipo + nombre en heading.sm y las fechas en caption gray 7. Cuerpo en dos columnas: la
+  miniatura de borde a borde a la izquierda (304 × 190, sin marco; el radio es el de la
+  card) con un botón secundario de 32 × 32 `ArrowsOut` abajo a la derecha, a 8 px; a la
+  derecha, las versiones sobre gray 1 con relleno 12: filas blancas de 40 px, radio 8,
+  8 px entre filas (badge de versión · punto de estado de 8 px · fecha en caption gray 7 ·
+  abrir y tres puntos, secundarios de 32 × 32 a 8 px). Se ven las que caben junto a la
+  miniatura (hasta 3) y "Ver más" en body royal 5 si hay más.
 - **Card reordenable y colapsable (dato de una columna):** relleno 16 en los cuatro lados.
   Fila de arriba: asa de 16 px gray 5 en la esquina superior izquierda, la clave en
   heading.sm gray 9 y un chevron gray 7 a la derecha (abajo si está colapsada, arriba si
@@ -245,6 +270,13 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   - Abre y cierra con fundido y escala leve (`zoom-in-95`, 200 ms, como el Dialog de
     shadcn), sin retraso; nada con `prefers-reduced-motion`. No mueve el foco al abrir ni
     lo devuelve al cerrar, para que no aparezca un anillo en la toma.
+  - **Modal por pasos** (variante, `centered` + `animateSize` en `DialogContent`; el
+    default no cambia): **centrado en el frame**, en horizontal y en vertical, y su ancho y
+    alto se animan entre pasos (200 ms, ease-out), para que se lea como el mismo modal que
+    crece. El alto medido se redondea a par para caer en píxeles enteros. Título en
+    heading.sm; nombres de opción en semibold, descripciones en caption gray 7. Si un paso
+    tiene un contenido largo, el modal toma un alto fijo y solo ese contenido hace scroll,
+    con la barra visible.
 - **Card de un ítem editable (modal):** card de radio 12, borde gray 3 y relleno 16, con
   8 px entre cards. Arriba, la fila: asa gray 5, campos y papelera. Un bloque hijo, si
   hay, va 12 px debajo, alineado con el primer campo: fondo gray 1, radio 8, relleno 12,

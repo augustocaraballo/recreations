@@ -2,6 +2,7 @@
 // (the canvas zooms it out to fit). Node and component names are identifiers: the same
 // in both languages. `x` is a node's left edge and `cy` the line its connectors sit on.
 import type { ScreenName } from '@/bank/screens'
+import type { BankId } from '@/data/app-banco'
 
 export type FlowNode =
   | { id: string; kind: 'start' | 'end'; x: number; cy: number }
@@ -86,3 +87,107 @@ export const nodeIssues = {
 
 // The environment selector in the footer (fleet.md §1.4): not translated; "dev" shows.
 export const environments = ['dev', 'homo', 'prod']
+
+// The Componentes list (pieces/c1-modal-instanciar.md). Dates are ISO and times "HH:mm",
+// formatted per language; component names are identifiers, except the flows', which are
+// keys in t.fleet.componentNames.
+export type ComponentType = 'flow' | 'screen' | 'composite' | 'basic'
+export type VersionStatus = 'published' | 'pending'
+
+export type ComponentVersion = {
+  number: string
+  status: VersionStatus
+  date: string
+  time: string
+}
+
+export type FleetComponent = {
+  id: string
+  type: ComponentType
+  // A translated name (a key in t.fleet.componentNames) or an identifier.
+  name: { key: ComponentNameKey } | { id: string }
+  // An instance of a template: the puzzle icon in place of the flow icon.
+  template?: boolean
+  thumbnail: { screen: ScreenName; bank: BankId }
+  created: string
+  updated: string
+  // The newest, as many as fit beside the thumbnail (up to 3); `more`: older ones exist,
+  // behind "Ver más".
+  versions: ComponentVersion[]
+  more?: boolean
+}
+
+export type ComponentNameKey = 'contact' | 'businessAccount'
+
+// The space that instances the template, in Banco Cardinal. Space names are not translated.
+export const cuentasSpace = 'Squad Cuentas'
+
+// Squad Cuentas' components in Banco Cardinal, newest update first.
+export const cuentasComponents: FleetComponent[] = [
+  {
+    id: 'contact',
+    type: 'flow',
+    name: { key: 'contact' },
+    thumbnail: { screen: 'ScreenContactForm', bank: 'cardinal' },
+    created: '2025-02-03',
+    updated: '2025-03-12',
+    versions: [
+      { number: 'v1.4', status: 'published', date: '2025-03-12', time: '10:05' },
+      { number: 'v1.3', status: 'published', date: '2025-02-28', time: '16:40' },
+      { number: 'v1.2', status: 'published', date: '2025-02-14', time: '11:20' },
+    ],
+    // v1.1 and v1.0, behind "Ver más".
+    more: true,
+  },
+  {
+    id: 'contactForm',
+    type: 'screen',
+    name: { id: 'ScreenContactForm' },
+    thumbnail: { screen: 'ScreenContactForm', bank: 'cardinal' },
+    created: '2025-02-03',
+    updated: '2025-03-12',
+    versions: [
+      { number: 'v1.2', status: 'published', date: '2025-03-12', time: '09:58' },
+      { number: 'v1.1', status: 'published', date: '2025-02-21', time: '15:12' },
+    ],
+  },
+  {
+    id: 'contactSuccess',
+    type: 'screen',
+    name: { id: 'ScreenContactSuccess' },
+    thumbnail: { screen: 'ScreenContactSuccess', bank: 'cardinal' },
+    created: '2025-02-03',
+    updated: '2025-03-11',
+    versions: [{ number: 'v1.0', status: 'pending', date: '2025-03-11', time: '18:12' }],
+  },
+]
+
+// The instance of "Cuenta corriente para empresas" once it lands: Norte's values and its own
+// versioning, starting at v1.0 (pending, like every new version).
+export const instancedAccount: FleetComponent = {
+  id: 'businessAccount',
+  type: 'flow',
+  name: { key: 'businessAccount' },
+  template: true,
+  thumbnail: { screen: 'ScreenRegister', bank: 'norte' },
+  created: '2025-03-24',
+  updated: '2025-03-24',
+  versions: [{ number: 'v1.0', status: 'pending', date: '2025-03-24', time: '11:42' }],
+}
+
+// Templates published by other spaces of Banco Norte (names in t.fleet.templates).
+export type TemplateKey = 'businessAccount' | 'otp' | 'sii'
+export const templates: { key: TemplateKey; bank: BankId; space: string }[] = [
+  { key: 'businessAccount', bank: 'norte', space: 'Squad Onboarding' },
+  { key: 'otp', bank: 'norte', space: 'Squad Identidad' },
+  { key: 'sii', bank: 'norte', space: 'Squad Identidad' },
+]
+
+// The published versions of "Cuenta corriente para empresas", newest first. Each one's
+// Markdown is in t.fleet.createModal.notes; v1.3 has none and shows v2.0's.
+export type TemplateVersion = { number: 'v2.1' | 'v2.0' | 'v1.3'; date: string; time: string }
+export const accountVersions: TemplateVersion[] = [
+  { number: 'v2.1', date: '2025-03-20', time: '10:42' },
+  { number: 'v2.0', date: '2025-03-11', time: '16:05' },
+  { number: 'v1.3', date: '2025-02-27', time: '09:18' },
+]

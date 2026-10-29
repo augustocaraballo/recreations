@@ -4,6 +4,51 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-29 · c1-modal-instanciar, ronda 2: el modal (Augusto; manda sobre la ronda 1)
+En `DESIGN.md` (Modal por pasos, Badge de versión) y `fleet.md` §5.2. El `DialogContent` gana opciones
+(`centered`, `width`, `height`, `animateSize`); el default, el del `TabsModal` del caso 3, no
+cambia.
+- **Ancho por paso:** 600 en los pasos 1 y 2 y el loading; 760 × 560 en el paso 3 (el alto lo
+  pone el frame: 58 px de aire arriba y abajo, no el largo del Markdown). **El cambio de
+  ancho y alto se anima**, 200 ms, ease-out. *Porqué: en el video tiene que leerse como el
+  mismo modal que crece.* El contenido va ya a su tamaño final y el modal lo recorta
+  mientras crece, para que el texto no se reacomode durante la animación.
+- **Centrado de verdad en el frame** (no en la hoja), también mientras cambia de tamaño.
+- **Título en heading.sm; nombres de opción en semibold.**
+- **Paso 1 en dos columnas** (tipos 2 × 2, divisor, las dos de plantilla), con **Cancelar**,
+  que cierra el modal.
+- **Paso 3:** sin la cabecera de plantilla arriba; versiones a la izquierda, con **"Latest"**
+  en verde junto a la más nueva; a la derecha, un contenedor con la plantilla fija arriba y
+  **solo el Markdown con scroll**, con la barra visible (scrollbar de WebKit con estilo, que
+  macOS no oculta).
+
+## 2026-10-29 · c1-modal-instanciar, ronda 1 (Augusto; rediseño del listado en Figma)
+En `DESIGN.md` (Header de la app, Sidebar de Fleet, Badge de versión, Card de componente)
+y `fleet.md` §1.1, §1.2 y §5. Nada del Backoffice ni del caso 3 cambia.
+- **Sidebar de Fleet propio** (`FleetSidebar`): sin título ni botón arriba; la caja de
+  cuenta y espacio con jerarquía (cuenta 44 px en blanco, espacio 36 px en gray 1, **borde
+  gray 4**, un paso más oscuro que las demás cajas, y divisor gray 3), **Colapsar** debajo,
+  un divisor y el menú en un solo grupo. *Porqué: se lee que el espacio vive dentro de la
+  cuenta, y Colapsar no compite con el menú.* Vale
+  también colapsado: cambian `c1-flujo-en-fleet-ui` y `c1-otp-como-nodo` (revisadas).
+- **Cabecera del listado:** control segmentado UI · Figma y Crear componente con `Plus`, a
+  12 px; sin pestañas; los filtros 16 px bajo el título.
+- **Card de componente:** franja de arriba con nombre y fechas (borde inferior gray 3,
+  Augusto lo revisa); miniatura grande de borde a borde con `ArrowsOut`; versiones sobre
+  gray 1 en filas de 40 px con botones secundarios de 32 × 32; las que caben (hasta 3) y
+  "Ver más". Miniatura de **304 × 190** (la spec decía ~288): es el alto mínimo para tres
+  versiones y "Ver más" sin que la columna crezca más que la imagen.
+- **Badge de versión en azul** (sky 1, texto sky 7), también en el paso 3 del modal, por
+  consistencia.
+- **Datos de versiones** más realistas (spec, ronda 1 §11).
+- **El header muestra el banco de la cuenta** (Banco Cardinal en esta pieza).
+- **Logo: se queda Stack**, porque las recreaciones prometen marcas ficticias.
+- Del plan aprobado sigue vigente: **"Ordenar por: Última actualización" en estilo normal**
+  (blanco), no en el de valor aplicado, que lo volvería azul. Y dos arreglos de base: una
+  fecha sin hora se lee como hora local (antes salía un día antes) y el `AppShell` lleva
+  `min-h-0`, para que una lista larga haga scroll dentro del main en vez de estirar la hoja
+  (las demás piezas quedan idénticas, comparadas píxel a píxel).
+
 ## 2026-10-26 · c1-otp-como-nodo, ronda 2 (Augusto; manda sobre la ronda 1)
 En `DESIGN.md` (Íconos) y `fleet.md` §2, §3, §3.1, §3.4, §4 y §5.
 - **Ícono de plantilla: solo `PuzzlePiece` outline royal 5**, en lugar del de flow, sin

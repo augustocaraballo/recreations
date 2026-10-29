@@ -142,12 +142,14 @@ export const es = {
       },
     },
   },
-  // Fleet UI (docs/products/fleet.md §5). Node and component names are identifiers and
+  // Fleet UI (docs/products/fleet.md §6). Node and component names are identifiers and
   // live in src/data/fleet.ts.
   fleet: {
     product: 'Fleet',
     space: 'Squad Onboarding',
     sidebar: {
+      collapse: 'Colapsar',
+      expand: 'Expandir',
       components: 'Componentes',
       info: 'Información',
       users: 'Usuarios y permisos',
@@ -186,6 +188,102 @@ export const es = {
     },
     // Templates by Squad Identidad, instanced in this space.
     flows: {
+      otp: 'OTP por SMS',
+      sii: 'Evaluación con SII',
+    },
+    // The Componentes list (pieces/c1-modal-instanciar.md). {created}, {updated} and {date}
+    // are formatted dates.
+    componentList: {
+      title: 'Componentes',
+      create: 'Crear componente',
+      modes: { ui: 'UI', figma: 'Figma' },
+      search: 'Buscar componente',
+      type: 'Tipo',
+      sortBy: 'Ordenar por: Última actualización',
+      dates: 'Creado {created} · Actualizado {updated}',
+      versionUpdated: 'Actualizado {date}',
+      showMore: 'Ver más',
+      expandThumbnail: 'Ampliar imagen',
+      openSettings: 'Ir a Configuración',
+      actions: 'Acciones',
+    },
+    componentNames: {
+      contact: 'Contacto con un ejecutivo',
+      businessAccount: 'Cuenta corriente para empresas',
+    },
+    createModal: {
+      steps: {
+        type: 'Crear componente',
+        template: 'Elige una plantilla',
+        version: 'Elige una versión',
+      },
+      types: {
+        screen: 'Screen',
+        composite: 'Compuesto',
+        basic: 'Basic',
+        flow: 'Flujo',
+      },
+      createTemplate: { name: 'Crear plantilla', description: 'Desde un archivo de Figma' },
+      instantiate: { name: 'Instanciar plantilla', description: 'Publicada por otro espacio' },
+      // The newest version uploaded, beside its badge; not a status.
+      latest: 'Latest',
+      searchTemplates: 'Buscar plantilla',
+      cancel: 'Cancelar',
+      back: 'Volver',
+      continue: 'Continuar',
+      close: 'Cerrar',
+      loading: {
+        title: 'Instanciando plantilla',
+        description: 'Estamos generando los componentes de la plantilla en tu espacio.',
+      },
+      // Each version's Markdown, as its parts. `code` sits between backticks.
+      notes: {
+        'v2.1': {
+          title: 'Cuenta corriente para empresas',
+          intro: 'Apertura 100 % en línea para empresas de un socio.',
+          includes: {
+            heading: 'Incluye',
+            items: [
+              'Registro de la empresa con validación de RUT',
+              'OTP por SMS (plantilla de Squad Identidad)',
+              'Evaluación con clave SII y decisión automática',
+              'Oferta, documentos y firma electrónica con proveedor externo',
+            ],
+          },
+          changes: {
+            heading: 'Cambios en v2.1',
+            items: ['Mensajes del OTP más claros', 'Corrección en el stepper de la firma'],
+          },
+          variables: {
+            heading: 'Variables',
+            text: 'Colecciones `data` (textos) y `styles` (marca), con un modo por banco.',
+          },
+        },
+        'v2.0': {
+          title: 'Cuenta corriente para empresas',
+          intro: 'Apertura 100 % en línea para empresas de un socio.',
+          includes: {
+            heading: 'Incluye',
+            items: [
+              'Registro de la empresa con validación de RUT',
+              'OTP por SMS (plantilla de Squad Identidad)',
+              'Evaluación con clave SII y decisión automática',
+              'Oferta, documentos y firma electrónica con proveedor externo',
+            ],
+          },
+          changes: {
+            heading: 'Cambios en v2.0',
+            items: ['Nuevo modal de rechazo en la evaluación', 'Textos de la oferta revisados'],
+          },
+          variables: {
+            heading: 'Variables',
+            text: 'Colecciones `data` (textos) y `styles` (marca), con un modo por banco.',
+          },
+        },
+      },
+    },
+    templates: {
+      businessAccount: 'Cuenta corriente para empresas',
       otp: 'OTP por SMS',
       sii: 'Evaluación con SII',
     },

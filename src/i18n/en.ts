@@ -144,6 +144,8 @@ export const en: Dict = {
     product: 'Fleet',
     space: 'Squad Onboarding',
     sidebar: {
+      collapse: 'Collapse',
+      expand: 'Expand',
       components: 'Components',
       info: 'Info',
       users: 'Users & permissions',
@@ -181,6 +183,98 @@ export const en: Dict = {
       alerts: 'Alerts',
     },
     flows: {
+      otp: 'SMS OTP',
+      sii: 'SII review',
+    },
+    componentList: {
+      title: 'Components',
+      create: 'Create component',
+      modes: { ui: 'UI', figma: 'Figma' },
+      search: 'Search components',
+      type: 'Type',
+      sortBy: 'Sort by: Last updated',
+      dates: 'Created {created} · Updated {updated}',
+      versionUpdated: 'Updated {date}',
+      showMore: 'Show more',
+      expandThumbnail: 'Expand image',
+      openSettings: 'Go to Settings',
+      actions: 'Actions',
+    },
+    componentNames: {
+      contact: 'Contact a banker',
+      businessAccount: 'Business checking account',
+    },
+    createModal: {
+      steps: {
+        type: 'Create component',
+        template: 'Choose a template',
+        version: 'Choose a version',
+      },
+      types: {
+        screen: 'Screen',
+        composite: 'Composite',
+        basic: 'Basic',
+        flow: 'Flow',
+      },
+      createTemplate: { name: 'Create template', description: 'From a Figma file' },
+      instantiate: { name: 'Instantiate template', description: 'Published by another space' },
+      latest: 'Latest',
+      searchTemplates: 'Search templates',
+      cancel: 'Cancel',
+      back: 'Back',
+      continue: 'Continue',
+      close: 'Close',
+      loading: {
+        title: 'Instantiating template',
+        description: "We're generating the template's components in your space.",
+      },
+      notes: {
+        'v2.1': {
+          title: 'Business checking account',
+          intro: '100% online account opening for single-owner businesses.',
+          includes: {
+            heading: 'Includes',
+            items: [
+              'Business sign-up with RUT validation',
+              'SMS OTP (Squad Identidad template)',
+              'SII-based review with automated decision',
+              'Offer, documents and e-signature via an external provider',
+            ],
+          },
+          changes: {
+            heading: 'Changes in v2.1',
+            items: ['Clearer OTP messages', 'Fix in the signing step indicator'],
+          },
+          variables: {
+            heading: 'Variables',
+            text: '`data` (copy) and `styles` (brand) collections, one mode per bank.',
+          },
+        },
+        'v2.0': {
+          title: 'Business checking account',
+          intro: '100% online account opening for single-owner businesses.',
+          includes: {
+            heading: 'Includes',
+            items: [
+              'Business sign-up with RUT validation',
+              'SMS OTP (Squad Identidad template)',
+              'SII-based review with automated decision',
+              'Offer, documents and e-signature via an external provider',
+            ],
+          },
+          changes: {
+            heading: 'Changes in v2.0',
+            items: ['New decline modal in the review step', 'Revised offer copy'],
+          },
+          variables: {
+            heading: 'Variables',
+            text: '`data` (copy) and `styles` (brand) collections, one mode per bank.',
+          },
+        },
+      },
+    },
+    templates: {
+      businessAccount: 'Business checking account',
       otp: 'SMS OTP',
       sii: 'SII review',
     },

@@ -35,25 +35,30 @@ export function AppSidebar({ title, groups, activeKey, collapsed = false, select
         {groups.map((items, index) => (
           <Fragment key={index}>
             {index > 0 && <div className="my-1 h-px self-stretch bg-gray-3" />}
-            {items.map(({ key, label, icon: ItemIcon }) => {
-              const active = key === activeKey
-              return (
-                <a
-                  key={key}
-                  className={cn(
-                    'flex h-8 items-center gap-2 rounded-sm text-body',
-                    collapsed ? 'w-8 justify-center' : 'px-2',
-                    active ? 'bg-white font-semibold text-gray-9' : 'text-gray-8 hover:bg-gray-3',
-                  )}
-                >
-                  <ItemIcon size={20} className={active ? 'text-royal-5' : 'text-gray-7'} />
-                  {!collapsed && label}
-                </a>
-              )
-            })}
+            {items.map((item) => (
+              <SidebarLink key={item.key} item={item} active={item.key === activeKey} collapsed={collapsed} />
+            ))}
           </Fragment>
         ))}
       </nav>
     </aside>
+  )
+}
+
+// A menu item: 32 px, radius 8, 20 px icon. Active: white, gray 9 600 and a royal 5 icon.
+// Also Fleet's sidebar's.
+export function SidebarLink({ item, active, collapsed }: { item: SidebarItem; active: boolean; collapsed: boolean }) {
+  const { label, icon: ItemIcon } = item
+  return (
+    <a
+      className={cn(
+        'flex h-8 items-center gap-2 rounded-sm text-body',
+        collapsed ? 'w-8 justify-center' : 'px-2',
+        active ? 'bg-white font-semibold text-gray-9' : 'text-gray-8 hover:bg-gray-3',
+      )}
+    >
+      <ItemIcon size={20} className={active ? 'text-royal-5' : 'text-gray-7'} />
+      {!collapsed && label}
+    </a>
   )
 }
