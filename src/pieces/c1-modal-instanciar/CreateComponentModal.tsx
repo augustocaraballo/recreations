@@ -1,5 +1,5 @@
 import { CircleNotchIcon, MagnifyingGlassIcon, XIcon, type Icon } from '@phosphor-icons/react'
-import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { banks } from '@/data/app-banco'
 import { accountVersions, templates, type ComponentType, type TemplateKey, type TemplateVersion } from '@/data/fleet'
 import { formatDateTime, t } from '@/i18n'
@@ -10,6 +10,7 @@ import { TemplateIcon } from '@/system/TemplateIcon'
 import { Button } from '@/system/ui/button'
 import { Dialog, DialogContent, DialogTitle } from '@/system/ui/dialog'
 import { Input } from '@/system/ui/input'
+import { VersionNotes } from '@/system/VersionNotes'
 
 type Step = 'type' | 'template' | 'version' | 'loading'
 type Kind = ComponentType | 'createTemplate' | 'instantiate'
@@ -274,48 +275,13 @@ function VersionStep({
             <span className="text-caption text-gray-7">{origin(builtTemplate)}</span>
           </div>
         </div>
-        <Notes note={note} />
+        {/* Its own scroll, with the bar always visible (a styled WebKit scrollbar is never
+            the overlay kind that macOS hides). */}
+        <VersionNotes
+          note={note}
+          className="min-h-0 flex-1 overflow-y-auto p-6 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-4"
+        />
       </div>
     </div>
-  )
-}
-
-type Note = (typeof t.fleet.createModal.notes)['v2.0']
-
-// The version's Markdown, rendered: h2 in heading.md, h3 in heading.sm, lists in body and
-// `code` in monospace over gray 1. Its own scroll, with the bar always visible (a styled
-// WebKit scrollbar is never the overlay kind that macOS hides).
-function Notes({ note }: { note: Note }) {
-  const sections = [note.includes, note.changes]
-  return (
-    <div className="min-h-0 flex-1 overflow-y-auto p-6 text-body text-gray-8 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-gray-4">
-      <h2 className="text-heading-md text-gray-9">{note.title}</h2>
-      <p className="mt-1">{note.intro}</p>
-      {sections.map((section) => (
-        <Fragment key={section.heading}>
-          <h3 className="mt-4 text-heading-sm text-gray-9">{section.heading}</h3>
-          <ul className="mt-1 list-disc pl-5">
-            {section.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Fragment>
-      ))}
-      <h3 className="mt-4 text-heading-sm text-gray-9">{note.variables.heading}</h3>
-      <p className="mt-1">{inlineCode(note.variables.text)}</p>
-    </div>
-  )
-}
-
-// Text between backticks is code.
-function inlineCode(text: string) {
-  return text.split('`').map((part, index) =>
-    index % 2 ? (
-      <code key={index} className="rounded-badge bg-gray-1 px-1 font-mono text-[13px]">
-        {part}
-      </code>
-    ) : (
-      part
-    ),
   )
 }

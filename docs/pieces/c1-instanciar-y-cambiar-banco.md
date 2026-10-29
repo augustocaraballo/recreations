@@ -55,7 +55,7 @@ La tecla R vuelve al listado.
 Espejo de la ventana de variables de Figma, con una sola columna de valor.
 - **Columna izquierda** (~200 px), sobre el fondo de la vista:
   - Un **contenedor blanco** (card) con los dos selects, uno debajo del otro: **Colección**
-    (`styles`) y **Modo** (**Banco Norte** / **Banco Cardinal**). Cambiar la colección cambia
+    (`styles`) y **Modo** (**Default** / **Banco Norte** / **Banco Cardinal**; al entrar, Banco Norte). Cambiar la colección cambia
     lo que muestra el modo.
   - Debajo, otro contenedor blanco con la **navegación de grupos**, como el sidebar de Figma
     (lista con sangría): Todas · `palette` (`primary`, `background`, `text`) ·
@@ -117,3 +117,56 @@ los controles de vista, tamaño y dispositivo, y la versión móvil de las panta
 - [ ] Valor por defecto en gris, distinto del Valor.
 - [ ] R vuelve al listado.
 - [ ] `npm run check` pasa; `npm run shot` en es y en.
+
+## Ronda 1 de correcciones (Augusto, 29 oct 2026)
+Rediseño de Augusto en Figma (Variables y Configuración). Reemplaza lo que diga arriba.
+
+### General
+1. **Fondo de la vista blanco**, no gray 1. Texto de la vista a 13 px; títulos de grupo y
+   labels en semibold.
+2. **`ViewHeader` más compacta**: título ~16 px semibold, control segmentado más bajo (como
+   en el Figma). Si ya existe una variante compacta en `src/system`, se reusa.
+3. **Sin barra de scroll visible** en ninguna pestaña durante la toma: lo que no cabe queda
+   cortado por el footer.
+
+### Variables: tres paneles de borde a borde
+4. **Sin cards ni relleno exterior**: tres paneles blancos separados por divisores
+   verticales gray 3, de alto completo entre la `ViewHeader` y el footer.
+   Anchos aprox.: grupos **176** · tabla **~436** · galería **~308**.
+5. **Panel de grupos**: arriba, "Colección" + select y "Modo" + select (selects de 32 px,
+   labels en caption semibold). Un divisor gray 3 a todo el ancho. Debajo, el árbol suelto,
+   sin card: Todas (activo, relleno sky 1, radio 8) · palette abierto (primary, background,
+   text) · typography · shape.
+6. **Sin la fila de breadcrumb ni el control de vista** (tabla / tabla + galería / galería):
+   Augusto no recuerda cómo era, así que la galería está siempre visible. Se quitan sus
+   textos e íconos.
+7. **Tabla**:
+   - Encabezado sin fondo gris: **Nombre · Valor · Por defecto**, en caption gray 6
+     regular, con borde inferior gray 3.
+   - Grupos como filas, con aire antes de cada grupo, **como Figma**: la ruta en gray 6
+     regular y el último nivel en gray 9 semibold ("palette / " gris, "primary" oscuro).
+     Si el grupo tiene un solo nivel ("typography"), va entero en gray 9 semibold.
+   - Variables con sangría, solo la última parte del nombre, **sin líneas entre filas**,
+     32 px.
+   - Por defecto: el hex en gray 5 y la muestra en su color.
+8. **Galería**:
+   - Arriba, a la izquierda, dos controles segmentados: **dispositivo** (desktop activo ·
+     tablet · móvil) y **tamaño** (varias, `GridFour`, activo · una, `Square`). No se usan.
+   - Dos columnas; **el nombre va arriba de la miniatura** (caption gray 8). Miniatura con
+     borde gray 3, radio 6.
+   - Se ven 6 enteras y las dos últimas (ScreenDocuments, ScreenConfirmation) cortadas.
+
+### Configuración
+9. **Card de datos**: "Nombre" + input (~320 px, 32 px de alto). Debajo, **una sola fila**
+   con Versión · Estado · Creado · Actualizado · **Plantilla de origen** (ya no va abajo).
+   Tres puntos arriba a la derecha, 32 × 32.
+10. **Card de Descripción: editor de Markdown en dos paneles iguales** [HECHO: así era]. A la
+    izquierda un textarea con el Markdown en crudo (el de v2.0, con su sintaxis: `## …`,
+    `### …`, `- …`); a la derecha el resultado renderizado. Los dos con borde gray 3 y
+    radio 8, y cortados por el footer. No se edita.
+
+### Textos
+| Español | Inglés |
+| --- | --- |
+| Por defecto | Default |
+(Se quitan "Valor por defecto" y el breadcrumb.)

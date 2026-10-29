@@ -273,6 +273,33 @@ export const en: Dict = {
         },
       },
     },
+    // The flow view of an instance (pieces/c1-instanciar-y-cambiar-banco.md). Collection,
+    // group and variable names are identifiers and live in src/data/fleet.ts.
+    flowView: {
+      variablesTab: 'Variables',
+      settings: {
+        name: 'Name',
+        version: 'Version',
+        status: 'Status',
+        statuses: { published: 'Published', pending: 'Pending' },
+        created: 'Created',
+        updated: 'Updated',
+        sourceTemplate: 'Source template',
+        sourceTemplateValue: '{bank} · {space} · {version}',
+        description: 'Description',
+        actions: 'Actions',
+      },
+      variables: {
+        collection: 'Collection',
+        mode: 'Mode',
+        // Figma's own mode name, like the bank names: not translated.
+        defaultMode: 'Default',
+        all: 'All',
+        columns: { name: 'Name', value: 'Value', defaultValue: 'Default' },
+        sizes: { small: 'Small grid', large: 'Large grid' },
+        devices: { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' },
+      },
+    },
     templates: {
       businessAccount: 'Business checking account',
       otp: 'SMS OTP',

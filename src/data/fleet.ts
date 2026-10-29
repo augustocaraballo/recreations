@@ -191,3 +191,45 @@ export const accountVersions: TemplateVersion[] = [
   { number: 'v2.0', date: '2025-03-11', time: '16:05' },
   { number: 'v1.3', date: '2025-02-27', time: '09:18' },
 ]
+
+// The `styles` collection of the instance (pieces/c1-instanciar-y-cambiar-banco.md), from
+// each bank's tokens (app-banco.md §1 and §7.1). MUI-style names, never translated. One
+// value per bank mode; Default has none (not built). gray 9 is the DESIGN.md token.
+export type StyleVariable =
+  | { name: string; kind: 'color' | 'font'; values: Record<BankId, string> }
+  | { name: string; kind: 'radius'; values: Record<BankId, number> }
+export type StyleGroup = { path: string[]; variables: StyleVariable[] }
+
+export const styleGroups: StyleGroup[] = [
+  {
+    path: ['palette', 'primary'],
+    variables: [
+      { name: 'main', kind: 'color', values: { norte: '#008668', cardinal: '#B33F76' } },
+      { name: 'dark', kind: 'color', values: { norte: '#006D52', cardinal: '#95295F' } },
+      { name: 'light', kind: 'color', values: { norte: '#23AA8A', cardinal: '#DA6399' } },
+      { name: 'contrastText', kind: 'color', values: { norte: '#FFFFFF', cardinal: '#FFFFFF' } },
+    ],
+  },
+  {
+    path: ['palette', 'background'],
+    variables: [{ name: 'default', kind: 'color', values: { norte: '#FFFFFF', cardinal: '#FFFFFF' } }],
+  },
+  {
+    path: ['palette', 'text'],
+    variables: [{ name: 'primary', kind: 'color', values: { norte: '#222432', cardinal: '#222432' } }],
+  },
+  {
+    path: ['typography'],
+    variables: [
+      { name: 'h1/fontFamily', kind: 'font', values: { norte: 'Manrope', cardinal: 'Source Serif 4' } },
+      { name: 'body1/fontFamily', kind: 'font', values: { norte: 'Manrope', cardinal: 'IBM Plex Sans' } },
+    ],
+  },
+  {
+    path: ['shape'],
+    variables: [
+      { name: 'borderRadius', kind: 'radius', values: { norte: 12, cardinal: 4 } },
+      { name: 'buttonRadius', kind: 'radius', values: { norte: 999, cardinal: 4 } },
+    ],
+  },
+]

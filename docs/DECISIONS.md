@@ -4,6 +4,51 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-29 · c1-instanciar-y-cambiar-banco, ronda 1 (Augusto; manda sobre el plan)
+Rediseño de Augusto en Figma (spec, "Ronda 1 de correcciones"), aprobado el 29 oct. En
+`DESIGN.md`: variantes compactas del control segmentado y de la cabecera (los defaults no
+cambian) y tres reglas generales: vista de herramienta en paneles, grupos al estilo Figma y
+editor de Markdown. En `fleet.md` §5.3 y §5.4.
+- **Fondo de la vista blanco** (antes gray 1) y **texto de la vista a 13 px**; títulos de
+  grupo y labels en semibold. *Porqué: es una herramienta densa, como la ventana de Figma.*
+- **`ViewHeader` y control segmentado compactos** (variante `compact`): 44 px de cabecera y
+  segmentos de 28 px. *Porqué: Variables necesita el alto.* Las demás piezas quedan
+  idénticas, comparadas píxel a píxel.
+- **Sin barras de scroll**: lo que no cabe queda cortado por el footer. *Porqué: una barra
+  distrae en la toma y le quita ancho a la galería.*
+- **Variables en tres paneles blancos de borde a borde**, separados por divisores gray 3:
+  grupos 176 · tabla 436 · galería 308. Sin cards ni relleno exterior. *Porqué: se lee como
+  la ventana de variables de Figma.* Reemplaza el reparto 176 / 400 / 284 del plan.
+- **Sin breadcrumb ni control de vista**: la galería está siempre visible. *Porqué: Augusto
+  no recuerda cómo era, y no se inventa.* La galería lleva
+  arriba dispositivo y tamaño (no se usan); el nombre va **arriba** de la miniatura
+  (caption gray 8), con borde gray 3 y radio 6. Dos columnas de 138 px (12 de relleno y 8
+  entre ellas), el ancho de "ModalEvaluationError".
+- **Tabla como la de Figma:** encabezado sin fondo en caption gray 6 (**"Por defecto"**,
+  antes "Valor por defecto"); grupos con aire arriba, la ruta en gray 6 regular y el último
+  nivel en gray 9 semibold; variables con sangría, 32 px y sin líneas; Por defecto con el
+  hex en gray 5 y la muestra en su color. *Porqué: así es Figma, de donde vienen las
+  variables; el gris marca la referencia que no se edita.* En `typography`, las variables
+  conservan el nombre dentro del grupo (`h1/fontFamily`), para no repetir "fontFamily".
+- **Configuración:** los pares en una sola fila, con Plantilla de origen; la Descripción es
+  un **editor de Markdown en dos paneles iguales**, el texto en crudo (monoespaciada, solo
+  lectura) y el render, cortados por el footer. *Porqué: así era la herramienta real.*
+
+## 2026-10-29 · c1-instanciar-y-cambiar-banco, plan (Augusto)
+Solo para esta pieza; `DESIGN.md` no cambia.
+- **Variables reparte el ancho según el contenido, no 50/50:** columna de grupos de 176,
+  tabla de 400 y galería de 284 (2 columnas de 138), con 16 de relleno y 16 / 12 entre
+  ellas. *Porqué: medido en Poppins, a 50/50 (328 cada una) no caben la tabla (~425 px:
+  "body1/fontFamily" y "Valor por defecto") ni el nombre más largo de la galería
+  ("ModalEvaluationError", 137,5 px a 13 px) sin bajar de 13 px.*
+- **Celdas de 8 px a los lados y filas de 32 px, solo en esta tabla.** Frame de 676: se ve
+  hasta `typography`, y `shape` queda bajo el pliegue (los radios se ven en la galería).
+- **Default** aparece en el select de modo como opción normal, pero elegirlo no cambia
+  nada (no se construye, y no tiene valores).
+- **Fondo de la vista del flow: gray 1.**
+- Consecuencia de las medidas: la card de Colección y Modo lleva 8 px de relleno (no 12),
+  para que "Banco Cardinal" quepa en el select sin cortarse.
+
 ## 2026-10-29 · c1-modal-instanciar, ronda 2: el modal (Augusto; manda sobre la ronda 1)
 En `DESIGN.md` (Modal por pasos, Badge de versión) y `fleet.md` §5.2. El `DialogContent` gana opciones
 (`centered`, `width`, `height`, `animateSize`); el default, el del `TabsModal` del caso 3, no

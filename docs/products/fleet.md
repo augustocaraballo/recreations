@@ -60,7 +60,8 @@ La del Backoffice (`DESIGN.md` › Cabecera de la vista: heading.md, 8 px arriba
 (`FlowArrow`, 20 px, royal 5), a la izquierda; a la
 derecha, el control segmentado **Configuración / Diseño**. Diseño es el canvas. **Sin
 Guardar**: Guardar vive en el footer.
-- Contexto: los flows que son plantilla tienen una tercera pestaña, **Variables**.
+- Contexto: los flows que son plantilla o instancia tienen una tercera pestaña,
+  **Variables** (§5.4). Esa vista usa la cabecera **compacta** (`ViewHeader compact`, 44 px).
 
 ### 1.4 Footer [HECHO]
 Barra bajo el canvas, de toda la vista (la misma en Configuración y en Diseño): **Test
@@ -229,6 +230,36 @@ elegida, con el outline de selección. Continuar está deshabilitado hasta elegi
    royal 5, "Instanciando plantilla" y "Estamos generando los componentes de la plantilla
    en tu espacio." Dura 2 s y se cierra solo.
 
+### 5.3 Configuración de un flow [HECHO en `c1-instanciar-y-cambiar-banco`, aprobada el 29 oct 2026]
+Basada en la pestaña de configuración de DecisionRules. Fondo blanco, texto a 13 px, sin
+scroll (lo que no cabe queda cortado por el footer). Una columna de cards, sin interacción:
+- **Card de datos:** "Nombre" + input (320 × 32). Debajo, una sola fila de pares
+  dato/valor: Versión (badge) · Estado (punto + "Pendiente") · Creado · Actualizado ·
+  Plantilla de origen ("Banco Norte · Squad Onboarding · v2.0"). Tres puntos arriba a la
+  derecha, 32 × 32; no se abren.
+- **Descripción:** editor de Markdown en dos paneles iguales (`DESIGN.md` › Editor de
+  Markdown): el Markdown de la versión de origen en crudo, solo lectura, y su render.
+
+### 5.4 Pestaña Variables [HECHO en `c1-instanciar-y-cambiar-banco`, aprobada el 29 oct 2026]
+Espejo de la ventana de variables de Figma, con una sola columna de valor. Tres paneles de
+borde a borde (`DESIGN.md` › Vista de herramienta en paneles): grupos **176** · tabla
+**436** · galería **308** (en el frame de 1040 con el sidebar colapsado).
+- **Grupos:** "Colección" (`styles`) y "Modo" (Default · Banco Norte · Banco Cardinal), selects
+  de 32 px con el rótulo en label gray 7; un divisor a todo el ancho y el árbol suelto:
+  Todas (activo, sky 1) · palette abierto (primary, background, text) · typography · shape.
+  Solo el modo funciona; Default se puede elegir pero no cambia nada (no tiene valores).
+- **Tabla** (`DESIGN.md` › Grupos al estilo Figma): Nombre · Valor · Por defecto. Colores con
+  su muestra de 16 px junto al hex, fuentes por nombre y radios en px. Valor en gray 9 (lo
+  que el equipo podría editar); Por defecto, la referencia de Figma, con el hex en gray 5 y
+  la muestra en su color. Sin cambios, coinciden. Las variables se nombran dentro de su
+  grupo (`main`, `h1/fontFamily`).
+- **Galería:** arriba, dispositivo (desktop · tablet · móvil) y tamaño (varias `GridFour` ·
+  una `Square`), compactos y sin uso. Debajo, las 8 pantallas de `app-banco.md` §4 en dos
+  columnas de 138 px, con el nombre arriba en caption gray 8 y la miniatura con borde gray 3
+  y radio 6. Sin breadcrumb ni control de vista: la galería está siempre visible.
+- **Cambiar el modo** cambia los valores de la tabla y el banco de la galería en el mismo
+  render. Datos: `styleGroups` en `src/data/fleet.ts` (nombres al estilo MUI, sin traducir).
+
 ## 6. Textos en inglés
 | Español | Inglés |
 | --- | --- |
@@ -243,11 +274,15 @@ elegida, con el outline de selección. Continuar está deshabilitado hasta elegi
 | Crear plantilla · Desde un archivo de Figma · Instanciar plantilla · Publicada por otro espacio | Create template · From a Figma file · Instantiate template · Published by another space |
 | Cancelar · Volver · Continuar | Cancel · Back · Continue |
 | Instanciando plantilla · Estamos generando los componentes de la plantilla en tu espacio. | Instantiating template · We're generating the template's components in your space. |
-| Configuración / Diseño | Settings / Design |
+| Configuración / Diseño / Variables | Settings / Design / Variables |
+| Nombre · Versión · Estado · Creado · Actualizado · Plantilla de origen · Descripción | Name · Version · Status · Created · Updated · Source template · Description |
+| Publicada · Pendiente | Published · Pending |
+| Colección · Modo · Todas | Collection · Mode · All |
+| Nombre · Valor · Por defecto (tabla de variables) | Name · Value · Default |
 | Test bench · DevTools · Compilar · Guardar | Test bench · DevTools · Compile · Save |
 | Entrada · Salida | Start · End |
 | Flujo (tipo de nodo) | Flow |
 | OTP por SMS (subflujo) | SMS OTP |
 
-No se traducen: Fleet, Banco Norte, Squad Onboarding, dev / homo / prod y los nombres de
-componentes y nodos.
+No se traducen: Fleet, Banco Norte, Squad Onboarding, dev / homo / prod, los nombres de
+componentes y nodos, el modo Default y los nombres de colecciones, grupos y variables.

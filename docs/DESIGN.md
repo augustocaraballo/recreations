@@ -217,7 +217,9 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   Fleet) abre hacia arriba (`side="top"`).
 - **Switch:** activo sky 6, inactivo gray 4.
 - **Control segmentado:** contenedor gray 2, radio 8. Segmento activo: blanco, shadow-sm,
-  texto gray 9 600.
+  texto gray 9 600. Variante **compacta** (`compact`): 28 px de alto y texto de 13 px, para
+  la cabecera compacta o una barra dentro de un panel. Con ícono, el segmento lleva solo
+  el ícono (16 px) y el nombre va como `aria-label`.
 - **Card:** blanca, borde gray 3, radio 12, relleno 16.
 - **Badge de versión** (v1.4, v2.0…): siempre en azul, fondo sky 1 y texto sky 7, en el
   listado y en el modal. La versión más nueva lleva al lado un badge **"Latest"** en
@@ -252,6 +254,22 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   propio. A la izquierda, el botón volver (`ArrowLeft`, secundario de 32 × 32) y, a 12 px,
   el título en heading.md (con su ícono de tipo, si lo tiene); a la derecha, el control
   segmentado y el botón primario, a 8 px. En todas las cabeceras de vista.
+  Variante **compacta** (`compact`, desde `c1-instanciar-y-cambiar-banco`): volver de
+  28 × 28 y control segmentado compacto, 44 px en total; para una vista que necesita el
+  alto. El default no cambia.
+- **Vista de herramienta en paneles** (como Variables de Fleet): paneles blancos de borde a
+  borde, de alto completo entre la cabecera de la vista y el footer, separados por
+  divisores gray 3. Sin cards ni relleno exterior; cada panel lleva su propio relleno. Texto
+  de la vista a 13 px (caption; rótulos y títulos de grupo en semibold). Sin barras de
+  scroll: lo que no cabe queda cortado por el footer.
+- **Grupos al estilo Figma (tabla de variables):** encabezado sin fondo en caption gray 6
+  con borde inferior gray 3. Cada grupo es una fila con aire arriba: la ruta en gray 6
+  regular y el último nivel en gray 9 semibold ("palette / " gris, "primary" oscuro); un
+  grupo de un solo nivel va entero en gray 9 semibold. Las filas, con sangría, de 32 px y
+  sin líneas entre ellas.
+- **Editor de Markdown:** dos paneles iguales lado a lado, cada uno con borde gray 3 y
+  radio 8: a la izquierda el texto en crudo (monoespaciada, con su sintaxis) y a la derecha
+  el render (`VersionNotes`).
 - **Lista de ítems a todo el ancho (árbol):** la lista lleva 8 px a los lados; filas de
   32 px en body (como las celdas de la tabla), con relleno 12 a la izquierda y 16 a la
   derecha y radio 8 (como los ítems de la 17): el fondo sky 1 del seleccionado y el gray 1

@@ -49,12 +49,14 @@ type ComponentListProps = {
   // Draws a bank screen at thumbnailWidth; system/ doesn't reach into bank/.
   renderScreen: (screen: ScreenName, bank: BankId) => ReactNode
   onCreate?: () => void
+  // The open button of a version row; without it the button is drawn only.
+  onOpenVersion?: (componentId: string, version: string) => void
 }
 
 // Fleet's Componentes view (pieces/c1-modal-instanciar.md, round 1): a top-level view, so
 // no back button. The title with UI · Figma and Crear componente on the right, filters
 // that don't open 16 px below, and the cards, which scroll if they don't fit. Fills main.
-export function ComponentList({ components, renderScreen, onCreate }: ComponentListProps) {
+export function ComponentList({ components, renderScreen, onCreate, onOpenVersion }: ComponentListProps) {
   const list = t.fleet.componentList
 
   return (
@@ -83,7 +85,12 @@ export function ComponentList({ components, renderScreen, onCreate }: ComponentL
       </div>
       <div className="mt-4 flex min-h-0 flex-col gap-3 overflow-y-auto">
         {components.map((component) => (
-          <ComponentCard key={component.id} component={component} renderScreen={renderScreen} />
+          <ComponentCard
+            key={component.id}
+            component={component}
+            renderScreen={renderScreen}
+            onOpenVersion={onOpenVersion}
+          />
         ))}
       </div>
     </div>
@@ -98,9 +105,11 @@ const statusDots = { published: 'bg-green-5', pending: 'bg-yellow-5' }
 function ComponentCard({
   component,
   renderScreen,
+  onOpenVersion,
 }: {
   component: FleetComponent
   renderScreen: ComponentListProps['renderScreen']
+  onOpenVersion: ComponentListProps['onOpenVersion']
 }) {
   const list = t.fleet.componentList
   const TypeIcon = typeIcons[component.type]
@@ -133,7 +142,11 @@ function ComponentCard({
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-2 bg-gray-1 p-3">
           {component.versions.slice(0, visibleVersions).map((version) => (
-            <VersionRow key={version.number} version={version} />
+            <VersionRow
+              key={version.number}
+              version={version}
+              onOpen={onOpenVersion && (() => onOpenVersion(component.id, version.number))}
+            />
           ))}
           {component.more && (
             // Almost a link: royal, no border. Drawn only.
@@ -146,8 +159,9 @@ function ComponentCard({
 }
 
 // Number badge · status dot (its text would be a tooltip, not built) · date; on the right,
-// go to Settings and the actions, secondary 32 × 32, 8 px apart. Drawn only.
-function VersionRow({ version }: { version: ComponentVersion }) {
+// go to Settings and the actions, secondary 32 × 32, 8 px apart. Only open works, and only
+// when the list is given onOpenVersion.
+function VersionRow({ version, onOpen }: { version: ComponentVersion; onOpen?: () => void }) {
   const list = t.fleet.componentList
 
   return (
@@ -157,7 +171,7 @@ function VersionRow({ version }: { version: ComponentVersion }) {
       <span className="flex-1 truncate text-caption text-gray-7 tabular-nums">
         {list.versionUpdated.replace('{date}', formatDateTime(version.date, version.time))}
       </span>
-      <Button variant="secondary" aria-label={list.openSettings} className="w-8 px-0">
+      <Button variant="secondary" aria-label={list.openSettings} className="w-8 px-0" onClick={onOpen}>
         <ArrowSquareOutIcon size={16} className="text-gray-7" />
       </Button>
       <Button variant="secondary" aria-label={list.actions} className="w-8 px-0">

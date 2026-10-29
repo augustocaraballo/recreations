@@ -39,7 +39,7 @@ piezas que las reusan.
 | 3 | `base-app-banco` (Cardinal) | Base | Tokens de Cardinal, Source Serif 4 e IBM Plex Sans, textos de usted y la app de contacto (2 pantallas). Se adelanta para las miniaturas del listado | ✅ |
 | 4 | `c1-otp-como-nodo` | MP4 | Añadir un nodo, abrir un subflujo, conectar cables | ✅ aprobada, sin grabar |
 | 5 | `c1-modal-instanciar` | MP4 | Listado de Componentes compartido, sidebar propio de Fleet y modal de Crear componente en 4 pasos: tipo, plantilla, versión con su Markdown y loading | ✅ aprobada, sin grabar |
-| 6 | `c1-instanciar-y-cambiar-banco` | MP4 | Arranca después del loading del modal: listado con lo instanciado, canvas, galería y selector de modo | ⏳ |
+| 6 | `c1-instanciar-y-cambiar-banco` | MP4 | Arranca después del loading del modal: listado con lo instanciado, Configuración y Variables (tabla, galería y selector de modo) | ✅ aprobada, sin grabar |
 | 7 | `c1-dos-versiones-plantilla` | PNG | Dos versiones de un paso | ⏳ |
 | 8 | `c1-arbol-espejo-de-layers` | MP4 | Editor: árbol, visualizador y panel de propiedades | ⏳ |
 | 9 | `c1-auditoria-de-layers`, `c1-espejo-de-variables` | PNG | Captura real de Figma (archivo ficticio) + lado de Fleet | ⏳ |

@@ -282,6 +282,33 @@ export const es = {
         },
       },
     },
+    // The flow view of an instance (pieces/c1-instanciar-y-cambiar-banco.md). Collection,
+    // group and variable names are identifiers and live in src/data/fleet.ts.
+    flowView: {
+      variablesTab: 'Variables',
+      settings: {
+        name: 'Nombre',
+        version: 'Versión',
+        status: 'Estado',
+        statuses: { published: 'Publicada', pending: 'Pendiente' },
+        created: 'Creado',
+        updated: 'Actualizado',
+        sourceTemplate: 'Plantilla de origen',
+        sourceTemplateValue: '{bank} · {space} · {version}',
+        description: 'Descripción',
+        actions: 'Acciones',
+      },
+      variables: {
+        collection: 'Colección',
+        mode: 'Modo',
+        // Figma's own mode name, like the bank names: not translated.
+        defaultMode: 'Default',
+        all: 'Todas',
+        columns: { name: 'Nombre', value: 'Valor', defaultValue: 'Por defecto' },
+        sizes: { small: 'Cuadrícula pequeña', large: 'Cuadrícula grande' },
+        devices: { desktop: 'Escritorio', tablet: 'Tablet', mobile: 'Celular' },
+      },
+    },
     templates: {
       businessAccount: 'Cuenta corriente para empresas',
       otp: 'OTP por SMS',
