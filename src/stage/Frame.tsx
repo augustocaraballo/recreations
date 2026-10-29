@@ -7,8 +7,10 @@ type FrameProps = {
   // 1040, or 1280 for the panoramic exception (DESIGN.md).
   width?: number
   // 'sheet': the work view, cropped. 'loose': one component in place of the sheet.
-  // 'bare': a review page that is not exported (base-app-banco), with no field or sheet.
-  variant?: 'sheet' | 'loose' | 'bare'
+  // 'field': a comparison sheet, straight on the field with no sheet; the piece sets its
+  // own padding. 'bare': a review page that is not exported (base-app-banco), with no
+  // field or sheet.
+  variant?: 'sheet' | 'loose' | 'field' | 'bare'
   children: ReactNode
 }
 
@@ -24,6 +26,14 @@ export function Frame({ height, width = 1040, variant = 'sheet', children }: Fra
   if (variant === 'bare') {
     return (
       <div data-frame className="bg-gray-2 p-8">
+        {children}
+      </div>
+    )
+  }
+
+  if (variant === 'field') {
+    return (
+      <div data-frame className="overflow-clip bg-field" style={{ width, height }}>
         {children}
       </div>
     )

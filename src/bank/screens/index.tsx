@@ -1,21 +1,33 @@
 import {
   CaretDownIcon,
   CheckCircleIcon,
+  CreditCardIcon,
   DeviceMobileIcon,
+  DeviceTabletIcon,
   EyeIcon,
   LockKeyIcon,
+  MinusIcon,
+  PlusIcon,
   WarningCircleIcon,
   XIcon,
   type Icon,
 } from '@phosphor-icons/react'
-import { business, maskedPhone, otpLength, phonePrefix } from '@/data/app-banco'
+import {
+  business,
+  maskedPhone,
+  otpLength,
+  phonePrefix,
+  terminalQuantities,
+  type TerminalKey,
+} from '@/data/app-banco'
 import { useBankText } from '@/bank/BankScope'
 import { ScreenLayout, ScreenTitle } from '@/bank/layout/ScreenLayout'
 import { Button } from '@/bank/ui/Button'
 import { Card, Checkbox, Input, OtpDigit } from '@/bank/ui/fields'
+import { cn } from '@/system/lib/utils'
 
-// The 8 screens of the bank app (app-banco.md §4) and Cardinal's 2 contact screens
-// (§7.3), in their initial state. Each one is
+// The 8 screens of the bank app (app-banco.md §4), Cardinal's 2 contact screens (§7.3)
+// and the offer step of Cardinal's card terminals app, in their initial state. Each one is
 // 1280 × 800 and expects a BankScope above it; Scaled shows it at any size.
 
 export function ScreenRegister() {
@@ -177,6 +189,73 @@ export function ScreenOffer() {
   )
 }
 
+const terminalIcons: Record<TerminalKey, Icon> = {
+  mobile: DeviceMobileIcon,
+  wireless: CreditCardIcon,
+  smartPos: DeviceTabletIcon,
+}
+
+// − n +: two bordered 32 × 32 buttons with the quantity between them. Drawn only.
+function Counter({ value }: { value: number }) {
+  const s = useBankText().terminals
+  return (
+    <div className="flex shrink-0 items-center">
+      <button
+        type="button"
+        aria-label={s.decrease}
+        className="flex size-8 items-center justify-center rounded-control border border-gray-4 bg-white text-gray-9"
+      >
+        <MinusIcon size={16} />
+      </button>
+      <span className="w-8 text-center text-bank-label tabular-nums">{value}</span>
+      <button
+        type="button"
+        aria-label={s.increase}
+        className="flex size-8 items-center justify-center rounded-control border border-gray-4 bg-white text-gray-9"
+      >
+        <PlusIcon size={16} />
+      </button>
+    </div>
+  )
+}
+
+// Banco Cardinal's card terminals app, step 3 (pieces/c1-dos-versiones-plantilla.md):
+// the offer is choosing how many of each terminal to rent. A picked terminal's card has
+// its border in accent.
+export function ScreenTerminals() {
+  const text = useBankText()
+  const s = text.terminals
+  return (
+    <ScreenLayout step={3}>
+      <ScreenTitle title={s.title} description={s.description} />
+      <div className="mt-8 flex flex-col gap-3">
+        {(Object.keys(terminalQuantities) as TerminalKey[]).map((key) => {
+          const TerminalIcon = terminalIcons[key]
+          const quantity = terminalQuantities[key]
+          const item = s.items[key]
+          return (
+            <Card key={key} className={cn('flex items-center gap-3', quantity > 0 && 'border-accent')}>
+              <TerminalIcon size={28} className="shrink-0 text-gray-7" />
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <p className="text-bank-label">{item.name}</p>
+                <p className="text-bank-small text-gray-7">{item.description}</p>
+              </div>
+              <p className="shrink-0 text-bank-small whitespace-nowrap">{item.rent}</p>
+              <Counter value={quantity} />
+            </Card>
+          )
+        })}
+      </div>
+      <div className="mt-6 flex items-baseline justify-between">
+        <p className="text-bank-label">{s.total}</p>
+        <p className="font-bank-title text-bank-subtitle">{s.totalValue}</p>
+      </div>
+      <p className="mt-1 text-bank-small text-gray-7">{s.fee}</p>
+      <Button className="mt-8 self-start">{text.continue}</Button>
+    </ScreenLayout>
+  )
+}
+
 export function ScreenDocuments() {
   const s = useBankText().documents
   return (
@@ -260,6 +339,7 @@ export const screens = {
   ScreenConfirmation,
   ScreenContactForm,
   ScreenContactSuccess,
+  ScreenTerminals,
 }
 
 export type ScreenName = keyof typeof screens

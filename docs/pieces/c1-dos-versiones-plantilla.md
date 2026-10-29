@@ -22,35 +22,33 @@ corriente):
   de elegir qué contratar.
 - **Banco Norte · Cuenta corriente para empresas**: la de siempre.
 
-## Composición
-Frame normal de 1040 px, hoja blanca. **No es una pantalla de Fleet**: es una comparación de
-pantallas, sin shell, como una lámina.
-- Cuadrícula de **2 filas × 3 columnas**:
-  - Columnas: **Registro** · **Evaluación** · **Elegir qué contratar**. Encabezados en label
-    gray 7.
-  - Filas: arriba **Banco Cardinal · Terminales para comercios**, abajo **Banco Norte ·
-    Cuenta corriente para empresas**, en heading.sm gray 9 a la izquierda de cada fila (o
-    encima, lo que deje más ancho a las pantallas).
-  - Celdas: las pantallas de `src/bank/` con `Scaled`, borde gray 3, radio 8.
-    - Cardinal: `ScreenRegister` · `ScreenEvaluation` · **`ScreenTerminals`** (nueva).
-    - Norte: `ScreenRegister` · `ScreenEvaluation` · `ScreenOffer`.
-- **La tercera columna más ancha** (propuesta: 1,5 veces las otras), para que se note que
-  ahí está la diferencia y se alcance a ver la forma de cada pantalla. Las dos primeras
-  columnas se ven gemelas, cada una con su marca.
+## Composición (29 oct 2026: solo el paso 3, rediseño de Augusto en Figma)
+Frame de 1040 × **700**, **sin hoja** (variante `field` de `DESIGN.md`): una lámina de
+comparación directo sobre el campo azul, sin shell. Solo el paso de elegir qué contratar: la
+marca tapaba la comparación con los tres pasos, y el reúso de los dos primeros ya lo muestra
+la pieza estrella (ver `DECISIONS.md`).
+- **Dos recortes lado a lado,** con el relleno del campo de 32 px y 48 px entre ellos: cada
+  recorte mide **464** de ancho. Izquierda `ScreenTerminals` (Banco Cardinal), derecha
+  `ScreenOffer` (Banco Norte).
+- **Encima de cada recorte, a 12 px**, dos líneas en Hanken Grotesk: el producto en
+  semibold 16/24 blanco y el banco en regular 14/20 blanco al 75 %.
+  "Terminales para comercios" / "Banco Cardinal" y "Cuenta corriente para empresas" /
+  "Banco Norte". Sin encabezados de columna.
+- **Recorte:** solo el bloque del formulario, sin stepper ni panel de marca, sobre fondo
+  blanco con radio 20 y sin borde. El mismo en las dos: x 130–670, y 79–754 de la pantalla
+  de 1280 × 800 (540 × 675). Los dos bloques miden 480 de ancho (su max-width, x 160–640):
+  30 px de aire a cada lado (~26 a 1x). Arriba y abajo, 43 y 44 alrededor del bloque de
+  `ScreenTerminals`, el más alto (675 es múltiplo de 135, para que el alto sea entero). El de Norte, más corto, queda centrado en vertical.
+- **Escala ×116/135 (≈0,859):** cada recorte mide 464 × 580. Alto: 32 + 44 de nombres +
+  12 + 580 + 32 = 700. `Scaled` recibe el recorte (`crop`).
+- En el sitio: título de Cardinal ~16,4 px, de Norte ~14,0 px y nombres de las cards
+  ~8,2 px (12 a 1x). Texto dentro de una pantalla recortada: excepción a los 13 px (`DESIGN.md`).
 - Sin flechas ni marcas extra: la diferencia la cuenta la forma de las pantallas.
-- Alto por medir. Propuesta de partida: 676 (el mismo de las otras piezas del caso 1).
 
 ## Lo nuevo de la app de terminales (solo Cardinal, trato de usted)
-### Panel de marca
-Mismo layout. Textos propios de la app:
-- Título: "Terminales para comercios".
-- "Contrátelos 100 % en línea en pocos minutos."
-- Pasos: 1. Tenga a mano su cédula de identidad, la clave SII de su empresa y su celular. ·
-  2. La evaluación toma menos de un minuto. Su clave SII solo se usa para esta consulta. ·
-  3. Elija cuántos terminales necesita. El arriendo se cobra cada mes. · 4. Firmará en línea
-  con su cédula de identidad y una foto desde su celular.
-- `ScreenRegister` y `ScreenEvaluation` de esta app son las mismas de Cardinal; solo cambia
-  el panel. El stepper, igual (Registro · Evaluación · Oferta · Firma).
+Su panel de marca ("Terminales para comercios") queda fuera del recorte, así que no se
+construye. Si una pieza futura lo muestra, sus textos estaban en la versión anterior de esta
+spec (git).
 
 ### `ScreenTerminals` (paso 3, "Paso 3 de 4 · Oferta")
 Basada en cómo se arriendan los terminales en Chile (móvil, inalámbrico y Smart POS, con
@@ -74,12 +72,8 @@ arriendo mensual en UF y comisión por venta). Precios ficticios dentro del rang
 ## Textos
 | Español | Inglés |
 | --- | --- |
-| Registro · Evaluación · Elegir qué contratar (encabezados) | Sign-up · Review · Choosing what to buy |
-| Banco Cardinal · Terminales para comercios | Banco Cardinal · Card terminals for merchants |
-| Banco Norte · Cuenta corriente para empresas | Banco Norte · Business checking account |
-| Terminales para comercios (panel) | Card terminals for merchants |
-| Contrátelos 100 % en línea en pocos minutos. | Get them 100% online in just a few minutes. |
-| Elija cuántos terminales necesita. El arriendo se cobra cada mes. | Choose how many terminals you need. Rent is billed monthly. |
+| Terminales para comercios (nombre del lado de Cardinal) | Card terminals for merchants |
+| Cuenta corriente para empresas (nombre del lado de Norte) | Business checking account |
 | Elija sus terminales | Please choose your terminals |
 | Su empresa fue aprobada. Elija cuántos terminales necesita; el arriendo se cobra cada mes. | Your business is approved. Choose how many terminals you need; rent is billed monthly. |
 | Terminal móvil · Se conecta a su celular por Bluetooth. | Mobile terminal · Connects to your phone via Bluetooth. |
@@ -89,11 +83,17 @@ arriendo mensual en UF y comisión por venta). Precios ficticios dentro del rang
 | Total mensual | Monthly total |
 | Comisión desde 0,8 % por venta. | Fees from 0.8% per sale. |
 
-Los pasos 1, 2 y 4 del panel en inglés son los de Cardinal en `app-banco.md`.
-
 ## Checklist
-- [ ] Las dos primeras columnas se ven gemelas (misma estructura, cada una con su marca).
-- [ ] La tercera columna es más ancha y sus dos pantallas se ven claramente distintas.
-- [ ] `ScreenTerminals` en Cardinal, con usted, el total y la comisión.
-- [ ] El panel de la app de terminales dice "Terminales para comercios".
-- [ ] `npm run check` pasa; `npm run shot` y `npm run capture` en es y en.
+- [x] Sin hoja: los dos recortes directo sobre el campo, con 32 px de relleno y 48 entre
+  ellos; frame de 1040 × 700.
+- [x] El form con el mismo aire a la izquierda y a la derecha (±1 px).
+- [x] Cada recorte de 464 × 580, en blanco, con radio 20, sin borde, sin stepper ni panel de
+  marca; el formulario de Norte, centrado en vertical.
+- [x] Encima de cada uno, el producto (Hanken semibold 16 blanco) y el banco (Hanken
+  regular 14, blanco al 75 %).
+- [x] Las dos pantallas se ven claramente distintas: tres cards con contador contra una card
+  de oferta.
+- [x] `ScreenTerminals` en Cardinal, con usted, el total y la comisión; las cards con
+  cantidad mayor que 0, con borde en `accent`.
+- [x] `npm run check` pasa; `npm run shot` en es y en.
+- [x] `npm run capture` en es y en (1600 × 1077).

@@ -17,6 +17,12 @@ se registra en `DECISIONS.md`.
   superior de 32 px, radio 16 solo arriba y cortado por el borde inferior del frame (sin
   azul debajo). Sin sombra y sin el borde que lleva dentro de la interfaz. La usa una
   pieza que muestra un componente de cerca, sin la pantalla completa.
+- **Variante "lámina de comparación"** (`frame.variant = 'field'`, desde
+  `c1-dos-versiones-plantilla`): sin hoja. Las piezas van directo sobre el campo azul, con
+  32 px de relleno, cada una sobre fondo blanco con radio 20 y sin borde. Encima de cada
+  una, su nombre en **Hanken Grotesk** (la fuente del sitio, `font-site`): semibold 16
+  blanco y, debajo, regular 14 blanco al 75 %. Solo para comparar pantallas, no para una
+  vista de trabajo.
 - Ancho de diseño único: **1040 px a 1x** para todas las piezas, para que cada componente
   se vea del mismo tamaño en todas. Se exporta a 1600 px (`deviceScaleFactor` 1600/1040) y
   en el sitio se ve a ~704 px (×0,68), el ancho de la columna del caso en desktop.
@@ -27,6 +33,9 @@ se registra en `DECISIONS.md`.
   hace falta leer, como la "Aa" de la muestra de estilo (11 px). Otra excepción: el texto
   de consola (las alertas del panel de Fleet), a 12 px en monoespaciada, porque se lee como
   bloque.
+  Otra: el texto dentro de una pantalla de la app del banco mostrada a escala (una
+  miniatura o un recorte, como en `c1-dos-versiones-plantilla`), que se lee como una
+  captura. Lo de la pieza alrededor (nombres, encabezados) sigue con el mínimo.
 - **Si el mensaje de una pieza depende de leer un texto de 13–14 px**, se encuadra más de
   cerca y se escala el componente (como la pieza 16, a ×1,5) en vez de mostrar la
   pantalla completa a ×1.

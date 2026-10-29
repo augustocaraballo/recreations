@@ -315,6 +315,12 @@ export const es = {
       sii: 'Evaluación con SII',
     },
   },
+  // The comparison sheet of pieces/c1-dos-versiones-plantilla.md: the product of each app
+  // whose offer step it shows. Bank names come from the data.
+  twoVersions: {
+    cardinal: 'Terminales para comercios',
+    norte: 'Cuenta corriente para empresas',
+  },
   // The bank app (docs/products/app-banco.md §2–§4). Screen names are not strings: they
   // are component names, the same in both languages.
   bank: {
@@ -409,6 +415,27 @@ export const es = {
         description: 'Un ejecutivo lo contactará en las próximas horas hábiles.',
         backToHome: 'Volver al inicio',
       },
+    },
+    // Banco Cardinal's card terminals app (pieces/c1-dos-versiones-plantilla.md): the offer
+    // step, where the merchant picks how many terminals to rent. Only its form block shows,
+    // so its own brand panel is not written.
+    terminals: {
+      title: 'Elija sus terminales',
+      description: 'Su empresa fue aprobada. Elija cuántos terminales necesita; el arriendo se cobra cada mes.',
+      items: {
+        mobile: { name: 'Terminal móvil', description: 'Se conecta a su celular por Bluetooth.', rent: 'UF 0,25 / mes' },
+        wireless: {
+          name: 'Terminal inalámbrico',
+          description: 'Con chip propio e impresora de comprobantes.',
+          rent: 'UF 0,45 / mes',
+        },
+        smartPos: { name: 'Smart POS', description: 'Pantalla táctil; también emite boletas.', rent: 'UF 0,60 / mes' },
+      },
+      total: 'Total mensual',
+      totalValue: 'UF 1,50',
+      fee: 'Comisión desde 0,8 % por venta.',
+      decrease: 'Quitar uno',
+      increase: 'Agregar uno',
     },
   },
   // What Banco Cardinal says differently (usted, app-banco.md §7.2); the rest of `bank`

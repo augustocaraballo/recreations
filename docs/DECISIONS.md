@@ -4,6 +4,37 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-29 · c1-dos-versiones-plantilla, rediseño en Figma (Augusto; manda sobre la entrada de abajo)
+- **Excepción de frame sin hoja para láminas de comparación** (variante `field`, en
+  `DESIGN.md`): los recortes van directo sobre el campo azul, con 32 px de relleno.
+  *Porqué: una lámina compara pantallas, no es una vista de trabajo; la hoja agregaba un
+  marco que no contaba nada.*
+- **Cada recorte en blanco, radio 20, sin borde ni stepper**: el form de 480 más 30 de aire
+  a cada lado (x 130–670, y 79–754 de la pantalla). El formulario de Norte, centrado en
+  vertical. *Porqué: el stepper repetía lo mismo en los dos lados; sin él, el bloque crece.*
+- **Escala final ×116/135 (≈0,859), recortes de 464 × 580 y frame de 1040 × 700.** *Porqué:
+  respetar el 32 de relleno y el 48 de gap del diseño de Augusto y, con eso, agrandar el
+  texto todo lo que deja el ancho (nombres de las cards a 12 px a 1x, ~8,2 en el sitio). El
+  alto sube lo que pide el form de Cardinal con el mismo aire arriba y abajo.* Llegó tras
+  dos correcciones: el primer recorte dejaba 24 px de aire a la izquierda y 56 a la
+  derecha, y al igualarlo a ×0,8 el gap quedaba en 112.
+- **Nombres en Hanken Grotesk, la fuente del sitio:** el producto en semibold 16 blanco y el
+  banco en regular 14 blanco al 75 %. Se instala `@fontsource/hanken-grotesk`. *Porqué:
+  sobre el campo, el nombre se lee como parte del sitio y no de la interfaz.*
+
+## 2026-10-29 · c1-dos-versiones-plantilla (Augusto; manda sobre la spec original)
+- **Solo el paso 3, elegir qué contratar**, en dos recortes lado a lado: `ScreenTerminals`
+  (Banco Cardinal · Terminales para comercios) y `ScreenOffer` (Banco Norte · Cuenta
+  corriente para empresas). Se quitan Registro y Evaluación. *Porqué: la marca tapaba la
+  comparación, y el caso ya muestra el reúso en la pieza estrella.*
+- **Recorte al stepper y al bloque del formulario**, sin panel de marca ni foto, a ×0,75
+  (456 × 540 cada uno); frame de 1040 × 648. *Porqué: con las pantallas completas (×0,36,
+  frame de 394) el texto quedaba demasiado chico. El nombre del producto ya va en el
+  título de cada lado.*
+- **Excepción a los 13 px: texto dentro de una pantalla recortada** (regla general, en
+  `DESIGN.md`). Aquí los nombres de las cards quedan en 10,5 px a 1x. *Porqué: se lee como
+  una captura de la app del banco, no como la interfaz de la pieza.*
+
 ## 2026-10-29 · c1-instanciar-y-cambiar-banco, ronda 1 (Augusto; manda sobre el plan)
 Rediseño de Augusto en Figma (spec, "Ronda 1 de correcciones"), aprobado el 29 oct. En
 `DESIGN.md`: variantes compactas del control segmentado y de la cabecera (los defaults no

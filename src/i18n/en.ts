@@ -306,6 +306,10 @@ export const en: Dict = {
       sii: 'SII review',
     },
   },
+  twoVersions: {
+    cardinal: 'Card terminals for merchants',
+    norte: 'Business checking account',
+  },
   bank: {
     panel: {
       product: 'Business Checking Account',
@@ -393,6 +397,20 @@ export const en: Dict = {
         description: 'A banker will contact you within the next business hours.',
         backToHome: 'Back to home',
       },
+    },
+    terminals: {
+      title: 'Please choose your terminals',
+      description: 'Your business is approved. Choose how many terminals you need; rent is billed monthly.',
+      items: {
+        mobile: { name: 'Mobile terminal', description: 'Connects to your phone via Bluetooth.', rent: 'UF 0.25 / month' },
+        wireless: { name: 'Wireless terminal', description: 'Built-in SIM and receipt printer.', rent: 'UF 0.45 / month' },
+        smartPos: { name: 'Smart POS', description: 'Touchscreen; also issues tax receipts.', rent: 'UF 0.60 / month' },
+      },
+      total: 'Monthly total',
+      totalValue: 'UF 1.50',
+      fee: 'Fees from 0.8% per sale.',
+      decrease: 'Remove one',
+      increase: 'Add one',
     },
   },
   // In English Cardinal only adds "Please" to four titles (app-banco.md §7.2).

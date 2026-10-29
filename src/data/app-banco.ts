@@ -21,3 +21,9 @@ export const otpLength = 6
 
 // The stepper's steps, in order (app-banco.md §2). Labels live in src/i18n/.
 export const stepCount = 4
+
+// Banco Cardinal's card terminals app (pieces/c1-dos-versiones-plantilla.md): how many of
+// each terminal the offer step shows picked. 2 × UF 0.45 + 1 × UF 0.60 = the UF 1.50 total.
+export const terminalQuantities = { mobile: 0, wireless: 2, smartPos: 1 }
+
+export type TerminalKey = keyof typeof terminalQuantities

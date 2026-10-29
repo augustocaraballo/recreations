@@ -4,6 +4,9 @@
   /* The blue field of the site, behind the sheet. */
   --color-field: #2a5263;
 
+  /* The site's own font, for text set straight on the field (a comparison sheet's names). */
+  --font-site: 'Hanken Grotesk', sans-serif;
+
   /* Type scale: only our roles, no Tailwind defaults. */
   --text-*: initial;
   --text-heading-lg: 18px;
