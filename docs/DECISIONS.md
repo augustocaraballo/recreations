@@ -8,11 +8,17 @@ commit. Claude lee solo las 10 entradas más recientes.
 Tomas de Augusto, con el ritmo de siempre: 1,5 s quietos al inicio (el `--hold-start`
 descuenta lo que la toma ya trae quieto, a su velocidad) y ~3 s quietos desde que termina
 la última acción (`freezedetect`), sin cortes.
-- **c1-arbol-espejo-de-layers**, `--speed 1.15`: es `--hold-start 0.58 --end 7.54`; en
-  `--hold-start 0.37 --end 8.71`.
-- **c1-flujo-en-fleet-ui**, `--speed 1.15`: es `--hold-start 0.07 --end 12.25`; en
-  `--hold-start 0.17 --end 12.02`. Sin `--cut`: la pausa entre arrastres dura ~1,7–1,9 s
-  y el cursor no para, así que un corte lo haría saltar.
+- **c1-arbol-espejo-de-layers**, `--speed 1.25` (Augusto, antes 1,15): es `--hold-start
+  0.65 --end 7.67` (7,1 s); en `--hold-start 0.46 --end 8.83` (7,8 s).
+- **c1-flujo-en-fleet-ui**, `--speed 1.25` (Augusto, antes 1,15): es `--hold-start 0.18
+  --end 12.35` (10,4 s); en `--hold-start 0.27 --end 12.08` (10,4 s). Sin `--cut`: la
+  pausa entre arrastres dura ~1,4–1,8 s y el cursor no para, así que un corte lo haría
+  saltar.
+- **`encode.sh` lee la grabación solo hasta `--end`.** *Porqué: con `--speed`, los cuadros
+  posteriores al `--end` caían antes del final del MP4 y entraban. En
+  c1-arbol-espejo-de-layers (es) se colaba en el póster un contorno de foco del último
+  cuadro de la grabación.* De las otras tomas, ninguna tiene cuadros después de su
+  `--end`, así que no cambian.
 - **c1-instanciar-y-cambiar-banco**, sin acelerar (la pieza principal): es `--hold-start 0.16
   --end 11.65`; en `--hold-start 0.72 --end 12.64`. Las columnas de la tabla no se mueven
   al pasar a Cardinal, verificado en los cuadros.

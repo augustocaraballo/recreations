@@ -98,6 +98,8 @@ echo "Frame: $crop (w:h:x:y in recording pixels)"
 #    --speed divides the timestamps after the cuts. Only the take speeds up: the still at
 #    the end has no frames (see above), so it stays as long as in the recording, from the
 #    last frame to --end. The total adds it back at its own length.
+#    The input is read only up to --end: after --speed, frames past it would land before
+#    the total and get in (a focus ring at the end of a take showed up in the poster).
 duration="${end:-$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$input")}"
 cut_filter=""
 removed=0
@@ -129,7 +131,7 @@ if [ "$speed" != "1" ]; then
   printf 'Speed: %s× on the first %.2f s of the take, still of %.2f s after it\n' \
     "$speed" "$take" "$(awk -v d="$duration" -v r="$removed" -v l="$take" 'BEGIN { print d - r - l }')"
 fi
-ffmpeg -v error -y -i "$input" -an -map_metadata -1 -t "$total" \
+ffmpeg -v error -y -t "$duration" -i "$input" -an -map_metadata -1 -t "$total" \
   -vf "$cut_filter$speed_filter$crop,curves=interp=pchip:$CURVES,scale=1600:$out_h:flags=lanczos:out_color_matrix=bt709:out_range=tv,tpad=stop_mode=clone:stop_duration=10,fps=30,tpad=start_mode=clone:start_duration=$hold,format=yuv420p,setparams=color_primaries=bt709:color_trc=iec61966-2-1:colorspace=bt709:range=tv" \
   -c:v libx264 -preset slow -crf 20 -maxrate 1100k -bufsize 2200k \
   -movflags +faststart "$mp4"
