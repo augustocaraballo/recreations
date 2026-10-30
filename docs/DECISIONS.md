@@ -22,8 +22,10 @@ la última acción (`freezedetect`), sin cortes.
 - **c1-instanciar-y-cambiar-banco**, sin acelerar (la pieza principal): es `--hold-start 0.16
   --end 11.65`; en `--hold-start 0.72 --end 12.64`. Las columnas de la tabla no se mueven
   al pasar a Cardinal, verificado en los cuadros.
-- **c1-modal-instanciar**, `--speed 1.25` (el loading queda en ~1,8 s): es `--hold-start
-  0.19 --end 17.97`; en `--hold-start 0.36 --end 17.83`.
+- **c1-modal-instanciar**, `--speed 1.25`, tomas nuevas de Augusto (30 oct): es
+  `--hold-start 0.35 --end 17.77` (15,2 s); en `--hold-start 0.6 --end 17.25` (15,0 s). El
+  loading queda en ~1,6 s. Verificado en los cuadros: clic en v2.0 y el Markdown pasa a
+  "Cambios en v2.0" / "Changes in v2.0"; el póster muestra la card nueva arriba.
 - **c1-otp-como-nodo**, `--speed 1.15`: es `--hold-start 0.84 --end 25.24`; en
   `--hold-start 0 --end 25.05` (la toma ya trae 1,7 s quietos). La toma termina con un
   zoom out al flow entero; el quieto cuenta desde que el zoom se detiene.
