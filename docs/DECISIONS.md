@@ -4,6 +4,14 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-30 · c1-instanciar-y-cambiar-banco, bug de la tabla de Variables (Augusto)
+- **Columnas fijas (`table-layout: fixed` y `colgroup`): Nombre 171, Valor 132 y Por
+  defecto 132.** *Porqué: al pasar de Banco Norte a Banco Cardinal, la tabla recalculaba
+  los anchos y Valor y Por defecto se movían en horizontal.* 132 = el valor más largo de
+  los tres modos ("Source Serif 4", 105 px) + 24 de relleno. Medido en Chrome: la x de
+  cada encabezado y de su primera celda es la misma en Norte, Cardinal y Default, en es
+  y en en.
+
 ## 2026-10-29 · c1-arbol-espejo-de-layers, ronda 1 (Augusto; manda sobre el plan; aprobada)
 En `DESIGN.md` (Lista de ítems a todo el ancho): la variante de árbol en una vista de
 herramienta.

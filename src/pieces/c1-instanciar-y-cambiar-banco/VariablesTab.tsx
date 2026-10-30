@@ -36,6 +36,12 @@ const galleryScreens: ScreenName[] = [
 const tableWidth = 436
 const thumbnail = 138
 
+// Fixed columns, so nothing moves when the mode changes. Value and default fit the longest
+// value of any mode ("Source Serif 4", 105 px) plus 24 px of padding; the name takes the
+// rest of the 435 px inside the border (its longest, "body1/fontFamily", needs 156).
+const valueColumn = 132
+const nameColumn = tableWidth - 1 - 2 * valueColumn
+
 const collection = 'styles'
 type Mode = 'default' | BankId
 
@@ -141,7 +147,12 @@ function VariablesTable({ bank }: { bank: BankId }) {
 
   return (
     <div className="shrink-0 overflow-hidden border-r border-gray-3" style={{ width: tableWidth }}>
-      <Table>
+      <Table className="table-fixed">
+        <colgroup>
+          <col style={{ width: nameColumn }} />
+          <col style={{ width: valueColumn }} />
+          <col style={{ width: valueColumn }} />
+        </colgroup>
         <thead>
           <tr>
             <TableHead className="h-8 bg-transparent pl-4 text-caption text-gray-6">{columns.name}</TableHead>
