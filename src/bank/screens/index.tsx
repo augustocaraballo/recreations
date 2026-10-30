@@ -37,16 +37,16 @@ export function ScreenRegister() {
     <ScreenLayout step={1}>
       <ScreenTitle title={s.title} description={s.description} />
       <div className="mt-8 flex flex-col gap-4">
-        <Input label={s.businessRut} />
-        <Input label={s.applicantName} />
-        <Input label={s.applicantRut} />
-        <Input label={s.phone} prefix={phonePrefix} />
-        <Input label={s.email} />
+        <Input label={s.businessRut} node="BusinessRut" />
+        <Input label={s.applicantName} node="ApplicantName" />
+        <Input label={s.applicantRut} node="ApplicantRut" />
+        <Input label={s.phone} prefix={phonePrefix} node="Phone" />
+        <Input label={s.email} node="Email" />
       </div>
       <div className="mt-6">
-        <Checkbox text={s.consent} />
+        <Checkbox text={s.consent} node="Consent" />
       </div>
-      <Button disabled className="mt-8 self-start">
+      <Button disabled className="mt-8 self-start" node="ButtonContinue">
         {text.continue}
       </Button>
     </ScreenLayout>

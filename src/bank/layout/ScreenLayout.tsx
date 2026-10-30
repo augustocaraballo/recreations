@@ -11,11 +11,14 @@ type Panel = 'account' | 'contact'
 // token), then the product text and the full numbered list of steps, the same on every
 // screen (app-banco.md §2). No logo: the app is embedded in the bank's site. The photo
 // takes the height the text leaves.
+//
+// `data-node`: each part's layer name in the screen's Figma file, which Fleet's node tree
+// mirrors (pieces/c1-arbol-espejo-de-layers.md). It changes nothing on screen.
 function BrandPanel({ panel }: { panel: Panel }) {
   const text = useBankText()
   const { title, tagline } = panel === 'contact' ? text.contact.panel : { title: text.panel.product, tagline: text.panel.tagline }
   return (
-    <aside className="flex w-[480px] shrink-0 flex-col bg-brand-7 text-white">
+    <aside data-node="SidebarBrand" className="flex w-[480px] shrink-0 flex-col bg-brand-7 text-white">
       <div className="min-h-0 flex-1 bg-brand-6 bg-(image:--bank-photo) bg-cover bg-(position:--bank-photo-position)" />
       <div className="flex flex-col gap-2 p-10">
         <p className="font-bank-title text-bank-title">{title}</p>
@@ -37,7 +40,7 @@ function Stepper({ step }: { step: number }) {
   const { stepper } = useBankText()
   const progress = stepper.progress.replace('{n}', String(step)).replace('{total}', String(stepCount))
   return (
-    <div className="flex flex-col gap-2">
+    <div data-node="Stepper" className="flex flex-col gap-2">
       <p className="text-bank-small text-gray-7">
         {progress} · {stepper.steps[step - 1]}
       </p>
@@ -66,10 +69,10 @@ type ScreenLayoutProps = {
 export function ScreenLayout({ step, panel = 'account', centered = false, children }: ScreenLayoutProps) {
   return (
     <div className="flex h-[800px] w-[1280px] overflow-hidden bg-page">
-      <main className="flex flex-1 flex-col px-[120px] py-10">
+      <main data-node="Main" className="flex flex-1 flex-col px-[120px] py-10">
         {step !== undefined && <Stepper step={step} />}
         <div className="flex flex-1 items-center justify-center">
-          <div className={cn('flex w-full max-w-[480px] flex-col', centered && 'items-center text-center')}>
+          <div data-node="Content" className={cn('flex w-full max-w-[480px] flex-col', centered && 'items-center text-center')}>
             {children}
           </div>
         </div>
@@ -81,9 +84,9 @@ export function ScreenLayout({ step, panel = 'account', centered = false, childr
 
 export function ScreenTitle({ title, description }: { title: string; description: string }) {
   return (
-    <div className="flex flex-col gap-2">
-      <h1 className="font-bank-title text-bank-title">{title}</h1>
-      <p className="text-bank-body text-gray-7">{description}</p>
+    <div data-node="Header" className="flex flex-col gap-2">
+      <h1 data-node="Title" className="font-bank-title text-bank-title">{title}</h1>
+      <p data-node="Description" className="text-bank-body text-gray-7">{description}</p>
     </div>
   )
 }

@@ -2,12 +2,12 @@ import {
   ArrowSquareOutIcon,
   ArrowsOutIcon,
   BrowserIcon,
+  DiamondIcon,
+  DiamondsFourIcon,
   DotsThreeVerticalIcon,
   FlowArrowIcon,
   MagnifyingGlassIcon,
   PlusIcon,
-  RowsIcon,
-  SquareIcon,
   type Icon,
 } from '@phosphor-icons/react'
 import type { ReactNode } from 'react'
@@ -31,8 +31,8 @@ const visibleVersions = 3
 export const typeIcons: Record<ComponentType, Icon> = {
   flow: FlowArrowIcon,
   screen: BrowserIcon,
-  composite: RowsIcon,
-  basic: SquareIcon,
+  composite: DiamondsFourIcon,
+  basic: DiamondIcon,
 }
 
 // A component version's number, in blue: sky 1 with sky 7 text (fleet.md, Componentes).

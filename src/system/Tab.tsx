@@ -18,10 +18,11 @@ export function Tab({ label, active = false }: { label: string; active?: boolean
 }
 
 // The + beside a row of tabs, always this one (DESIGN.md › Pestañas): secondary, 24 × 24,
-// centered in the 40 px row, so 8 px of air above the gray line.
-export function TabAddButton({ onClick }: { onClick?: () => void }) {
+// centered in the 40 px row, so 8 px of air above the gray line. Also beside a section
+// title in a panel; `label` is its accessible name.
+export function TabAddButton({ label, onClick }: { label?: string; onClick?: () => void }) {
   return (
-    <Button variant="secondary" className="size-6 px-0" onClick={onClick}>
+    <Button variant="secondary" className="size-6 px-0" aria-label={label} onClick={onClick}>
       <PlusIcon size={16} className="text-gray-7" />
     </Button>
   )

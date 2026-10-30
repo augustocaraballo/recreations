@@ -309,6 +309,19 @@ export const es = {
         devices: { desktop: 'Escritorio', tablet: 'Tablet', mobile: 'Celular' },
       },
     },
+    // The component editor (pieces/c1-arbol-espejo-de-layers.md). Node, function and prop
+    // names are identifiers and live in src/data/fleet.ts.
+    editor: {
+      sections: { props: 'Props', hooks: 'Hooks', lifecycle: 'Ciclos de vida', triggers: 'Triggers' },
+      add: { hooks: 'Añadir hook', lifecycle: 'Añadir ciclo de vida', triggers: 'Añadir trigger' },
+      fromFigma: 'Desde Figma',
+      notAComponent: 'Este nodo no es un componente.',
+      functions: {
+        storesFields: 'Guarda y valida los campos',
+        looksUpBusiness: 'Consulta la empresa por su RUT',
+        onMount: 'Al montar',
+      },
+    },
     templates: {
       businessAccount: 'Cuenta corriente para empresas',
       otp: 'OTP por SMS',

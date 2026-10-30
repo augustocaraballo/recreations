@@ -233,3 +233,94 @@ export const styleGroups: StyleGroup[] = [
     ],
   },
 ]
+
+// The node tree of ScreenRegister's editor (pieces/c1-arbol-espejo-de-layers.md): the
+// layers of its Figma file, non-component nodes included, with ids in tree order. Names,
+// ids, props and function names are identifiers: the same in both languages.
+export type TreeNodeType = Exclude<ComponentType, 'flow'> | 'node'
+
+// A function on a node: its name and what it does (a key in t.fleet.editor.functions) or
+// the event that runs it ("onClick", not translated).
+export type NodeFunction = { name: string; detail: { key: FunctionDetailKey } | { event: string } }
+export type FunctionDetailKey = 'storesFields' | 'looksUpBusiness' | 'onMount'
+
+export type TreeNode = {
+  id: string
+  name: string
+  type: TreeNodeType
+  children?: TreeNode[]
+  // Children drawn collapsed: the chevron shows and does nothing (a Basic's input).
+  collapsed?: boolean
+  // From Figma, read only. Every component has `device` (desktop); a non-component, none.
+  props?: [key: string, value: string][]
+  hooks?: NodeFunction[]
+  lifecycle?: NodeFunction[]
+  triggers?: NodeFunction[]
+}
+
+const device: [string, string] = ['device', 'desktop']
+const basic = (id: string, name: string): TreeNode => ({ id, name, type: 'basic', collapsed: true, props: [device] })
+
+export const registerTree: TreeNode = {
+  id: 'node_01',
+  name: 'ScreenRegister',
+  type: 'screen',
+  props: [device],
+  hooks: [
+    { name: 'useRegisterForm', detail: { key: 'storesFields' } },
+    { name: 'useBusinessLookup', detail: { key: 'looksUpBusiness' } },
+  ],
+  lifecycle: [{ name: 'trackScreenView', detail: { key: 'onMount' } }],
+  children: [
+    {
+      id: 'node_02',
+      name: 'Main',
+      type: 'node',
+      children: [
+        basic('node_03', 'Stepper'),
+        {
+          id: 'node_04',
+          name: 'Content',
+          type: 'node',
+          children: [
+            {
+              id: 'node_05',
+              name: 'Header',
+              type: 'node',
+              children: [
+                { id: 'node_06', name: 'Title', type: 'node' },
+                { id: 'node_07', name: 'Description', type: 'node' },
+              ],
+            },
+            {
+              id: 'node_08',
+              name: 'FormRegister',
+              type: 'composite',
+              props: [device],
+              children: [
+                basic('node_09', 'BusinessRut'),
+                basic('node_10', 'ApplicantName'),
+                basic('node_11', 'ApplicantRut'),
+                basic('node_12', 'Phone'),
+                basic('node_13', 'Email'),
+                basic('node_14', 'Consent'),
+                {
+                  id: 'node_15',
+                  name: 'ButtonContinue',
+                  type: 'basic',
+                  collapsed: true,
+                  props: [device, ['label', '"Continuar"'], ['hierarchy', 'primary'], ['showIcon', 'false']],
+                  triggers: [
+                    { name: 'submitRegister', detail: { event: 'onClick' } },
+                    { name: 'trackContinueClick', detail: { event: 'onClick' } },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    { id: 'node_16', name: 'SidebarBrand', type: 'composite', collapsed: true, props: [device] },
+  ],
+}

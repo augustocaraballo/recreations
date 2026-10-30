@@ -18,6 +18,8 @@ type SidePanelProps = {
   // Radius, border and shadow, as it floats in the configurators; the piece places it.
   floating?: boolean
   className?: string
+  // Without it the header has no X: a panel that is part of the view (Fleet's editor).
+  closable?: boolean
   onClose?: () => void
   children: ReactNode
 }
@@ -28,6 +30,7 @@ export function SidePanel({
   subtitle,
   floating = false,
   className,
+  closable = true,
   onClose,
   children,
 }: SidePanelProps) {
@@ -49,13 +52,15 @@ export function SidePanel({
             {subtitle && <div className={cn(title && '-mt-0.5')}>{subtitle}</div>}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="grid size-8 place-items-center rounded-sm text-gray-7 outline-none hover:bg-gray-1 focus-visible:ring-2 focus-visible:ring-sky-5"
-        >
-          <XIcon size={16} />
-        </button>
+        {closable && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="grid size-8 place-items-center rounded-sm text-gray-7 outline-none hover:bg-gray-1 focus-visible:ring-2 focus-visible:ring-sky-5"
+          >
+            <XIcon size={16} />
+          </button>
+        )}
       </div>
       <div className="min-h-0 flex-1 divide-y divide-gray-3 overflow-y-auto">{children}</div>
     </aside>

@@ -41,7 +41,7 @@ piezas que las reusan.
 | 5 | `c1-modal-instanciar` | MP4 | Listado de Componentes compartido, sidebar propio de Fleet y modal de Crear componente en 4 pasos: tipo, plantilla, versión con su Markdown y loading | ✅ aprobada, sin grabar |
 | 6 | `c1-instanciar-y-cambiar-banco` | MP4 | Arranca después del loading del modal: listado con lo instanciado, Configuración y Variables (tabla, galería y selector de modo) | ✅ aprobada, sin grabar |
 | 7 | `c1-dos-versiones-plantilla` | PNG | El paso de oferta en dos apps: dos recortes sobre el campo | ✅ |
-| 8 | `c1-arbol-espejo-de-layers` | MP4 | Editor: árbol, visualizador y panel de propiedades | ⏳ |
+| 8 | `c1-arbol-espejo-de-layers` | MP4 | Editor: árbol de nodos, visualizador con contorno y hover cruzado, panel de propiedades; íconos de Compuesto y Basic | ✅ aprobada, sin grabar |
 | 9 | `c1-auditoria-de-layers`, `c1-espejo-de-variables` | PNG | Captura real de Figma (archivo ficticio) + lado de Fleet | ⏳ |
 
 Las specs se escriben una a una: del caso 1 existen `pieces/base-app-banco.md`, `pieces/c1-flujo-en-fleet-ui.md`, `pieces/c1-otp-como-nodo.md`, `pieces/c1-modal-instanciar.md` y `pieces/c1-instanciar-y-cambiar-banco.md`.

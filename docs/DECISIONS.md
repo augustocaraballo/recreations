@@ -4,6 +4,36 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-29 · c1-arbol-espejo-de-layers, ronda 1 (Augusto; manda sobre el plan; aprobada)
+En `DESIGN.md` (Lista de ítems a todo el ancho): la variante de árbol en una vista de
+herramienta.
+- **Árbol a 13 px (caption), con sangría de 12 por nivel y 240 px de ancho** (antes body,
+  16 y 264). *Porqué: agrandar la pantalla del visualizador para que se noten los
+  contornos del nodo elegido y del hover; además, es una vista de herramienta en paneles,
+  que ya va a 13 px.* Medido en Poppins:
+  `ButtonContinue` mide 101,7 px y, en el nivel 4, necesita 238,7. No cabe en 232 ni
+  con la sangría de 12.
+- **La mitad del aire alrededor de la pantalla:** 12 px a cada lado (antes 24). La pantalla
+  pasa de 320 × 200 (×0,25) a **368 × 230 (×0,2875)**, un 15 % más grande. *Porqué: lo
+  mismo, que el contorno de un botón de 48 px (14 px a esta escala) se lea en el video.*
+
+## 2026-10-29 · c1-arbol-espejo-de-layers, plan (Augusto; manda sobre la spec original)
+En la spec y en `fleet.md` §2.
+- **Árbol de 264 px y panel de propiedades de 288 px**; el visualizador queda en 368 y la
+  pantalla en 320 × 200 (×0,25). *Porqué: medido en Poppins (el plan había medido con la
+  fuente de reserva y daba 248), `ButtonContinue` en el nivel 4 necesita 262 con la
+  sangría de 16 y los rellenos de la lista de árbol.* El panel no crece: "Consulta la
+  empresa por su RUT" (207 px) y su versión en inglés pasan a dos líneas, porque el texto
+  de la card tiene 193.
+- **Ids en el orden del árbol**, `node_01` a `node_16`; `ButtonContinue` es `node_15` (la
+  spec decía `node_14`).
+- **Íconos de tipo: Compuesto `DiamondsFour` y Basic `Diamond`**, en todas las piezas
+  (`typeIcons` de `ComponentList`). Cambia el paso 1 del modal de `c1-modal-instanciar`;
+  sus capturas iniciales no cambian.
+- **La pantalla del banco lleva `data-node`** con el nombre de cada layer, para medir el
+  contorno de cada nodo. No cambia ningún píxel: las capturas de todas las piezas son
+  idénticas byte a byte.
+
 ## 2026-10-29 · c1-dos-versiones-plantilla, rediseño en Figma (Augusto; manda sobre la entrada de abajo)
 - **Excepción de frame sin hoja para láminas de comparación** (variante `field`, en
   `DESIGN.md`): los recortes van directo sobre el campo azul, con 32 px de relleno.

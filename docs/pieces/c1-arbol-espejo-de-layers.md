@@ -29,9 +29,11 @@ hace falta un acercamiento, Augusto lo resuelve después en la edición.
 - Footer de Fleet.
 - Debajo de la cabecera, **tres paneles** de lado a lado, a todo el alto:
 
-### 1. Árbol de nodos (izquierda, ~232 px)
-Fondo blanco, borde derecho gray 3. Filas de 28 px en body (las de la lista de árbol de
-`DESIGN.md`), sangría de 16 px por nivel, chevron gray 5 para expandir. Cada fila: ícono de
+### 1. Árbol de nodos (izquierda, 240 px)
+Fondo blanco, borde derecho gray 3. 240 px: medido en Poppins, `ButtonContinue` (101,7 px a
+13 px) en el nivel 4 necesita 238,7 con la sangría de 12 (ronda 1, 29 oct). Filas de 28 px
+con el texto a 13 px (caption) (las de la lista de árbol de
+`DESIGN.md`), sangría de 12 px por nivel, chevron gray 5 para expandir. Cada fila: ícono de
 tipo + nombre.
 
 Íconos (regla general, también en `fleet.md` §2):
@@ -63,6 +65,9 @@ componentes):
         ▸ ButtonContinue    Basic
   ▸ SidebarBrand            Compuesto
 ```
+Ids en el orden del árbol, de `node_01` (ScreenRegister) a `node_16` (SidebarBrand):
+`ButtonContinue` es `node_15`.
+
 Nomenclatura de Quest [HECHO]: prefijo solo en `Screen…` y `Form…`; el resto en PascalCase.
 Cada campo es un componente con el nombre de su lógica que contiene el input genérico
 (`BusinessRut` › `Input`), igual que en `c1-auditoria-de-layers`. Los Basic y
@@ -73,13 +78,14 @@ Cada campo es un componente con el nombre de su lógica que contiene el input ge
   derecha, un control segmentado de íconos **desktop · tablet · mobile** (`Desktop`,
   `DeviceTablet`, `DeviceMobile`), desktop activo; no cambia nada [HECHO: la primera prop de
   cada Screen y de cada form era `device`].
-- La pantalla `ScreenRegister` de `src/bank/` a escala con `Scaled`, centrada, con su sombra
+- La pantalla `ScreenRegister` de `src/bank/` a escala con `Scaled` (368 × 230, ×0,2875: los
+  392 px del centro menos 12 a cada lado), centrada, con su sombra
   (shadow-md) para que se lea como una página.
 - **Contorno del nodo seleccionado: royal 5, 2 px**, sobre el rectángulo del nodo. **Hover
   cruzado** [HECHO]: al pasar el cursor por una fila del árbol, su nodo se marca en el
   visualizador con un contorno royal 3 de 1 px.
 
-### 3. Panel de propiedades (derecha, ~288 px)
+### 3. Panel de propiedades (derecha, 288 px)
 Fondo blanco, borde izquierdo gray 3, scroll propio. Nombre [HECHO]: panel de propiedades.
 - **Cabecera:** el ícono del tipo, el nombre del nodo (heading.sm) y debajo su id en
   monoespaciada (caption gray 7). Relleno de 8 arriba y abajo, como el panel del canvas.
@@ -95,13 +101,15 @@ Fondo blanco, borde izquierdo gray 3, scroll propio. Nombre [HECHO]: panel de pr
   itálica royal 5 (abre el modal de la función; aquí no hace nada).
 
 **Contenido según el nodo** (propuesta de Claude aprobada por Augusto el 27 oct):
-| Sección | `ScreenRegister` · id `node_01` | `ButtonContinue` · id `node_14` |
+| Sección | `ScreenRegister` · id `node_01` | `ButtonContinue` · id `node_15` |
 | --- | --- | --- |
 | Props | `device: desktop` | `device: desktop` · `label: "Continuar"` · `hierarchy: primary` · `showIcon: false` |
 | Hooks | `useRegisterForm` · Guarda y valida los campos · `useBusinessLookup` · Consulta la empresa por su RUT | — |
 | Ciclos de vida | `trackScreenView` · Al montar | — |
 | Triggers | — | `submitRegister` · onClick · `trackContinueClick` · onClick |
-Las secciones que no aplican a un nodo no se muestran. Cualquier otro nodo del árbol que se
+En los dos subtítulos largos de hook ("Consulta la empresa por su RUT", 207 px) el texto
+pasa a dos líneas: el panel se queda en 288 (decisión del 29 oct). Las secciones que no
+aplican a un nodo no se muestran. Cualquier otro nodo del árbol que se
 elija muestra su cabecera y solo Props con `device: desktop` (o nada, si es un nodo que no
 es componente: "Este nodo no es un componente." en caption gray 6).
 

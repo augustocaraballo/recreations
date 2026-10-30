@@ -75,9 +75,12 @@ arriba y abajo y 16 a los lados.
 | --- | --- |
 | Flow | `FlowArrow` |
 | Screen | `Browser` |
-| Compuesto | `Rows` |
-| Basic | `Square` |
-| Nodo que no es componente | `Circle` |
+| Compuesto | `DiamondsFour` |
+| Basic | `Diamond` |
+| Nodo que no es componente (contenedor, texto) | `Square` outline, gray 4 |
+
+Los componentes van en royal 5. Compuesto y Basic cambiaron el 29 oct 2026 (antes `Rows` y
+`Square`), en todas las piezas (`c1-arbol-espejo-de-layers`).
 
 Plantilla o instancia de plantilla [HECHO, simplificado]: lleva **`PuzzlePiece` outline en
 royal 5 en lugar del ícono de flow**, sin fondo ni nada más (`DESIGN.md` › Íconos). En

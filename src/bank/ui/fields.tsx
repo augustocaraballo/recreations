@@ -11,15 +11,17 @@ type InputProps = {
   prefix?: string
   // A control inside the field, on the right (the password's eye).
   trailing?: ReactNode
+  // Its layer name in the screen's Figma file (see ScreenLayout), as data-node.
+  node?: string
 }
 
 // Floating label: it sits inside the empty field like a placeholder; with focus or a
 // value it moves up onto the top border, over a white patch that interrupts the border.
 // The input's placeholder is a single space so `:placeholder-shown` means "empty".
-export function Input({ label, type = 'text', prefix, trailing }: InputProps) {
+export function Input({ label, type = 'text', prefix, trailing, node }: InputProps) {
   const id = useId()
   return (
-    <div className="relative flex h-12 items-center gap-2 rounded-control border border-gray-4 bg-white px-4 focus-within:border-accent">
+    <div data-node={node} className="relative flex h-12 items-center gap-2 rounded-control border border-gray-4 bg-white px-4 focus-within:border-accent">
       {prefix && <span className="w-8 shrink-0 text-bank-body text-primary">{prefix}</span>}
       <input
         id={id}
@@ -50,12 +52,13 @@ type CheckboxProps = {
   // [before, link, after]: the middle part links the policy. It opens nothing; the
   // bank's site provides the policy.
   text: string[]
+  node?: string
 }
 
 // Each checkbox in its own gray 1 box; stack them with 8 px between boxes.
-export function Checkbox({ text: [before, link, after] }: CheckboxProps) {
+export function Checkbox({ text: [before, link, after], node }: CheckboxProps) {
   return (
-    <span className="flex items-start gap-3 rounded-control bg-gray-1 p-4 text-bank-small">
+    <span data-node={node} className="flex items-start gap-3 rounded-control bg-gray-1 p-4 text-bank-small">
       <span className="size-5 shrink-0 rounded-mark border border-gray-4 bg-white" />
       <span>
         {before}

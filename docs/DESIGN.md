@@ -286,6 +286,9 @@ Se construyen cuando una pieza los necesita. Estos son los valores de partida.
   colapsada, abajo si está expandida), en una columna que reservan todas las filas.
   Subítems con sangría de 28 px. Cada grupo lleva un subtítulo en label gray 7, alineado
   con el título de la vista, sin divisor entre grupos.
+  **En una vista de herramienta en paneles** (como el árbol de nodos del editor de Fleet,
+  desde `c1-arbol-espejo-de-layers`): filas de 28 px, texto a 13 px (caption) y sangría de
+  12 por nivel, para que un árbol profundo quepa en un panel angosto.
 - **Modal:** radio 16, shadow-lg, velo gray 9 al 40 % sobre la hoja (no sobre el campo
   azul). 48 px bajo el borde superior de la hoja y centrado en horizontal: crece hacia
   abajo sin saltar y cae en píxeles enteros.

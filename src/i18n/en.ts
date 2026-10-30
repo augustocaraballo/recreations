@@ -300,6 +300,17 @@ export const en: Dict = {
         devices: { desktop: 'Desktop', tablet: 'Tablet', mobile: 'Mobile' },
       },
     },
+    editor: {
+      sections: { props: 'Props', hooks: 'Hooks', lifecycle: 'Lifecycle', triggers: 'Triggers' },
+      add: { hooks: 'Add hook', lifecycle: 'Add lifecycle', triggers: 'Add trigger' },
+      fromFigma: 'From Figma',
+      notAComponent: "This node isn't a component.",
+      functions: {
+        storesFields: 'Stores and validates the fields',
+        looksUpBusiness: 'Looks up the business by its RUT',
+        onMount: 'On mount',
+      },
+    },
     templates: {
       businessAccount: 'Business checking account',
       otp: 'SMS OTP',
