@@ -1,7 +1,12 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { stepCount } from '@/data/app-banco'
 import { useBankText } from '@/bank/BankScope'
 import { cn } from '@/system/lib/utils'
+
+// The cover view (pieces/c1-portadas): the screen without its brand panel, 800 × 800, with
+// its main button enabled in the brand's primary. Off everywhere else.
+export const CoverContext = createContext(false)
+export const useCover = () => useContext(CoverContext)
 
 // Which app the panel speaks for: the account opening, or Cardinal's contact app
 // (app-banco.md §7.3), which has its own title and no list of steps.
@@ -66,9 +71,12 @@ type ScreenLayoutProps = {
 // Content on white with the brand panel on its right, 1280 × 800 (app-banco.md §2). The
 // stepper stays on top; below it, the whole block (at most 480 px wide) is centered both
 // ways in the space left. The main's 120 px side padding is the minimum margin.
+// In the cover view, only the main shows: its 800 px are what the panel leaves, so the
+// block, padding and stepper stay as they are.
 export function ScreenLayout({ step, panel = 'account', centered = false, children }: ScreenLayoutProps) {
+  const cover = useCover()
   return (
-    <div className="flex h-[800px] w-[1280px] overflow-hidden bg-page">
+    <div className={cn('flex h-[800px] overflow-hidden bg-page', cover ? 'w-[800px]' : 'w-[1280px]')}>
       <main data-node="Main" className="flex flex-1 flex-col px-[120px] py-10">
         {step !== undefined && <Stepper step={step} />}
         <div className="flex flex-1 items-center justify-center">
@@ -77,7 +85,7 @@ export function ScreenLayout({ step, panel = 'account', centered = false, childr
           </div>
         </div>
       </main>
-      <BrandPanel panel={panel} />
+      {!cover && <BrandPanel panel={panel} />}
     </div>
   )
 }

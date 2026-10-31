@@ -431,4 +431,10 @@ export const en: Dict = {
     evaluation: { title: 'Please connect your business with the SII' },
     documents: { title: 'Please review and accept your documents' },
   },
+  // What the Default mode says differently (app-banco.md §8): no bank named.
+  bankDefault: {
+    evaluation: {
+      authorize: ['I authorize ', "access to my business's tax records", ' from the SII.'],
+    },
+  },
 }

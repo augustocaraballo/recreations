@@ -43,6 +43,7 @@ piezas que las reusan.
 | 7 | `c1-dos-versiones-plantilla` | PNG | El paso de oferta en dos apps: dos recortes sobre el campo | ✅ |
 | 8 | `c1-arbol-espejo-de-layers` | MP4 | Editor: árbol de nodos, visualizador con contorno y hover cruzado, panel de propiedades; íconos de Compuesto y Basic | ✅ |
 | 9 | `c1-auditoria-de-layers`, `c1-espejo-de-variables` | PNG | Captura real de Figma (archivo ficticio) + lado de Fleet | ⏳ |
+| 10 | `c1-portadas` | PNG (12) | Modo Default de la app y vista de portada (sin foto, 800 × 800, Continuar activo); `npm run covers` | 👀 |
 
 Las specs se escriben una a una: del caso 1 existen `pieces/base-app-banco.md`, `pieces/c1-flujo-en-fleet-ui.md`, `pieces/c1-otp-como-nodo.md`, `pieces/c1-modal-instanciar.md` y `pieces/c1-instanciar-y-cambiar-banco.md`.
 

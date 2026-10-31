@@ -312,3 +312,40 @@ ejecutivo lo contactará en horario hábil." (small), sin lista de pasos.
 | Recibimos sus datos | We've received your details |
 | Un ejecutivo lo contactará en las próximas horas hábiles. | A banker will contact you within the next business hours. |
 | Volver al inicio | Back to home |
+
+## 8. Modo Default (sin banco)
+La marca de Fleet, sin banco: el modo **Default** de la colección `styles`
+(`figma-archivo-design-system.md` §1). Lo usan solo las portadas del caso 1
+(`c1-portadas`). No es un banco: no está en `banks` ni en los selects de Fleet.
+`[data-bank='default']` en `bank.css`, con los mismos nombres de token.
+
+### 8.1 Marca
+| Token | Default |
+| --- | --- |
+| `brand-0` … `brand-9` | sky 0 … sky 9 (`DESIGN.md`) |
+| `primary` (botón) | **sky 5** · #2B96D3 (`palette/primary/main`; decisión del 19 oct) |
+| `primary-hover` · `primary-pressed` | sky 6 · sky 7 |
+| `on-primary` | blanco |
+| `accent` | sky 4 · #63B8EF (`palette/primary/light`) |
+| `subtle-bg` · `subtle-border` · `subtle-text` · `link` | sky 1 · sky 3 · sky 8 · sky 7 (el mapeo de Norte) |
+| `page` | blanco |
+| Tipografía | **Poppins**: títulos 600, texto 400 y 600 |
+| Radio de controles · botón · cards | **8 · 8 · 12** |
+| Radio de marcas (`radius-mark`) | 4 |
+| Título de pantalla · alto del botón | 24 / 32 · 48 |
+| Trato | tú |
+| Foto | ninguna (la portada no muestra el panel de marca) |
+
+- El blanco sobre sky 5 da ~3,4:1, bajo AA para el botón: aceptado (Augusto, 31 oct).
+
+### 8.2 Textos
+Los de Norte (tú, +56). Donde Norte dice su nombre, un texto neutro sin banco:
+
+| Dónde | Norte | Default 🟡 (es) | Default 🟡 (en) |
+| --- | --- | --- | --- |
+| `ScreenEvaluation`, primer checkbox | Autorizo a Banco Norte a [consultar los antecedentes tributarios] de mi empresa en el SII. | Autorizo la [consulta de los antecedentes tributarios] de mi empresa en el SII. | I authorize [access to my business's tax records] from the SII. |
+
+### 8.3 Vista de portada
+La pantalla de escritorio **sin la columna de la foto**: solo el main, de **800 × 800**
+(lo que deja el panel de 480), con el mismo stepper, relleno y bloque. El botón
+**Continuar va activo**, en el `primary` del banco. Solo existe en `c1-portadas`.

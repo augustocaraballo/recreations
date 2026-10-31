@@ -9,8 +9,9 @@ type Widen<T> = {
 export type Overrides<T> = {
   [K in keyof T]?: T[K] extends string | string[] ? T[K] : Overrides<T[K]>
 }
-export type Dict = Omit<Widen<typeof es>, 'bankCardinal'> & {
+export type Dict = Omit<Widen<typeof es>, 'bankCardinal' | 'bankDefault'> & {
   bankCardinal: Overrides<Widen<typeof es>['bank']>
+  bankDefault: Overrides<Widen<typeof es>['bank']>
 }
 export type Lang = 'es' | 'en'
 

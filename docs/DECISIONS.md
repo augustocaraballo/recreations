@@ -4,6 +4,25 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-31 · Portadas del caso 1: modo Default y vista de portada (Augusto)
+Pieza `c1-portadas` (no se publica en el sitio como pieza: son portadas). Sin cambios en
+ninguna pieza exportada: 13 de 14 capturas idénticas byte a byte antes y después;
+`c1-flujo-en-fleet-ui` (es) ya variaba entre corridas sin estos cambios.
+- **Modo Default en la app del banco** (`app-banco.md` §8): sky, sky 5 en el botón,
+  Poppins, radios 8 · 8 · 12, fondo blanco. *Porqué: los valores de Default de
+  `figma-archivo-design-system.md`; el botón queda en sky 5 aunque dé ~3,4:1, por la
+  decisión del 19 oct.* No entra en `banks`: el select de Variables y `Record<BankId>` de
+  `fleet.ts` no cambian.
+- **Textos de Default = los de Norte (tú, +56); texto neutro 🟡 donde Norte dice su
+  nombre:** «Autorizo la [consulta de los antecedentes tributarios] de mi empresa en el
+  SII.» / «I authorize [access to my business's tax records] from the SII.»
+- **Vista de portada:** la pantalla sin la columna de la foto, 800 × 800, con Continuar
+  activo en el color del banco (`CoverContext`). *Porqué: la portada necesita un cuadrado
+  y una pantalla que invite a avanzar.*
+- **Export:** `npm run covers` → `exports/portadas/<lang>/<Screen>-<marca>.png`, a 2x
+  (1600 × 1600), es y en: `ScreenRegister` (default, norte), `ScreenOtp` (norte,
+  cardinal), `ScreenEvaluation` (cardinal, default).
+
 ## 2026-10-31 · Colección `styles` como era en Datamart (Augusto)
 En `figma-archivo-design-system.md` §1 y `tokens/figma/styles-*.tokens.json`. Sin cambios
 en `src/` ni en las piezas; no se regraba la pestaña Variables de

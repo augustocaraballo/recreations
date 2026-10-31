@@ -4,10 +4,14 @@ import { t, type Dict, type Overrides } from '@/i18n'
 
 export type { BankId }
 
-const BankContext = createContext<BankId | null>(null)
+// A bank, or the Default mode: Fleet's own brand with no bank (app-banco.md §8). Default
+// is not in `banks`: no Fleet select or style table lists it as a bank.
+export type Brand = BankId | 'default'
+
+const BankContext = createContext<Brand | null>(null)
 
 type BankScopeProps = {
-  bank: BankId
+  bank: Brand
   children: ReactNode
 }
 
@@ -26,10 +30,14 @@ export function BankScope({ bank, children }: BankScopeProps) {
 type BankText = Dict['bank']
 
 // Each bank's copy over the shared one, in the current language (app-banco.md §7.2).
-const overrides: Record<BankId, Overrides<BankText>> = {
+const overrides: Record<Brand, Overrides<BankText>> = {
   norte: {},
   cardinal: t.bankCardinal,
+  default: t.bankDefault,
 }
+
+// Default names no bank: its copy has no `{bank}` to fill.
+const brandName = (bank: Brand) => (bank === 'default' ? '' : banks[bank].name)
 
 // Objects merge key by key; strings and arrays are replaced whole. `{bank}` becomes the
 // bank's name ("Autorizo a Banco Cardinal…").
@@ -46,5 +54,5 @@ function merge(base: unknown, over: unknown, name: string): unknown {
 export function useBankText(): BankText {
   const bank = useContext(BankContext)
   if (!bank) throw new Error('useBankText needs a BankScope above it')
-  return useMemo(() => merge(t.bank, overrides[bank], banks[bank].name) as BankText, [bank])
+  return useMemo(() => merge(t.bank, overrides[bank], brandName(bank)) as BankText, [bank])
 }

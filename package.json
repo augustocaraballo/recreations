@@ -9,6 +9,7 @@
     "tokens": "node scripts/tokens.ts",
     "shot": "node scripts/capture.ts --review",
     "capture": "node scripts/capture.ts",
+    "covers": "node scripts/covers.ts",
     "encode": "bash scripts/encode.sh"
   },
   "dependencies": {

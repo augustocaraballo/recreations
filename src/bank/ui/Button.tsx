@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useCover } from '@/bank/layout/ScreenLayout'
 import { cn } from '@/system/lib/utils'
 
 type ButtonProps = {
@@ -11,7 +12,10 @@ type ButtonProps = {
 }
 
 // The bank's button height and radius (app-banco.md §3). Drawn only: no screen wires a click.
-export function Button({ variant = 'primary', disabled = false, className, node, children }: ButtonProps) {
+// In the cover view a disabled button shows enabled: the cover's Continue is active.
+export function Button({ variant = 'primary', disabled: drawnDisabled = false, className, node, children }: ButtonProps) {
+  const cover = useCover()
+  const disabled = drawnDisabled && !cover
   return (
     <button
       type="button"

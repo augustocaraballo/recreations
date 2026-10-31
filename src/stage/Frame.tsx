@@ -9,8 +9,9 @@ type FrameProps = {
   // 'sheet': the work view, cropped. 'loose': one component in place of the sheet.
   // 'field': a comparison sheet, straight on the field with no sheet; the piece sets its
   // own padding. 'bare': a review page that is not exported (base-app-banco), with no
-  // field or sheet.
-  variant?: 'sheet' | 'loose' | 'field' | 'bare'
+  // field or sheet. 'plain': only the content, edge to edge, with no field, sheet or
+  // padding (the covers of c1-portadas).
+  variant?: 'sheet' | 'loose' | 'field' | 'bare' | 'plain'
   children: ReactNode
 }
 
@@ -26,6 +27,14 @@ export function Frame({ height, width = 1040, variant = 'sheet', children }: Fra
   if (variant === 'bare') {
     return (
       <div data-frame className="bg-gray-2 p-8">
+        {children}
+      </div>
+    )
+  }
+
+  if (variant === 'plain') {
+    return (
+      <div data-frame className="flex">
         {children}
       </div>
     )

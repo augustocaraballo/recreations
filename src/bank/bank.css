@@ -139,3 +139,44 @@
   --bank-photo: url('../assets/banks/cardinal.jpg');
   --bank-photo-position: 53% center;
 }
+
+/* Default (app-banco.md §8): Fleet's own brand, with no bank. Sky from Fleet's primitives
+   and Poppins, as Default in the Figma `styles` collection: primary is sky 5 (`main`),
+   its hover sky 6 (`dark`) and accent sky 4 (`light`). Radii 8 · 8 · 12. No photo: only
+   the cover view shows it, and that view has no brand panel. */
+[data-bank='default'] {
+  --bank-brand-0: var(--color-sky-0);
+  --bank-brand-1: var(--color-sky-1);
+  --bank-brand-2: var(--color-sky-2);
+  --bank-brand-3: var(--color-sky-3);
+  --bank-brand-4: var(--color-sky-4);
+  --bank-brand-5: var(--color-sky-5);
+  --bank-brand-6: var(--color-sky-6);
+  --bank-brand-7: var(--color-sky-7);
+  --bank-brand-8: var(--color-sky-8);
+  --bank-brand-9: var(--color-sky-9);
+
+  --bank-primary: var(--bank-brand-5);
+  --bank-primary-hover: var(--bank-brand-6);
+  --bank-primary-pressed: var(--bank-brand-7);
+  --bank-on-primary: #fff;
+  --bank-accent: var(--bank-brand-4);
+  --bank-subtle-bg: var(--bank-brand-1);
+  --bank-subtle-border: var(--bank-brand-3);
+  --bank-subtle-text: var(--bank-brand-8);
+  --bank-link: var(--bank-brand-7);
+  --bank-page: #fff;
+
+  --bank-font-title: 'Poppins', sans-serif;
+  --bank-font-text: 'Poppins', sans-serif;
+  --bank-title-weight: 600;
+  --bank-title-size: 24px;
+  --bank-title-line-height: 32px;
+
+  --bank-radius-control: 8px;
+  --bank-radius-button: 8px;
+  --bank-radius-card: 12px;
+  --bank-radius-mark: 4px;
+
+  --bank-button-height: 48px;
+}

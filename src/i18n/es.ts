@@ -502,4 +502,11 @@ export const es = {
         'Le enviamos un correo con sus datos de acceso. Un ejecutivo lo llamará para activar sus productos.',
     },
   },
+  // What the Default mode says differently (app-banco.md §8): Norte's copy (tú), with no
+  // bank named where Norte says its own name.
+  bankDefault: {
+    evaluation: {
+      authorize: ['Autorizo la ', 'consulta de los antecedentes tributarios', ' de mi empresa en el SII.'],
+    },
+  },
 }
