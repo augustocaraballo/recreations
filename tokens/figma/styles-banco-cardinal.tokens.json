@@ -191,6 +191,371 @@
       }
     }
   },
+  "divider": {
+    "$type": "color",
+    "$value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.8627450980392157,
+        0.8745098039215686,
+        0.9333333333333333
+      ],
+      "alpha": 1,
+      "hex": "#DCDFEE"
+    },
+    "$extensions": {
+      "com.figma.scopes": [
+        "ALL_SCOPES"
+      ],
+      "com.figma.codeSyntax": {
+        "WEB": "var(--color-gray-3)"
+      }
+    }
+  },
+  "button": {
+    "backgroundColor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7019607843137254,
+          0.24705882352941178,
+          0.4627450980392157
+        ],
+        "alpha": 1,
+        "hex": "#B33F76"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-primary)"
+        }
+      }
+    },
+    "backgroundColorHover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5843137254901961,
+          0.1607843137254902,
+          0.37254901960784315
+        ],
+        "alpha": 1,
+        "hex": "#95295F"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-primary-hover)"
+        }
+      }
+    },
+    "color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-on-primary)"
+        }
+      }
+    },
+    "fontFamily": {
+      "$type": "string",
+      "$value": "IBM Plex Sans",
+      "$extensions": {
+        "com.figma.scopes": [
+          "FONT_FAMILY"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-font-text)"
+        },
+        "com.figma.type": "string"
+      }
+    },
+    "fontSize": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma.scopes": [
+          "FONT_SIZE"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--text-bank-button)"
+        }
+      }
+    },
+    "fontWeight": {
+      "$type": "number",
+      "$value": 600,
+      "$extensions": {
+        "com.figma.scopes": [
+          "FONT_WEIGHT"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--text-bank-button--font-weight)"
+        }
+      }
+    },
+    "height": {
+      "$type": "number",
+      "$value": 40,
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-button-height)"
+        }
+      }
+    },
+    "borderRadius": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-radius-button)"
+        }
+      }
+    }
+  },
+  "input": {
+    "color": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.13333333333333333,
+          0.1411764705882353,
+          0.19607843137254902
+        ],
+        "alpha": 1,
+        "hex": "#222432"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--color-gray-9)"
+        }
+      }
+    },
+    "labelColor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3176470588235294,
+          0.32941176470588235,
+          0.4
+        ],
+        "alpha": 1,
+        "hex": "#515466"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--color-gray-7)"
+        }
+      }
+    },
+    "adornmentColor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7019607843137254,
+          0.24705882352941178,
+          0.4627450980392157
+        ],
+        "alpha": 1,
+        "hex": "#B33F76"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-primary)"
+        }
+      }
+    },
+    "borderColor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7215686274509804,
+          0.7411764705882353,
+          0.8196078431372549
+        ],
+        "alpha": 1,
+        "hex": "#B8BDD1"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--color-gray-4)"
+        }
+      }
+    },
+    "borderColorFocused": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8549019607843137,
+          0.38823529411764707,
+          0.6
+        ],
+        "alpha": 1,
+        "hex": "#DA6399"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-accent)"
+        }
+      }
+    },
+    "fontFamily": {
+      "$type": "string",
+      "$value": "IBM Plex Sans",
+      "$extensions": {
+        "com.figma.scopes": [
+          "FONT_FAMILY"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-font-text)"
+        },
+        "com.figma.type": "string"
+      }
+    },
+    "fontSize": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma.scopes": [
+          "FONT_SIZE"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--text-bank-body)"
+        }
+      }
+    },
+    "height": {
+      "$type": "number",
+      "$value": 48,
+      "$extensions": {
+        "com.figma.scopes": [
+          "WIDTH_HEIGHT"
+        ]
+      }
+    },
+    "borderRadius": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-radius-control)"
+        }
+      }
+    }
+  },
+  "card": {
+    "backgroundColor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "alpha": 1,
+        "hex": "#FFFFFF"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-page)"
+        }
+      }
+    },
+    "borderColor": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8627450980392157,
+          0.8745098039215686,
+          0.9333333333333333
+        ],
+        "alpha": 1,
+        "hex": "#DCDFEE"
+      },
+      "$extensions": {
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--color-gray-3)"
+        }
+      }
+    },
+    "borderRadius": {
+      "$type": "number",
+      "$value": 4,
+      "$extensions": {
+        "com.figma.scopes": [
+          "CORNER_RADIUS"
+        ],
+        "com.figma.codeSyntax": {
+          "WEB": "var(--bank-radius-card)"
+        }
+      }
+    },
+    "padding": {
+      "$type": "number",
+      "$value": 16,
+      "$extensions": {
+        "com.figma.scopes": [
+          "GAP"
+        ]
+      }
+    }
+  },
   "$extensions": {
     "com.figma.modeName": "Banco Cardinal"
   }

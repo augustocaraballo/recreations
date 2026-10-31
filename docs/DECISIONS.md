@@ -4,6 +4,23 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-10-31 · Colección `styles` como era en Datamart (Augusto)
+En `figma-archivo-design-system.md` §1 y `tokens/figma/styles-*.tokens.json`. Sin cambios
+en `src/` ni en las piezas; no se regraba la pestaña Variables de
+c1-instanciar-y-cambiar-banco.
+- **`styles` sigue el tema de MUI; `data` es solo texto.** Todo lo demás (colores,
+  fuentes, radios, pesos, alturas) va a `styles`. Variables sueltas (`divider`), grupos
+  por tipo (`palette`, `typography`, `shape`) y grupos por componente (`button`, `input`,
+  y `card` como recreación 🟡), cada uno con su propio `borderRadius`. Ninguna variable
+  apunta a otra. 32 variables, las mismas llaves en los tres modos. *Porqué: así era en
+  Datamart.*
+- **Las 10 llaves de la pestaña grabada van primero, con el mismo orden y valores;** lo
+  nuevo va después de `shape`. *Porqué: que el video sea una vista parcial correcta del
+  archivo.* Por lo mismo, el tamaño y peso del título no entran (irían en
+  `typography/h1`).
+- **Radios de Cardinal: 4 · 4 · 4, no 0.** *Porqué: 0 contradice lo grabado
+  (`shape/borderRadius` y `buttonRadius` en 4), `bank.css` y `app-banco.md` §7.1.*
+
 ## 2026-10-30 · Videos del caso 1 codificados (es y en)
 Tomas de Augusto, con el ritmo de siempre: 1,5 s quietos al inicio (el `--hold-start`
 descuenta lo que la toma ya trae quieto, a su velocidad) y ~3 s quietos desde que termina

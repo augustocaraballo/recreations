@@ -29,6 +29,22 @@ Rutas como las crea Figma (cada `/` es un grupo). Nombres de MUI, sin traducir. 
 pestaña muestra las rutas partidas: el grupo (`palette / primary`) como fila y la
 variable por su último tramo (`main`, `h1/fontFamily`).
 
+**Cómo era en Datamart ✅** (Augusto, 31 oct):
+- `styles` sigue la estructura del tema de MUI lo más fiel posible. `data` es solo texto
+  que se renderiza; todo lo demás va a `styles`, también los números (radios, pesos,
+  alturas).
+- Variables sueltas sin grupo (`divider`), grupos por tipo de token (`palette`,
+  `typography`, `shape`) y grupos por componente, los más usados (`button`, `input`),
+  cada uno con sus colores, su tipografía y su propio `borderRadius`. Hay un radio por
+  componente o elemento.
+- **Ninguna variable apunta a otra:** todo va escrito a mano, aunque se repita
+  (`button/borderRadius` = `shape/buttonRadius`).
+- **Orden:** primero los grupos que muestra la pestaña grabada (`palette`, `typography`,
+  `shape`), con las mismas llaves, orden y valores; después lo nuevo. Así el video es una
+  vista parcial correcta del archivo. 32 variables.
+
+### 1.1 Lo que muestra la pestaña (sin cambios)
+
 | Ruta | Tipo en Figma | Default | Banco Norte | Banco Cardinal |
 | --- | --- | --- | --- | --- |
 | `palette/primary/main` | Color | #2B96D3 | #008668 | #B33F76 |
@@ -41,6 +57,42 @@ variable por su último tramo (`main`, `h1/fontFamily`).
 | `typography/body1/fontFamily` | String | Poppins | Manrope | IBM Plex Sans |
 | `shape/borderRadius` | Number | 8 | 12 | 4 |
 | `shape/buttonRadius` | Number | 8 | 999 | 4 |
+
+### 1.2 Lo que no muestra la pestaña (después de `shape`)
+| Ruta | Tipo en Figma | Default | Banco Norte | Banco Cardinal |
+| --- | --- | --- | --- | --- |
+| `divider` | Color | #DCDFEE | #DCDFEE | #DCDFEE |
+| `button/backgroundColor` | Color | #2B96D3 | #008668 | #B33F76 |
+| `button/backgroundColorHover` | Color | #187DB8 | #006D52 | #95295F |
+| `button/color` | Color | #FFFFFF | #FFFFFF | #FFFFFF |
+| `button/fontFamily` | String | Poppins | Manrope | IBM Plex Sans |
+| `button/fontSize` | Number | 16 | 16 | 16 |
+| `button/fontWeight` | Number | 600 | 600 | 600 |
+| `button/height` | Number | 48 | 48 | 40 |
+| `button/borderRadius` | Number | 8 | 999 | 4 |
+| `input/color` | Color | #222432 | #222432 | #222432 |
+| `input/labelColor` | Color | #515466 | #515466 | #515466 |
+| `input/adornmentColor` | Color | #2B96D3 | #008668 | #B33F76 |
+| `input/borderColor` | Color | #B8BDD1 | #B8BDD1 | #B8BDD1 |
+| `input/borderColorFocused` | Color | #63B8EF 🟡 | #23AA8A | #DA6399 |
+| `input/fontFamily` | String | Poppins | Manrope | IBM Plex Sans |
+| `input/fontSize` | Number | 16 | 16 | 16 |
+| `input/height` | Number | 48 | 48 | 48 |
+| `input/borderRadius` | Number | 8 | 12 | 4 |
+| `card/backgroundColor` 🟡 | Color | #FFFFFF | #FFFFFF | #FFFFFF |
+| `card/borderColor` 🟡 | Color | #DCDFEE | #DCDFEE | #DCDFEE |
+| `card/borderRadius` 🟡 | Number | 12 | 16 | 4 |
+| `card/padding` 🟡 | Number | 16 | 16 | 16 |
+
+- **`card` es recreación 🟡:** no hay recuerdo de cómo era en Datamart. Propuesta fiel a
+  MUI (`MuiCard`, variante outlined) con la card de `app-banco.md` §3.
+- **`input/adornmentColor`** es el prefijo +56 del teléfono (`InputAdornment` en MUI).
+- **Radios de controles · botón · card:** Default 8 · 8 · 12; Norte 12 · 999 · 16;
+  Cardinal 4 · 4 · 4 (Augusto, 31 oct: se mantiene 4, no 0, porque es lo que muestra la
+  pestaña grabada, `bank.css` y `app-banco.md` §7.1).
+- `button/height` de Default es 48: el mismo mapeo que Norte.
+- **Sin `fontSize` ni `fontWeight` del título** (24/32 700; 28/36 600): irían en
+  `typography/h1`, y agregar llaves a un grupo de la pestaña cambia lo grabado.
 
 - **Default ✅** (Augusto, decisión del 19 oct): la marca de Fleet, sky, sin banco, con el
   mismo mapeo que Norte. Radios de Default: controles 8, botón 8, tarjetas 12 (tarjetas no
@@ -57,8 +109,9 @@ Archivos para importar: `tokens/figma/styles-default.tokens.json`,
 `styles-banco-norte.tokens.json` y `styles-banco-cardinal.tokens.json`. Formato DTCG
 de Figma (igual que `recreaciones-primitivos`): colores con `colorSpace`, `components` y
 `hex`; `com.figma.modeName` con el nombre del modo; scopes `FONT_FAMILY` y
-`CORNER_RADIUS`; `codeSyntax.WEB` con la variable de `bank.css`. Las mismas 10 llaves en
-los tres.
+`CORNER_RADIUS`, `FONT_SIZE`, `FONT_WEIGHT`, `WIDTH_HEIGHT` y `GAP`; `codeSyntax.WEB` con
+la variable de `bank.css` (o de `DESIGN.md` para los grises), salvo `input/height` y
+`card/padding`, que no tienen. Las mismas 32 llaves en los tres.
 
 ## 2. Colección `data`
 Textos de cada nodo de texto, agrupados por producto › Screen › Form › campo. Solo lo que
@@ -98,22 +151,24 @@ seleccionado en los dos lados de `c1-espejo-de-variables`). Tipo String.
 | `typography/body1/fontFamily` | `font-text` | `Font/Family Sans` (Poppins) |
 | `shape/borderRadius` | `radius-control` | `Radius/sm` (8) |
 | `shape/buttonRadius` | `radius-button` | `Radius/sm` (8) |
+| `button/*` | `primary`, `primary-hover`, `on-primary`, `font-text`, `button` (16, 600), `button-height`, `radius-button` | igual que Norte, con sky |
+| `input/*` | `font-text`, `accent` (foco), `primary` (prefijo), `radius-control`; alto 48 de §3 | igual que Norte, con sky |
+| `card/*` | `page`, `radius-card`; relleno 16 de §3 | `Radius/md` (12) |
 
-**No sale de ningún token de marca:** `palette/text/primary` (neutro compartido). Los
-demás salen de un token de cada banco.
+**No salen de ningún token de marca:** `palette/text/primary`, `divider` (gray 3),
+`input/color` (gray 9), `input/labelColor` (gray 7), `input/borderColor` (gray 4) y
+`card/borderColor` (gray 3): neutros compartidos de `DESIGN.md`.
 
 ## 4. Otras diferencias entre tokens y pestaña
 1. **`tokens/` solo tiene los primitivos de Fleet.** Los tokens de Norte y Cardinal viven
    en `bank.css` y `app-banco.md`, no en `tokens/`. Los nuevos JSON de `tokens/figma/`
    son la primera versión en JSON de la marca de los bancos (solo lo que muestra
    `styles`).
-2. **`styles` muestra 10 de los ~25 tokens de banco.** Faltan: escala `brand-0…9`,
-   `primary-pressed`, `subtle-bg/border/text`, `link`, `radius-card` (Norte 16,
-   Cardinal 4), `radius-mark` (4, 2), tamaño y peso del título (24/32 700; 28/36 600) y
-   alto del botón (48, 40). Si la captura de Figma tiene que ser solo lo que se ve en
-   Fleet, no hace falta agregarlos.
+2. **La pestaña muestra 10 de las 32 variables de `styles`** (§1.1). Siguen fuera del
+   archivo: escala `brand-0…9`, `primary-pressed`, `subtle-bg/border/text`, `link`,
+   `radius-mark` (4, 2) y tamaño y peso del título.
 3. **`shape/borderRadius` es el radio de controles**, no el de cards: en Norte da 12 y
-   las cards usan 16.
+   `card/borderRadius`, 16.
 4. **Default sin valores en el código.** La pestaña de la pieza grabada no los muestra;
    la de Figma sí. No afecta a `c1-espejo-de-variables`, que muestra `data` en Cardinal.
 5. **`data` no está en `src/`.** Para el lado de Fleet de `c1-espejo-de-variables` hay
@@ -171,9 +226,10 @@ ScreenRegister            (componente)
 ```
 - Sin línea en la pieza (no son componentes): `Main`, `Content`, `Header`, `Title`,
   `Description`.
-- Colores, fuentes y radios ligados a `styles` (botón: `primary/main`, `contrastText`,
-  `buttonRadius`; inputs: `borderRadius`; título: `h1/fontFamily`; textos:
-  `body1/fontFamily`, `text/primary`; fondo: `background/default`).
+- Colores, fuentes, radios y alturas ligados a `styles` (botón: `button/*`; inputs:
+  `input/*`; cajas del checkbox y cards: `card/*`; título: `typography/h1/fontFamily`;
+  textos: `typography/body1/fontFamily`, `palette/text/primary`; fondo:
+  `palette/background/default`).
 - Captura: panel de layers expandido hasta `FormRegister` y sus hijos, `ScreenRegister`
   sin seleccionar → `src/assets/figma/layers-screen-register.png`.
 
