@@ -1,4 +1,4 @@
-// The case 1 covers (pieces/c1-portadas): six screen and brand pairs, in es and en, at 2x.
+// The case 1 covers (pieces/c1-portadas): seven screen and brand pairs, in es and en, at 2x.
 //   npm run covers   →   exports/portadas/<lang>/<Screen>-<brand>.png (1600 × 1600)
 // The pairs are the piece's `covers`, so the URLs and the files never drift apart.
 import { mkdirSync } from 'node:fs'

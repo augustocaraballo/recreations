@@ -4,6 +4,39 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-01 · Assets de las portadas para Figma (Augusto)
+Spec: `docs/portadas-assets.md` (v2, movida desde la carpeta CV). Rutas propias
+`/portadas`, `/portadas/<id>?rec=1&state=<estado>` y `/sitio-cardinal`, fuera de
+`src/pieces/` (código en `src/portadas/`). Sin cambios en las piezas exportadas: las 28
+capturas de `shot` y las 12 de `covers` son idénticas byte a byte antes y después
+(`c1-modal-instanciar` (es) salió distinta una vez y en tres repeticiones fue idéntica).
+- **Idioma:** todo lo de bancos va solo en español, también con `?lang=en`; los datos,
+  siempre en inglés. `lang=en` solo existe en `c1-selector-cerrado` y `-abierto`. Por eso
+  hay un archivo de textos solo en español, `src/i18n/portadas-es.ts`: excepción a "toda
+  cadena en es y en". La guía enlaza `/c1-portadas` solo en español.
+- **Variables de la portada c2:** 8 filas con los nombres de `figma-archivo-design-system.md`.
+  El radio del botón es `button/borderRadius`, no `shape/buttonRadius`. El valor flotante
+  del radio es "4px".
+- **ScreenRegister + Cardinal** se suma a `covers.ts`: `npm run covers` exporta 14 PNG.
+- **Dependencia:** `@fontsource/m-plus-1-code` (latin y latin-ext, 400) para los valores y
+  el snippet, aprobada.
+- **Selector de modo dibujado estático** (no el `Select` de Radix): el plugin captura un
+  estado a la vez y un select abierto de verdad bloquea la página. Mismas clases.
+- **c3-tabla con anchos de columna fijos**, medidos en la pieza (784,75 px): si no, vaciar
+  la fila de a41f-90c2 movía las columnas entre estados.
+- 🟡 **Textos del sitio de Cardinal:** las bajadas de los productos destacados, los enlaces
+  de cada columna del pie, "Síganos" y "© 2026 Banco Cardinal".
+- 🟡 **Diseño del sitio:** barra de segmentos y pie en brand 9, banner en brand 1 con la foto
+  a la derecha (60 %), accesos rápidos en tarjetas con el ícono sobre brand 1 y productos
+  destacados sobre brand 0. Íconos: Bank, HandCoins, CreditCard, Car, Receipt y MapPin.
+  Redes con los logos de Phosphor, sin enlace.
+- 🟡 **c2-encargo:** 560 px, radio 20, borde gray 3, Hanken Grotesk 16 y un caret (`#caret`)
+  en los dos estados; enviar es un círculo de 32 con `ArrowUp`.
+- 🟡 **c3-snippet:** 15/24, relleno 20 × 24, radio 12. Los valores flotantes, 15/24 con una
+  muestra de color de 16 px y radio 3. Cursor de 17 × 24.
+- 🟡 **Marco del navegador:** barra de 44 px en gray 2, tres puntos gray 4 y la barra de
+  dirección blanca de 560 px.
+
 ## 2026-10-31 · Portadas del caso 1: modo Default y vista de portada (Augusto)
 Pieza `c1-portadas` (no se publica en el sitio como pieza: son portadas). Sin cambios en
 ninguna pieza exportada: 13 de 14 capturas idénticas byte a byte antes y después;

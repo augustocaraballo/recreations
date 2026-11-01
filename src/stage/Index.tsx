@@ -9,6 +9,9 @@ export function Index({ missing }: IndexProps) {
   return (
     <main className="mx-auto flex max-w-[800px] flex-col gap-6 p-8">
       <h1 className="text-heading-lg text-gray-9">{t.stage.title}</h1>
+      <a className="text-body text-royal-5 hover:text-royal-6" href="/portadas">
+        {t.stage.covers}
+      </a>
       {missing && (
         <p className="text-body text-red-7">
           {t.stage.notFound}: {missing}

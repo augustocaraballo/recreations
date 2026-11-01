@@ -6,6 +6,7 @@ export const es = {
     title: 'Recreaciones',
     index: 'Índice',
     notFound: 'No existe la pieza',
+    covers: 'Portadas: guía de captura',
   },
   account: {
     initials: 'AC',

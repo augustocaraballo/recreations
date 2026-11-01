@@ -5,6 +5,7 @@ export const en: Dict = {
     title: 'Recreations',
     index: 'Index',
     notFound: 'Piece not found',
+    covers: 'Covers: capture guide',
   },
   account: {
     initials: 'AC',

@@ -7,6 +7,9 @@
   /* The site's own font, for text set straight on the field (a comparison sheet's names). */
   --font-site: 'Hanken Grotesk', sans-serif;
 
+  /* Code and raw values on the covers (docs/portadas-assets.md). */
+  --font-code: 'M PLUS 1 Code', monospace;
+
   /* Type scale: only our roles, no Tailwind defaults. */
   --text-*: initial;
   --text-heading-lg: 18px;

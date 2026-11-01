@@ -44,6 +44,7 @@ desarrolla nada que no se vea o no se use en una pieza.
 | @fontsource/manrope | Manrope 400, 600 y 700 de la app de Banco Norte (caso 1), en local |
 | @fontsource/source-serif-4, @fontsource/ibm-plex-sans | Source Serif 4 600 (títulos) e IBM Plex Sans 400 y 600 de la app de Banco Cardinal (caso 1), en local |
 | @fontsource/hanken-grotesk | Hanken Grotesk 400 y 600, la fuente del sitio, en local: los nombres de las láminas de comparación sobre el campo |
+| @fontsource/m-plus-1-code | M PLUS 1 Code 400, en local: los valores en bruto y el snippet de las portadas |
 | @phosphor-icons/react | Íconos (Regular) |
 | @dnd-kit/core, @dnd-kit/sortable | Reordenar arrastrando |
 | playwright (dev) | Capturas para revisar y exportar PNG |
@@ -87,7 +88,7 @@ exports/            salida, fuera de git
 | --- | --- | --- |
 | `npm run shot <id>` | Captura rápida es + en a 1x para que Claude revise | `exports/_review/` |
 | `npm run capture -- <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
-| `npm run covers` | Las 12 portadas del caso 1 (`c1-portadas`), es y en, a 2x (1600 × 1600) | `exports/portadas/<lang>/<Screen>-<marca>.png` |
+| `npm run covers` | Las 14 portadas del caso 1 (`c1-portadas`), es y en, a 2x (1600 × 1600) | `exports/portadas/<lang>/<Screen>-<marca>.png` |
 | `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
 | `node scripts/calibrate.ts <video>` | Mide los colores de referencia e imprime la curva de color (ver abajo) | consola |
 
