@@ -48,6 +48,42 @@ piezas que las reusan.
 
 Las specs se escriben una a una: del caso 1 existen `pieces/base-app-banco.md`, `pieces/c1-flujo-en-fleet-ui.md`, `pieces/c1-otp-como-nodo.md`, `pieces/c1-modal-instanciar.md` y `pieces/c1-instanciar-y-cambiar-banco.md`.
 
+## Pendiente · Video de las portadas (`npm run encode-cover`)
+⏳ Se construye cuando existan los exports de Figma Motion (2560 × 1440). Plan aprobado por
+Augusto (2 nov 2026); no hay código todavía.
+
+**Por qué un comando aparte.** `encode.sh` está fijo a 1600 px de ancho (el alto sale del
+`frame` de una pieza de `src/pieces/`), recorta buscando el campo azul y aplica la curva de
+color de las grabaciones de macOS. Un export de Figma no tiene ese campo ni necesita esa
+curva. Además, su `--speed` supone el quieto sin cuadros del final de una grabación de
+macOS. Un script propio, `scripts/encode-cover.sh`, evita que los videos ya codificados
+cambien por accidente.
+
+**Comando:** `npm run encode-cover -- <video> <nombre> [--speed f] [--interp] [--poster-at s]`
+
+1. **Entrada:** los originales de Figma van en `exports/portadas/figma/` (fuera de git,
+   porque `exports/` ya está en `.gitignore`). `ffprobe` comprueba que midan 2560 × 1440.
+   Sin recorte, sin curva y sin escalar.
+2. **Velocidad:** acepta de 0,5 a 1,4.
+   - Por defecto repite cuadros: estira los tiempos y `fps=30` repite los que faltan.
+   - Con `--interp`, `minterpolate` con compensación de movimiento a 30 fps.
+   - **Primera prueba, a 0,85:** `<nombre>-repetir.mp4` y `<nombre>-interpolar.mp4` para
+     que Augusto los compare a ojo. Si el export viene a 60 fps, la diferencia será
+     mínima, y se le avisa.
+3. **Salida:** H.264, 30 fps, sin audio, `yuv420p`, `-movflags +faststart`, etiquetado
+   como sRGB, como los videos actuales.
+4. **Presupuesto de mi-portafolio** (≤ 150 KB/s y ≤ 6 MB): parte de CRF 20 y, si se pasa,
+   sube de 2 en 2 hasta que entre. Se informa el CRF final y los KB/s.
+5. **Póster:** PNG de 2560 × 1440 sin etiquetas de color. Por defecto, el cuadro 1; con
+   `--poster-at <s>`, el cuadro de ese segundo. En `c2-portada` el cuadro 1 es el fondo
+   vacío, así que ahí el póster va cerca de los 5,5 s. El **color dominante** (en hex)
+   sale del histograma del póster elegido.
+6. **Salida en** `exports/portadas/video/<nombre>.mp4` y `<nombre>-poster.png`. Nombres:
+   `c1-portada`, `c2-portada` y `c3-portada`.
+7. Al terminar: documentar el comando en `ARCHITECTURE.md` y commit `feat:`.
+
+Falta de Augusto: la ruta y el nombre de cada export.
+
 ## Preguntas abiertas
 - Versión para celular de las recreaciones: se decide después de ver las piezas en el
   sitio.
