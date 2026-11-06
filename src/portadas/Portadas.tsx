@@ -106,7 +106,7 @@ export function Guide() {
         <p className="text-body text-gray-7">{guide.intro}</p>
       </div>
 
-      {(['c1', 'c2', 'c3'] as const).map((cover) => (
+      {(['c1', 'c2', 'c3', 'figma'] as const).map((cover) => (
         <section key={cover} className="flex flex-col gap-2">
           <h2 className="text-heading-md text-gray-9">{guide.covers[cover]}</h2>
           <ul className="flex flex-col divide-y divide-gray-3 border-y border-gray-3">

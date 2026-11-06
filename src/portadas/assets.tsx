@@ -1,15 +1,18 @@
 import type { ReactNode } from 'react'
+import { Frame } from '@/stage/Frame'
+import { pieces } from '@/stage/pieces'
 import { Cursor, ModeSelect, modes, type Mode } from './c1'
 import { RequestsTable, Snippet } from './c3'
 import { CardinalSite, siteWidth } from './CardinalSite'
 import { c2Values, snippet } from './data'
 import { Brief, FloatingValue } from './values'
 
-export type Cover = 'c1' | 'c2' | 'c3'
+// 'figma': a finished piece served alone for the HTML-to-Figma plugin, not part of a cover.
+export type Cover = 'c1' | 'c2' | 'c3' | 'figma'
 
 // One asset of the covers (docs/portadas-assets.md): its URL is /portadas/<id>, and each
 // state is ?state=<key> (the first is the default). `bilingual`: only the mode selector
-// has a ?lang=en version; everything else is Spanish in both languages.
+// and the Figma pieces have a ?lang=en version; everything else is Spanish in both languages.
 export type Asset = {
   id: string
   cover: Cover
@@ -36,6 +39,23 @@ function Browser() {
       </div>
     </div>
   )
+}
+
+// A finished piece as an asset: its frame (field included, as its own element) and its
+// content, exactly as the export renders them, without the Stage around it.
+function pieceAsset(id: string): Asset {
+  const piece = pieces.find((p) => p.id === id)!
+  const Content = piece.default
+  return {
+    id,
+    cover: 'figma',
+    bilingual: true,
+    render: () => (
+      <Frame height={piece.frame.height} width={piece.frame.width} variant={piece.frame.variant}>
+        <Content />
+      </Frame>
+    ),
+  }
 }
 
 export const assets: Asset[] = [
@@ -87,4 +107,5 @@ export const assets: Asset[] = [
     states: ['vacia', 'llena'],
     render: (state) => <RequestsTable filled={state === 'llena'} />,
   },
+  pieceAsset('c1-dos-versiones-plantilla'),
 ]

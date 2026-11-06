@@ -12,6 +12,7 @@ export const portadasEs = {
       c1: 'c1-portada',
       c2: 'c2-portada',
       c3: 'c3-portada',
+      figma: 'Piezas para Figma',
     },
     screens: 'Pantallas (c1-portadas)',
     formPreview: 'Vista previa del formulario (c1-portadas)',
