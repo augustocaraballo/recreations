@@ -4,6 +4,40 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-07 · c1-instanciar-y-cambiar-banco, re-corte, `--speed 1.25` e inicio de 0,75 s (Augusto)
+*Porqué: el video se sentía lento frente al resto del caso (todo el caso 1 va a 1,25×), y
+las grabaciones originales (.mov) ya no estaban, así que no se pudo pasar por `encode.sh`.*
+- **Se re-cortaron los MP4 ya codificados**, no las grabaciones: ffmpeg directo, sin
+  recorte de campo ni curva de color (ya venían aplicados). 1600 × 1040, 30 fps, yuv420p,
+  sin audio, faststart, las mismas etiquetas sRGB y **CRF 16 sin tope de bitrate**, para
+  compensar la segunda compresión. Los anteriores quedan en `exports/_backup-2026-11-07/`.
+- **Tiempos, sobre el MP4 anterior:** se toma la toma desde la primera acción hasta que
+  termina el cambio a Cardinal (es 0,20–8,90 s; en 1,45–10,50 s), se acelera 1,25× y se
+  rodea de 0,75 s quietos al inicio y 3 s al final, sin acelerar.
+- **Inicio de 0,75 s, no 1,5 s** (Augusto, 7 nov): *el quieto del inicio se sentía
+  largo.* Excepción al ritmo por defecto solo para esta pieza. Se recodificó desde el MP4
+  del 30 oct (el respaldo), con todo igual salvo el inicio: así sigue siendo una sola
+  recompresión. Recortar sin recodificar no era posible: el MP4 de 1,5 s no tiene un
+  cuadro clave en 0,75 s. El póster es el mismo cuadro, pero no idéntico byte a byte (ruido
+  de x264: PSNR de 60 dB en es y 53 dB en en).
+- **Corte del select abierto:** se quita parte del tramo en que el cursor queda quieto
+  sobre Banco Cardinal (es 7,40–8,20 s; en 9,30–9,73 s). En el MP4 nuevo se ve 0,60 s
+  quieto (es) y 0,63 s (en). El select sigue abierto más tiempo mientras el cursor baja
+  hasta Cardinal: ese tramo no se corta, porque el cursor saltaría.
+- **No se cortó la pausa de Variables:** el tramo de 1,5–3,8 s (es) no es una sola pausa.
+  Incluye el clic en el ícono de abrir y un recorrido del cursor hasta Variables, y sus
+  quietos duran 0,63 y 0,83 s (ya menos de 1 s). `freezedetect` no ve el cursor, que es
+  chico: los tramos se miden con la diferencia entre cuadros (`tblend` + `signalstats`
+  YMAX).
+- **Resultado:** es 10,1 s, 444 KB (44 KB/s); en 10,6 s, 552 KB (51 KB/s). Dentro del
+  presupuesto. PSNR del último cuadro nuevo contra el anterior: 45 dB. El texto más chico
+  (hex de Por defecto y miniaturas de la galería), comparado lado a lado, no muestra
+  pérdida visible.
+- **Verificado en Chrome 157** (Playwright, `channel: 'chrome'`): campo #2A5264 en el
+  video y #2A5164 en el póster, hoja #FFFFFF y sky 6 #177CB7 en el botón Guardar/Save, en
+  es y en. Pósters de 1600 × 1040, sin etiquetas de color (solo IHDR, pHYs, IDAT, IEND),
+  con Cardinal aplicado.
+
 ## 2026-11-01 · Assets de las portadas para Figma (Augusto)
 Spec: `docs/portadas-assets.md` (v2, movida desde la carpeta CV). Rutas propias
 `/portadas`, `/portadas/<id>?rec=1&state=<estado>` y `/sitio-cardinal`, fuera de
