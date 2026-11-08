@@ -622,6 +622,97 @@ Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/e
 
 ---
 
+## 8. Rutas de captura `/figma/<Screen>` (8 nov)
+
+`/figma/<Screen>?device=desktop|tablet|mobile&rec=1`, para `ScreenRegister`,
+`ScreenOtp` y `ScreenEvaluation`. Están enlazadas en `/portadas`, en "Design system
+(Figma)".
+- **Página:** solo la pantalla, sobre #EDEDED, dentro de `#asset` con
+  `data-mode="default"`.
+- **Código:** `src/figma/` (`Screens.tsx`, `screens.css`, `text.ts`, `routes.ts`). Se
+  carga aparte (`lazy`): su CSS y `tokens.css` quedan en un chunk propio y el bundle de
+  las piezas aprobadas no los incluye. Tailwind no escanea `src/figma`.
+
+**Reglas que cumple** (las de la prueba del plugin):
+- **Nombres:** cada elemento lleva su nombre de capa como `aria-label`. Las únicas
+  excepciones son los tramos de texto en línea (el enlace del checkbox y la cuenta
+  regresiva) y el interior de los SVG.
+- **Valores:** cada valor de marca es un `var(--…)` de `tokens.css`. Los literales son
+  solo de layout: anchos, altos, gaps y paddings que no son de marca.
+- **Layout:** solo flex. No hay grid, ni `position: absolute`, ni wrappers sin nombre.
+- **Mismo árbol en los tres dispositivos:** solo cambian los bloques `[data-device]` de
+  `screens.css`.
+- **Textos:** salen de `tokens/figma/data-default.tokens.json`, así que son idénticos a
+  las variables.
+
+**Árbol.** 🟡 = nombre propuesto, que no viene de la spec.
+```
+Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
+  Main
+    Stepper › Label 🟡, Track 🟡 › Segment 🟡 ×4
+    Body 🟡              (Augusto: centra el Content en desktop)
+      Content
+        [Otp] Icon › Circle 🟡, DeviceMobile 🟡
+        Header › Title, Description
+        [Register] FormRegister
+          BusinessRut | ApplicantName | ApplicantRut | Email › Input › Label 🟡
+          Phone › Input › Prefix 🟡, Label 🟡
+          Consent › Checkbox › Box 🟡, Text 🟡
+          ButtonContinue
+        [Otp] FormOtp
+          OtpCode › OtpDigit ×6
+          Resend
+          Actions 🟡 › ButtonChangeNumber, ButtonContinue
+        [Evaluation] BusinessVerified › CheckCircle 🟡, Text 🟡 › Title, Detail 🟡
+        [Evaluation] FormEvaluation
+          SiiPassword › Input › Label 🟡, ShowPassword 🟡 › Eye 🟡
+          AuthorizeSii | AcceptTerms › Checkbox › Box 🟡, Text 🟡
+          ButtonContinue
+```
+
+**Dispositivos** (Augusto, 8 nov):
+
+| | Desktop | Tablet | Mobile |
+| --- | --- | --- | --- |
+| Ancho · alto | 800 × 800 (la vista de portada, sin `SidebarBrand`) | 768 × contenido | 390 × contenido |
+| Padding del `Main` | 40 · 120 | 40 · 120 | 24 · 24 |
+| `Body` | `flex: 1`, centra el `Content` | crece con el contenido | igual que tablet |
+| Gap `Stepper` → `Body` | 0 (lo da el centrado) | 40 🟡 | 40 🟡 |
+| Dígito OTP · gap | 56 × 64 · 12 | 56 × 64 · 12 | 44 × 56 · 8 |
+
+**Decisiones de construcción** 🟡:
+- **Espacios entre bloques:** cada auto layout tiene un solo gap. Donde la pantalla
+  aprobada deja otro espacio, el contenedor semántico absorbe la diferencia como padding:
+  - `Consent`: 8 arriba y 16 abajo;
+  - `SiiPassword`: 16 abajo;
+  - `AcceptTerms`: 24 abajo;
+  - `Header` de Evaluation: 8 abajo;
+  - `FormOtp` y `Actions`: 8 arriba.
+- **Ícono de Otp:** el `Circle` y `DeviceMobile` son hermanos. Se superponen con
+  `margin-left: -60px` en el ícono, porque sin absolute ni grid no hay otra forma. ❓ Falta
+  ver cómo lo trae el plugin: lo esperable es un gap negativo.
+- **Botón secundario:** su `paddingY` es `calc(var(--button-paddingY) - 1px)`, para que el
+  borde no lo haga 2 px más alto que el primario. ❓ No sé si el plugin vincula una
+  variable dentro de `calc`. En Figma, el valor correcto es `button/paddingY` con el trazo
+  por dentro.
+- **`ShowPassword`:** su `aria-label` es el nombre de capa. "Mostrar clave" queda como
+  `title`, porque no es un texto visible.
+- **Label del input:** el campo está vacío, así que el label es un hijo flex en reposo
+  dentro del campo. No hay `<input>`.
+
+**Verificación en Chrome** (Playwright, `channel: 'chrome'`):
+- **Desktop contra la portada aprobada** (Default), píxel a píxel. Solo cambian:
+  - el gris del checkbox (`grey/100`);
+  - el ícono de Otp (`primary/main`);
+  - el antialias de la "g" del stepper, que en la aprobada se dibuja en dos trozos de
+    texto.
+- **Tablet y mobile:** revisados a ojo. En mobile, la descripción de Otp corta el
+  teléfono entre "+56" y "9 •••• 4821".
+- **Árbol:** las 9 rutas tienen el mismo árbol, sin elementos sin nombre y sin absolute
+  ni grid.
+
+---
+
 ## Preguntas abiertas ❓
 1. ✅ Resuelto (8 nov): la caja del checkbox va a `grey/100`; el ícono de Otp y su
    círculo, a `primary/main` (§2.2).
@@ -629,5 +720,6 @@ Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/e
    `stepper/borderRadius`.
 3. `Consent` en dos variables (`text` y `link`)?
 4. La pestaña grabada muestra `palette/background/default` y `shape/buttonRadius`.
-5. Tablet y Mobile: anchos y layout.
-6. Rutas y capas 🟡 de Otp y Evaluation.
+5. ✅ Resuelto (8 nov): Tablet 768 y Mobile 390, sin `SidebarBrand` (§8).
+6. Rutas y capas 🟡 de Otp y Evaluation, y los nombres 🟡 nuevos de §8.
+7. Cómo trae el plugin el margen negativo del ícono de Otp y el `calc` del botón secundario (§8).

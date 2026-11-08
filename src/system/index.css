@@ -5,9 +5,10 @@
 @import '../bank/bank.css';
 
 /* The Figma tokens are data, not markup: their words would become Tailwind classes. The
-   typography name in them and in the Figma doc would add an unused utility. */
+   typography name in them and in the Figma doc would add an unused utility. src/figma has
+   its own CSS, in its own chunk, and uses no Tailwind. */
 @source not '../../tokens/figma';
-@source not '../figma/tokens.css';
+@source not '../figma';
 @source not inline('overline');
 
 @layer base {

@@ -1,6 +1,7 @@
 import { banks } from '@/data/app-banco'
 import { t } from '@/i18n'
 import { portadasEs } from '@/i18n/portadas-es'
+import { devices, figmaScreens, figmaUrl } from '@/figma/routes'
 import { covers } from '@/pieces/c1-portadas/covers'
 import { Table, TableCell, TableHead } from '@/system/Table'
 import { assets, type Asset, type Cover } from './assets'
@@ -133,6 +134,16 @@ export function Guide() {
           {cover === 'c2' && <VariablesTable />}
         </section>
       ))}
+
+      {/* The capture routes of the "Multibrand Design System" file, in Default mode. */}
+      <section className="flex flex-col gap-2">
+        <h2 className="text-heading-md text-gray-9">{guide.designSystem}</h2>
+        <ul className="flex flex-col divide-y divide-gray-3 border-y border-gray-3">
+          {figmaScreens.map((screen) => (
+            <LinkRow key={screen} name={screen} urls={devices.map((device) => ({ key: device, label: device, href: figmaUrl(screen, device) }))} />
+          ))}
+        </ul>
+      </section>
     </main>
   )
 }

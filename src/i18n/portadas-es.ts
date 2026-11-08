@@ -14,6 +14,7 @@ export const portadasEs = {
       c3: 'c3-portada',
       figma: 'Piezas para Figma',
     },
+    designSystem: 'Design system (Figma)',
     screens: 'Pantallas (c1-portadas)',
     formPreview: 'Vista previa del formulario (c1-portadas)',
     site: 'Sitio completo',

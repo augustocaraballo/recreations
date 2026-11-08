@@ -4,6 +4,17 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-08 · Rutas `/figma/<Screen>` para el archivo de Figma (Augusto)
+*Porqué: capturar con el plugin las 3 pantallas, en 3 dispositivos, con las capas
+nombradas y las variables vinculadas.* Detalle en `figma-archivo-design-system.md` §8.
+- **Sin `SidebarBrand`:** desktop es la vista de portada de 800 × 800.
+- **Tablet y mobile:** 768 y 390, con el alto según el contenido. Mobile lleva padding 24 y
+  dígitos OTP de 44 × 56 con gap 8.
+- **Nodo `Body`** entre `Stepper` y `Content`, en los tres dispositivos. En desktop
+  centra el `Content` con `flex: 1`; `margin: auto` no sirve porque Figma no lo entiende.
+- **Las piezas aprobadas no cambian:** las rutas cargan en un chunk aparte. Las 54 capturas
+  de piezas y portadas se ven igual que antes.
+
 ## 2026-11-08 · Tokens DTCG de `styles` (121) y `data` (34) para Figma (Augusto)
 *Porqué: los JSON son el contrato entre recreaciones y "Multibrand Design System". Figma
 los importa y el código saca de ellos sus variables CSS.* Detalle en
