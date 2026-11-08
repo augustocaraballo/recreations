@@ -1094,7 +1094,7 @@
       },
       "fontSize": {
         "$type": "number",
-        "$value": 18,
+        "$value": 22,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -1118,7 +1118,7 @@
       },
       "lineHeight": {
         "$type": "number",
-        "$value": 26,
+        "$value": 30,
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -1157,7 +1157,7 @@
       },
       "fontSize": {
         "$type": "number",
-        "$value": 16,
+        "$value": 20,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -1169,7 +1169,7 @@
       },
       "fontWeight": {
         "$type": "number",
-        "$value": 600,
+        "$value": 700,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -1181,7 +1181,7 @@
       },
       "lineHeight": {
         "$type": "number",
-        "$value": 24,
+        "$value": 28,
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -1220,7 +1220,7 @@
       },
       "fontSize": {
         "$type": "number",
-        "$value": 14,
+        "$value": 18,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -1232,7 +1232,7 @@
       },
       "fontWeight": {
         "$type": "number",
-        "$value": 600,
+        "$value": 700,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -1244,7 +1244,7 @@
       },
       "lineHeight": {
         "$type": "number",
-        "$value": 20,
+        "$value": 26,
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -1283,7 +1283,7 @@
       },
       "fontSize": {
         "$type": "number",
-        "$value": 14,
+        "$value": 16,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -1295,7 +1295,7 @@
       },
       "fontWeight": {
         "$type": "number",
-        "$value": 600,
+        "$value": 700,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -1307,7 +1307,7 @@
       },
       "lineHeight": {
         "$type": "number",
-        "$value": 20,
+        "$value": 24,
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -1358,7 +1358,7 @@
       },
       "fontWeight": {
         "$type": "number",
-        "$value": 600,
+        "$value": 700,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -1421,7 +1421,7 @@
       },
       "fontWeight": {
         "$type": "number",
-        "$value": 600,
+        "$value": 500,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_WEIGHT"
@@ -1724,7 +1724,7 @@
       },
       "fontSize": {
         "$type": "number",
-        "$value": 14,
+        "$value": 12,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -1748,7 +1748,7 @@
       },
       "lineHeight": {
         "$type": "number",
-        "$value": 20,
+        "$value": 16,
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -1787,7 +1787,7 @@
       },
       "fontSize": {
         "$type": "number",
-        "$value": 14,
+        "$value": 12,
         "$extensions": {
           "com.figma.scopes": [
             "FONT_SIZE"
@@ -1811,7 +1811,7 @@
       },
       "lineHeight": {
         "$type": "number",
-        "$value": 20,
+        "$value": 16,
         "$extensions": {
           "com.figma.scopes": [
             "LINE_HEIGHT"
@@ -1823,7 +1823,7 @@
       },
       "letterSpacing": {
         "$type": "number",
-        "$value": 0,
+        "$value": 1,
         "$extensions": {
           "com.figma.scopes": [
             "LETTER_SPACING"

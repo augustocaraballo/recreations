@@ -21,6 +21,15 @@ los importa y el código saca de ellos sus variables CSS.* Detalle en
   - el stepper, en `palette/primary/light`;
   - la caja del checkbox, en `palette/grey/100` (gray 2 en Default);
   - textos y bordes, con los grises de hoy.
+- **Tipografía sin uso en las pantallas**, para quitar empates (detalle en el doc, §2):
+  - `h2` a `h6` van de 22/30 a 14/20, con la familia y el peso del título de cada banco;
+  - `subtitle1`: 16/24, peso 500;
+  - `caption`: 12/16, peso 400;
+  - `overline`: 12/16, peso 600 y `letterSpacing` 1.
+- **Ícono de Otp en las rutas `/figma`:**
+  - el ícono va en `primary/main`;
+  - el círculo también va en `primary/main`, con la capa al 12 % de opacidad (no un color
+    con alfa). No hay variables nuevas.
 - **`npm run tokens:css`** genera `src/figma/tokens.css`, en bloques `[data-mode]`. Solo
   lo usan las rutas `/figma`: las piezas aprobadas no se tocan.
 

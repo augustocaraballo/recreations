@@ -126,6 +126,18 @@ Escritos a mano: ninguna variable apunta a otra. Reemplazan los de 32 llaves del
 - **Textos y bordes:** siguen con los grises de Fleet de hoy, iguales en los tres modos.
 - **Lo que las pantallas no usan:** sale de los primitivos del repo y va marcado 🟡.
 
+**Tipografía sin uso en las pantallas** (Augusto, 8 nov, todas 🟡). No cambian las que
+usan las pantallas: `h1`, `body1`, `body2`, `subtitle2` y `button`.
+- **`h2` a `h6`:** 22/30, 20/28, 18/26, 16/24 y 14/20, con la familia y el peso del
+  título de cada banco: Poppins 600, Manrope 700 y Source Serif 4 600.
+- **`subtitle1`:** 16/24, familia de texto, peso 500. **El peso 500 no está cargado** en
+  ninguna de las tres familias de texto (`main.tsx` carga Poppins 400/600, Manrope
+  400/600/700 e IBM Plex Sans 400/600). Para usarlo en una ruta `/figma` hay que agregar
+  `@fontsource/*/500.css`.
+- **`caption`:** 12/16, familia de texto, peso 400.
+- **`overline`:** 12/16, familia de texto, peso 600, `letterSpacing` 1.
+- **`letterSpacing`:** 0 en todas las demás.
+
 **Mi lectura** de las dos variables nuevas de radio:
 - `checkbox/borderRadius` es el **cuadrito** del checkbox (`radius-mark`, 4 · 4 · 2). La
   caja que lo contiene ya usa `shape/borderRadius`.
@@ -183,33 +195,33 @@ Escritos a mano: ninguna variable apunta a otra. Reemplazan los de 32 llaves del
 | `typography/h1/lineHeight` | number | 32 | 32 | 36 |  |
 | `typography/h1/letterSpacing` | number | 0 | 0 | 0 |  |
 | `typography/h2/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
-| `typography/h2/fontSize` | number | 18 | 18 | 18 | 🟡 |
+| `typography/h2/fontSize` | number | 22 | 22 | 22 | 🟡 |
 | `typography/h2/fontWeight` | number | 600 | 700 | 600 | 🟡 |
-| `typography/h2/lineHeight` | number | 26 | 26 | 26 | 🟡 |
+| `typography/h2/lineHeight` | number | 30 | 30 | 30 | 🟡 |
 | `typography/h2/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/h3/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
-| `typography/h3/fontSize` | number | 16 | 16 | 16 | 🟡 |
-| `typography/h3/fontWeight` | number | 600 | 600 | 600 | 🟡 |
-| `typography/h3/lineHeight` | number | 24 | 24 | 24 | 🟡 |
+| `typography/h3/fontSize` | number | 20 | 20 | 20 | 🟡 |
+| `typography/h3/fontWeight` | number | 600 | 700 | 600 | 🟡 |
+| `typography/h3/lineHeight` | number | 28 | 28 | 28 | 🟡 |
 | `typography/h3/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/h4/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
-| `typography/h4/fontSize` | number | 14 | 14 | 14 | 🟡 |
-| `typography/h4/fontWeight` | number | 600 | 600 | 600 | 🟡 |
-| `typography/h4/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/h4/fontSize` | number | 18 | 18 | 18 | 🟡 |
+| `typography/h4/fontWeight` | number | 600 | 700 | 600 | 🟡 |
+| `typography/h4/lineHeight` | number | 26 | 26 | 26 | 🟡 |
 | `typography/h4/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/h5/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
-| `typography/h5/fontSize` | number | 14 | 14 | 14 | 🟡 |
-| `typography/h5/fontWeight` | number | 600 | 600 | 600 | 🟡 |
-| `typography/h5/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/h5/fontSize` | number | 16 | 16 | 16 | 🟡 |
+| `typography/h5/fontWeight` | number | 600 | 700 | 600 | 🟡 |
+| `typography/h5/lineHeight` | number | 24 | 24 | 24 | 🟡 |
 | `typography/h5/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/h6/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
 | `typography/h6/fontSize` | number | 14 | 14 | 14 | 🟡 |
-| `typography/h6/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/h6/fontWeight` | number | 600 | 700 | 600 | 🟡 |
 | `typography/h6/lineHeight` | number | 20 | 20 | 20 | 🟡 |
 | `typography/h6/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/subtitle1/fontFamily` | string | Poppins | Manrope | IBM Plex Sans | 🟡 |
 | `typography/subtitle1/fontSize` | number | 16 | 16 | 16 | 🟡 |
-| `typography/subtitle1/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/subtitle1/fontWeight` | number | 500 | 500 | 500 | 🟡 |
 | `typography/subtitle1/lineHeight` | number | 24 | 24 | 24 | 🟡 |
 | `typography/subtitle1/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/subtitle2/fontFamily` | string | Poppins | Manrope | IBM Plex Sans |  |
@@ -233,15 +245,15 @@ Escritos a mano: ninguna variable apunta a otra. Reemplazan los de 32 llaves del
 | `typography/button/lineHeight` | number | 24 | 24 | 24 |  |
 | `typography/button/letterSpacing` | number | 0 | 0 | 0 |  |
 | `typography/caption/fontFamily` | string | Poppins | Manrope | IBM Plex Sans | 🟡 |
-| `typography/caption/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/caption/fontSize` | number | 12 | 12 | 12 | 🟡 |
 | `typography/caption/fontWeight` | number | 400 | 400 | 400 | 🟡 |
-| `typography/caption/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/caption/lineHeight` | number | 16 | 16 | 16 | 🟡 |
 | `typography/caption/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
 | `typography/overline/fontFamily` | string | Poppins | Manrope | IBM Plex Sans | 🟡 |
-| `typography/overline/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/overline/fontSize` | number | 12 | 12 | 12 | 🟡 |
 | `typography/overline/fontWeight` | number | 600 | 600 | 600 | 🟡 |
-| `typography/overline/lineHeight` | number | 20 | 20 | 20 | 🟡 |
-| `typography/overline/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/overline/lineHeight` | number | 16 | 16 | 16 | 🟡 |
+| `typography/overline/letterSpacing` | number | 1 | 1 | 1 | 🟡 |
 | `shape/borderRadius` | number | 8 | 12 | 4 |  |
 | `button/borderRadius` | number | 8 | 999 | 4 |  |
 | `button/paddingX` | number | 24 | 24 | 24 |  |
@@ -290,18 +302,32 @@ Solo en Cardinal:
 
 En tipografía:
 - **Familia:** en Default y Norte la del título es la misma que la del texto.
-- **14/20 600:** `h4` = `h5` = `h6` = `subtitle2` = `overline`.
-- **14/20 400:** `body2` = `caption`.
+- **Solo en Default:**
+  - `h5` = `button` (Poppins 16/24 600);
+  - `h6` = `subtitle2` (Poppins 14/20 600).
+  - En Norte no pasa, porque los títulos van en 700. En Cardinal tampoco, porque la
+    familia del título es otra.
 
-### 2.2 Sin variable
-- **Ícono de Otp:** el color (`subtle-text`) y el fondo de su círculo (`subtle-bg`). ❓
+### 2.2 Ícono de Otp en las rutas `/figma` (Augusto, 8 nov)
+Sin variables nuevas:
+- **Ícono `DeviceMobile`:** color `palette/primary/main`.
+- **Círculo:** fondo `palette/primary/main`, con la capa al **12 % de opacidad**. Es la
+  `opacity` del elemento (en Figma, la de la capa), no un color con alfa. Así el fondo
+  sigue vinculado a la variable.
+- **Diferencia con las pantallas aprobadas:** usan `subtle-bg` y `subtle-text`, que no
+  cambian.
+- **Al construir:** el círculo tiene que ser una capa hermana del ícono, debajo de él (por
+  ejemplo, posición absoluta dentro del frame `Icon`). Si el ícono fuera hijo del
+  círculo, la opacidad de la capa también lo aclararía.
+
+### 2.3 Sin variable
 - **Altos fijos:**
   - botón (48 · 48 · 40), expresado como `paddingY`;
   - input (48);
   - dígito OTP (56 × 64).
 - **Borde de la card:** va a `divider`.
 
-### 2.3 CSS generado
+### 2.4 CSS generado
 `npm run tokens:css` (`scripts/tokens-css.ts`) escribe `src/figma/tokens.css`:
 - **Bloques:** una variable CSS por variable de Figma, en tres bloques
   `[data-mode="default"]`, `[data-mode="banco-norte"]` y `[data-mode="banco-cardinal"]`.
@@ -321,7 +347,7 @@ En tipografía:
   porque sus palabras se volvían clases. Bloquea también la clase `overline`, que salía de
   este doc.
 
-### 2.4 Lo que cambia frente al 31 oct
+### 2.5 Lo que cambia frente al 31 oct
 - **Variables que desaparecen:** `shape/buttonRadius`, `palette/background/default`,
   `button/backgroundColor`, `input/labelColor`, `card/padding`, etc.
 - **El video publicado:** la pestaña Variables grabada en `c1-instanciar-y-cambiar-banco`
@@ -597,10 +623,10 @@ Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/e
 ---
 
 ## Preguntas abiertas ❓
-1. Círculo del ícono de Otp (`subtle-bg`): sigue sin variable. La caja del checkbox ya
-   está resuelta: va a `grey/100`.
-2. El color del ícono de Otp no cabe en las 121. `radius-mark` ya está resuelto: va a
-   `checkbox/borderRadius` y `stepper/borderRadius`.
+1. ✅ Resuelto (8 nov): la caja del checkbox va a `grey/100`; el ícono de Otp y su
+   círculo, a `primary/main` (§2.2).
+2. ✅ Resuelto (8 nov): `radius-mark` va a `checkbox/borderRadius` y
+   `stepper/borderRadius`.
 3. `Consent` en dos variables (`text` y `link`)?
 4. La pestaña grabada muestra `palette/background/default` y `shape/buttonRadius`.
 5. Tablet y Mobile: anchos y layout.
