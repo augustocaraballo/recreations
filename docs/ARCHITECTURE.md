@@ -72,6 +72,7 @@ src/
 scripts/
   capture.ts        PNG con Playwright
   encode.sh         MP4 y póster con ffmpeg
+  encode-cover.sh   MP4, póster y still de las portadas de Figma
 exports/            salida, fuera de git
 ```
 
@@ -90,6 +91,7 @@ exports/            salida, fuera de git
 | `npm run capture -- <id> [--lang en]` | PNG final del frame, `deviceScaleFactor: 1600/1040` (1600 px de ancho), sin metadatos | `exports/<lang>/<id>.png` |
 | `npm run covers` | Las 14 portadas del caso 1 (`c1-portadas`), es y en, a 2x (1600 × 1600) | `exports/portadas/<lang>/<Screen>-<marca>.png` |
 | `npm run encode -- <grabación.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]` | Recorta al frame, corrige el color, escala a 1600, MP4 y póster | `exports/<lang>/<id>.mp4` y `<id>-poster.png` |
+| `npm run encode-cover -- <video> <nombre> [--poster-at <s>] [--still-at <s>]` | Portada de Figma (3040 × 1440, 30 fps): sin recorte ni curva, escala a 2560 × 1212, CRF 20 → 28 hasta entrar en el presupuesto | `exports/portadas/video/<nombre>.mp4`, `-poster.png` y `-still.png` |
 | `node scripts/calibrate.ts <video>` | Mide los colores de referencia e imprime la curva de color (ver abajo) | consola |
 
 Las opciones que empiezan con `--` van después de un `--` separador

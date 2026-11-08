@@ -10,7 +10,8 @@
     "shot": "node scripts/capture.ts --review",
     "capture": "node scripts/capture.ts",
     "covers": "node scripts/covers.ts",
-    "encode": "bash scripts/encode.sh"
+    "encode": "bash scripts/encode.sh",
+    "encode-cover": "bash scripts/encode-cover.sh"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

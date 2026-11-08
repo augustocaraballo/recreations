@@ -4,6 +4,44 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-08 · `npm run encode-cover`, los videos de las portadas (Augusto)
+*Porqué: los exports de Figma Motion no tienen el campo azul de las grabaciones ni
+necesitan la curva de macOS. Un script aparte deja intactos los videos que ya pasaron por
+`encode.sh`.*
+- **Ajustes al plan del 2 nov:** sin `--speed` ni `--interp`, porque los tiempos de Figma
+  ya están afinados. Se agrega `--still-at`. El póster es el cuadro 0 por defecto (también
+  en c2, que es el fondo ocre vacío, como dice el registro de mi-portafolio). No se
+  calcula el color dominante: los placeholders ya están en el registro.
+- **Cuatro videos, no seis** (Augusto, 8 nov): *c1 y c2 son un solo video para los dos
+  temas y no usan el color paper.* Su cuadro 0 se compara con el placeholder del registro
+  (`#2A5262` y `#B0632C`), no con el paper. `c3-portada-light.mp4` se renombró
+  `c3-portada.mp4`.
+- **Entrada:** `exports/portadas/figma/`, en `.gitignore` de forma explícita (`exports/`
+  ya lo cubría entero). Los cuatro miden 3040 × 1440 a 30 fps, sin audio y en sRGB. **Las
+  duraciones no son las esperadas:** c1 dura 7,23 s (se esperaban 7,6), c2 6,53 s (7,4) y
+  c3 5,30 s (5,4). Se codificaron tal cual.
+- **Salida:** 2560 × 1212 con `lanczos`, H.264 `-preset slow`, 30 fps, yuv420p, sin
+  audio, faststart, etiquetas sRGB como `encode.sh`. CRF desde 20, de 2 en 2 hasta entrar
+  en 150 KB/s (KB = 1000 B) y 6 MB, con tope en 28: si no entra, se queda en 28 y avisa.
+  Póster y still salen del MP4 codificado, como RGB sin etiquetas de color.
+- **Stills, del registro de mi-portafolio** (ajustados en la QA): c1 no tiene, porque su
+  póster es también su still. c2 en 6,03 s (cuadro 181), no en 6,55, y c3 en 4,0 s
+  (cuadro 120), en los dos temas.
+
+| Video | CRF | KB/s | MB | Cuadro 0 en Chrome (video / póster) | Esperado | 1.º vs último (PSNR) |
+| --- | --- | --- | --- | --- | --- | --- |
+| `c1-portada` | 20 | 107 | 0,77 | `#2A5262` / `#2A5262` | `#2A5262` | 44,6 dB |
+| `c2-portada` | 22 | 136 | 0,89 | `#B0632C` / `#B0632C` | `#B0632C` | 80,3 dB |
+| `c3-portada` | 22 | 143 | 0,76 | `#F3F4F1` / `#F3F3F1` | `#F4F4F1` | 89,0 dB |
+| `c3-portada-dark` | 22 | 138 | 0,73 | `#1A1816` / `#1A1716` | `#1A1816` | idénticos |
+
+- Medido en Chrome (Playwright, `channel: 'chrome'`), en las cuatro esquinas: el color es
+  el mismo en las cuatro y la diferencia es de 1 como máximo. Los MP4 y los pósters miden
+  2560 × 1212, y los pósters no traen cICP, gAMA, cHRM, sRGB ni iCCP.
+- **c1 no cierra perfecto:** en el original de Figma, el cursor del último cuadro queda
+  corrido unos píxeles respecto del primero. Al volver al inicio del bucle, el cursor
+  da un salto chico. Lo demás es idéntico.
+
 ## 2026-11-07 · c1-instanciar-y-cambiar-banco, re-corte, `--speed 1.25` e inicio de 0,75 s (Augusto)
 *Porqué: el video se sentía lento frente al resto del caso (todo el caso 1 va a 1,25×), y
 las grabaciones originales (.mov) ya no estaban, así que no se pudo pasar por `encode.sh`.*

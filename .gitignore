@@ -3,3 +3,6 @@ dist/
 exports/
 .DS_Store
 *.tsbuildinfo
+
+# Figma Motion originals of the covers (already under exports/, kept explicit)
+exports/portadas/figma/
