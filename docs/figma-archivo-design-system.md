@@ -680,6 +680,19 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
 | Gap `Stepper` → `Body` | 0 (lo da el centrado) | 40 🟡 | 40 🟡 |
 | Dígito OTP · gap | 56 × 64 · 12 | 56 × 64 · 12 | 44 × 56 · 8 |
 
+**Correcciones tras la primera captura** (Augusto, 8 nov):
+- **Propiedades largas, nunca abreviadas.** El fondo del botón llegó a Figma vinculado
+  por valor a `palette/info/light` (empate con `primary/main` en Default), no por nombre:
+  estaba escrito con la abreviada `background`. El color del "+56", escrito como
+  `color`, sí se vinculó por nombre. Ahora todo usa la propiedad larga:
+  `background-color`, `border-width`, `border-style`, `border-color` y
+  `padding-top`/`-right`/`-bottom`/`-left` del botón.
+- **`Content` con relleno propio.** En mobile el plugin omitió `Content` (salió
+  `Body > Header`). No era por falta de gap: ya tenía gap en los tres dispositivos. En
+  mobile mide exactamente lo mismo que `Body` (342 px), y en desktop y tablet el tope de
+  480 lo hace más angosto. Le di `background-color: var(--background)`, blanco sobre
+  blanco, para que sea un frame con estilo propio. ❓ Confirmar en la próxima captura.
+
 **Decisiones de construcción** 🟡:
 - **Espacios entre bloques:** cada auto layout tiene un solo gap. Donde la pantalla
   aprobada deja otro espacio, el contenedor semántico absorbe la diferencia como padding:

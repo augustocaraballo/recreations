@@ -4,6 +4,9 @@
    Literals are layout only: widths, heights, gaps and paddings that are not the brand's.
    The tree is the same on every device; only the [data-device] blocks change values. */
 
+/* Longhands only (background-color, border-color…): the plugin binds a variable by name
+   on them, while a shorthand like `background` falls back to binding by value. */
+
 /* The page around #asset is not captured. */
 .fd-page {
   display: flex;
@@ -12,7 +15,7 @@
   gap: 24px;
   min-height: 100vh;
   padding: 64px;
-  background: #ededed;
+  background-color: #ededed;
 }
 .fd-nav {
   display: flex;
@@ -32,7 +35,7 @@
 .fd-screen {
   display: flex;
   flex-direction: column;
-  background: var(--background);
+  background-color: var(--background);
 }
 .fd-main {
   display: flex;
@@ -44,12 +47,15 @@
   flex-direction: column;
   align-items: center;
 }
+/* On mobile Content is exactly as wide as Body, and the plugin dropped it (Body > Header):
+   a fill of its own, white on white, keeps it a real frame on every device. */
 .fd-content {
   display: flex;
   flex-direction: column;
   gap: 24px;
   width: 100%;
   max-width: 480px;
+  background-color: var(--background);
 }
 .fd-centered {
   align-items: center;
@@ -177,10 +183,10 @@
   flex: 1;
   height: 4px;
   border-radius: var(--stepper-borderRadius);
-  background: var(--divider);
+  background-color: var(--divider);
 }
 .fd-segment.fd-done {
-  background: var(--palette-primary-light);
+  background-color: var(--palette-primary-light);
 }
 
 .fd-header {
@@ -205,9 +211,11 @@
   gap: 8px;
   height: 48px;
   padding: 0 16px;
-  border: 1px solid var(--input-borderColor);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--input-borderColor);
   border-radius: var(--input-borderRadius);
-  background: var(--background);
+  background-color: var(--background);
 }
 /* The eye button is 32 wide and sits 8 from the border. */
 .fd-input-trailing {
@@ -242,16 +250,18 @@
   gap: 12px;
   padding: 16px;
   border-radius: var(--shape-borderRadius);
-  background: var(--palette-grey-100);
+  background-color: var(--palette-grey-100);
   text-align: left;
 }
 .fd-box {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
-  border: 1px solid var(--input-borderColor);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--input-borderColor);
   border-radius: var(--checkbox-borderRadius);
-  background: var(--background);
+  background-color: var(--background);
 }
 .fd-link {
   color: var(--palette-primary-main);
@@ -267,19 +277,25 @@
   justify-content: center;
   align-self: flex-start;
   min-width: 160px;
-  padding: var(--button-paddingY) var(--button-paddingX);
+  padding-top: var(--button-paddingY);
+  padding-right: var(--button-paddingX);
+  padding-bottom: var(--button-paddingY);
+  padding-left: var(--button-paddingX);
   border: 0;
   border-radius: var(--button-borderRadius);
   white-space: nowrap;
 }
 .fd-button-primary {
-  background: var(--palette-primary-main);
+  background-color: var(--palette-primary-main);
   color: var(--palette-primary-contrastText);
 }
 .fd-button-secondary {
-  padding: calc(var(--button-paddingY) - 1px) var(--button-paddingX);
-  border: 1px solid var(--button-borderColor);
-  background: var(--background);
+  padding-top: calc(var(--button-paddingY) - 1px);
+  padding-bottom: calc(var(--button-paddingY) - 1px);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--button-borderColor);
+  background-color: var(--background);
   color: var(--palette-text-primary);
 }
 .fd-centered > .fd-button,
@@ -299,7 +315,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: var(--palette-primary-main);
+  background-color: var(--palette-primary-main);
   opacity: 0.12;
 }
 .fd-glyph {
@@ -316,9 +332,11 @@
 .fd-digit {
   width: 56px;
   height: 64px;
-  border: 1px solid var(--input-borderColor);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--input-borderColor);
   border-radius: var(--input-borderRadius);
-  background: var(--background);
+  background-color: var(--background);
 }
 [data-device='mobile'] .fd-otp-code {
   gap: 8px;
@@ -338,9 +356,11 @@
   align-items: center;
   gap: 12px;
   padding: 16px;
-  border: 1px solid var(--divider);
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--divider);
   border-radius: var(--card-borderRadius);
-  background: var(--background);
+  background-color: var(--background);
 }
 .fd-check {
   flex-shrink: 0;
