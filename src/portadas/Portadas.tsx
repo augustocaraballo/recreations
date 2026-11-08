@@ -113,6 +113,12 @@ export function Guide() {
             {group(cover).map((asset) => (
               <Links key={asset.id} asset={asset} />
             ))}
+            {cover === 'figma' && (
+              <LinkRow
+                name={portadasEs.nameTest.title}
+                urls={[{ key: 'name-test', label: '/figma/prueba-nombres?rec=1', href: '/figma/prueba-nombres?rec=1' }]}
+              />
+            )}
             {cover === 'c1' && <LinkRow name={guide.screens} urls={screenUrls(covers.filter((c) => !(isRegister(c) && c.bank === 'cardinal')))} />}
             {cover === 'c2' && (
               <>

@@ -30,6 +30,11 @@ export const portadasEs = {
       llena: 'llena',
     },
   },
+  // /figma/prueba-nombres: which attribute the Figma plugin uses for a layer's name.
+  nameTest: {
+    title: 'Prueba de nombres',
+    boxes: ['1 · id', '2 · aria-label', '3 · title', '4 · role + aria-label', '5 · id + aria-label', '6 · sin nombre', '7 · variables'],
+  },
   brief: {
     written: 'Banco Cardinal, Chile',
     send: 'Enviar',
