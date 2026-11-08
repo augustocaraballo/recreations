@@ -79,8 +79,20 @@ function Field({ name, label, prefix, trailing, className }: { name: string; lab
 }
 
 // [Text, Link, TextEnd]: three text nodes in a wrapping flex row, one space apart, so they
-// come into Figma as three layers in a wrapping auto layout.
+// come into Figma as three layers in a wrapping auto layout. When the end is punctuation
+// (Consent, AcceptTerms), Link and TextEnd go together in Tail: Label › Text, Tail.
 function CheckboxField({ name, path, className }: { name: string; path: string; className?: string }) {
+  const end = text(`${path}/textEnd`)
+  const link = (
+    <p aria-label="Link" className="fd-t-body2 fd-link">
+      {text(`${path}/link`)}
+    </p>
+  )
+  const textEnd = (
+    <p aria-label="TextEnd" className="fd-t-body2 fd-c-primary">
+      {end}
+    </p>
+  )
   return (
     <div aria-label={name} className={cx('fd-field', className)}>
       <div aria-label="Checkbox" className="fd-checkbox">
@@ -89,12 +101,18 @@ function CheckboxField({ name, path, className }: { name: string; path: string; 
           <p aria-label="Text" className="fd-t-body2 fd-c-primary">
             {text(`${path}/text`)}
           </p>
-          <p aria-label="Link" className="fd-t-body2 fd-link">
-            {text(`${path}/link`)}
-          </p>
-          <p aria-label="TextEnd" className="fd-t-body2 fd-c-primary">
-            {text(`${path}/textEnd`)}
-          </p>
+          {/^[.,]/.test(end) ? (
+            // A closing period sticks to the link, not underlined: Tail joins them with no gap.
+            <div aria-label="Tail" className="fd-tail">
+              {link}
+              {textEnd}
+            </div>
+          ) : (
+            <>
+              {link}
+              {textEnd}
+            </>
+          )}
         </div>
       </div>
     </div>

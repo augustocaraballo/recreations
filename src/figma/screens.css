@@ -271,6 +271,12 @@
   flex-wrap: wrap;
   column-gap: 3.5px;
 }
+/* Link + its closing period, with no gap; the period sits on the link's last line. */
+.fd-tail {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
 .fd-link {
   color: var(--palette-primary-main);
   text-decoration-line: underline;

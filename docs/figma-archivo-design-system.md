@@ -657,7 +657,7 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
         [Register] FormRegister
           BusinessRut | ApplicantName | ApplicantRut | Email › Input › Label 🟡
           Phone › Input › Prefix 🟡, Label 🟡
-          Consent › Checkbox › Box 🟡, Label 🟡 › Text, Link, TextEnd
+          Consent › Checkbox › Box 🟡, Label 🟡 › Text, Tail 🟡 › Link, TextEnd
           ButtonContinue
         [Otp] FormOtp
           OtpCode › OtpDigit ×6
@@ -666,7 +666,8 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
         [Evaluation] BusinessVerified › CheckCircle 🟡, Text 🟡 › Title, Detail 🟡
         [Evaluation] FormEvaluation
           SiiPassword › Input › Label 🟡, ShowPassword 🟡 › Eye 🟡
-          AuthorizeSii | AcceptTerms › Checkbox › Box 🟡, Label 🟡 › Text, Link, TextEnd
+          AuthorizeSii › Checkbox › Box 🟡, Label 🟡 › Text, Link, TextEnd
+          AcceptTerms › Checkbox › Box 🟡, Label 🟡 › Text, Tail 🟡 › Link, TextEnd
           ButtonContinue
 ```
 
@@ -704,8 +705,12 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
   | AuthorizeSii | 2: "… tributarios" / "de mi empresa en el SII." (antes cortaba después de "de mi") | igual que desktop | 4: "Autorizo la" / enlace en 2 líneas / "de mi empresa en el SII." (antes, 3) |
   | AcceptTerms | 1 línea, igual | igual que desktop | 2: "Acepto las" / enlace + "." |
 
-  **El punto final queda separado por un espacio** ("personales ." y "evaluación ."),
-  porque el gap es igual entre los tres nodos. ❓
+  **El punto final** (Augusto, 8 nov). En `Consent` y `AcceptTerms`, `Link` y `TextEnd`
+  (".") van juntos en `Tail` 🟡, una fila sin gap con `align-items: flex-end`. Así el
+  punto queda pegado al enlace y sin subrayado, y cada uno sigue siendo su variable de
+  `data`. En `AuthorizeSii`, el `TextEnd` ("de mi empresa en el SII.") sí lleva el
+  espacio y queda suelto en `Label`. Verificado en los 3 anchos: el punto queda a 0 px
+  del enlace y los cortes son los de la tabla.
 
 **Decisiones de construcción** 🟡:
 - **Espacios entre bloques:** cada auto layout tiene un solo gap. Donde la pantalla
