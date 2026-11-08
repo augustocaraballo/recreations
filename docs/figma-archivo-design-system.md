@@ -635,8 +635,8 @@ Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/e
 
 **Reglas que cumple** (las de la prueba del plugin):
 - **Nombres:** cada elemento lleva su nombre de capa como `aria-label`. Las únicas
-  excepciones son los tramos de texto en línea (el enlace del checkbox y la cuenta
-  regresiva) y el interior de los SVG.
+  excepciones son la cuenta regresiva de `Resend`, un tramo dentro del texto, y el
+  interior de los SVG.
 - **Valores:** cada valor de marca es un `var(--…)` de `tokens.css`. Los literales son
   solo de layout: anchos, altos, gaps y paddings que no son de marca.
 - **Layout:** solo flex. No hay grid, ni `position: absolute`, ni wrappers sin nombre.
@@ -657,7 +657,7 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
         [Register] FormRegister
           BusinessRut | ApplicantName | ApplicantRut | Email › Input › Label 🟡
           Phone › Input › Prefix 🟡, Label 🟡
-          Consent › Checkbox › Box 🟡, Text 🟡
+          Consent › Checkbox › Box 🟡, Label 🟡 › Text, Link, TextEnd
           ButtonContinue
         [Otp] FormOtp
           OtpCode › OtpDigit ×6
@@ -666,7 +666,7 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
         [Evaluation] BusinessVerified › CheckCircle 🟡, Text 🟡 › Title, Detail 🟡
         [Evaluation] FormEvaluation
           SiiPassword › Input › Label 🟡, ShowPassword 🟡 › Eye 🟡
-          AuthorizeSii | AcceptTerms › Checkbox › Box 🟡, Text 🟡
+          AuthorizeSii | AcceptTerms › Checkbox › Box 🟡, Label 🟡 › Text, Link, TextEnd
           ButtonContinue
 ```
 
@@ -692,6 +692,20 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
   mobile mide exactamente lo mismo que `Body` (342 px), y en desktop y tablet el tope de
   480 lo hace más angosto. Le di `background-color: var(--background)`, blanco sobre
   blanco, para que sea un frame con estilo propio. ❓ Confirmar en la próxima captura.
+
+- **Checkbox con 3 textos** (Augusto, 8 nov). `Text`, `Link` y `TextEnd` son nodos
+  separados dentro de `Label` 🟡, una fila flex con `flex-wrap: wrap` y `column-gap` de
+  3,5 px (un espacio en las tres fuentes de texto a 14 px). Cada nodo se corta como un
+  bloque, así que **el corte de línea cambia** respecto de la pantalla aprobada:
+
+  | Texto | Desktop (416) | Tablet (416) | Mobile (278) |
+  | --- | --- | --- | --- |
+  | Consent | 1 línea, igual | igual que desktop | 2: "Acepto el" / enlace + "." |
+  | AuthorizeSii | 2: "… tributarios" / "de mi empresa en el SII." (antes cortaba después de "de mi") | igual que desktop | 4: "Autorizo la" / enlace en 2 líneas / "de mi empresa en el SII." (antes, 3) |
+  | AcceptTerms | 1 línea, igual | igual que desktop | 2: "Acepto las" / enlace + "." |
+
+  **El punto final queda separado por un espacio** ("personales ." y "evaluación ."),
+  porque el gap es igual entre los tres nodos. ❓
 
 **Decisiones de construcción** 🟡:
 - **Espacios entre bloques:** cada auto layout tiene un solo gap. Donde la pantalla

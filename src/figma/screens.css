@@ -263,9 +263,17 @@
   border-radius: var(--checkbox-borderRadius);
   background-color: var(--background);
 }
+/* Label › Text, Link, TextEnd: they wrap like words, one space apart (3.5 px in the
+   three text fonts at 14 px). */
+.fd-inline {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  column-gap: 3.5px;
+}
 .fd-link {
   color: var(--palette-primary-main);
-  text-decoration: underline;
+  text-decoration-line: underline;
   text-underline-offset: 2px;
 }
 

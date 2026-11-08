@@ -78,17 +78,24 @@ function Field({ name, label, prefix, trailing, className }: { name: string; lab
   )
 }
 
-// [text, link, textEnd] in one paragraph; a space before the end unless it is punctuation.
+// [Text, Link, TextEnd]: three text nodes in a wrapping flex row, one space apart, so they
+// come into Figma as three layers in a wrapping auto layout.
 function CheckboxField({ name, path, className }: { name: string; path: string; className?: string }) {
-  const end = text(`${path}/textEnd`)
   return (
     <div aria-label={name} className={cx('fd-field', className)}>
       <div aria-label="Checkbox" className="fd-checkbox">
         <span aria-label="Box" className="fd-box" />
-        <p aria-label="Text" className="fd-t-body2 fd-c-primary">
-          {text(`${path}/text`)} <span className="fd-link">{text(`${path}/link`)}</span>
-          {/^[.,]/.test(end) ? end : ` ${end}`}
-        </p>
+        <div aria-label="Label" className="fd-inline">
+          <p aria-label="Text" className="fd-t-body2 fd-c-primary">
+            {text(`${path}/text`)}
+          </p>
+          <p aria-label="Link" className="fd-t-body2 fd-link">
+            {text(`${path}/link`)}
+          </p>
+          <p aria-label="TextEnd" className="fd-t-body2 fd-c-primary">
+            {text(`${path}/textEnd`)}
+          </p>
+        </div>
       </div>
     </div>
   )
