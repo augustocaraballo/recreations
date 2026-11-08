@@ -4,6 +4,12 @@
 @import './theme.css';
 @import '../bank/bank.css';
 
+/* The Figma tokens are data, not markup: their words would become Tailwind classes. The
+   typography name in them and in the Figma doc would add an unused utility. */
+@source not '../../tokens/figma';
+@source not '../figma/tokens.css';
+@source not inline('overline');
+
 @layer base {
   body {
     @apply bg-white font-sans text-body text-gray-8 antialiased;

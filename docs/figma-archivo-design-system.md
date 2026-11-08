@@ -1,244 +1,607 @@
-# El archivo de Figma del mes de Pro
+# Multibrand Design System: extracción para Figma
 
-Lo que hay que armar en Figma para `c1-espejo-de-variables` y `c1-auditoria-de-layers`, y
-lo que tiene que coincidir con `c1-instanciar-y-cambiar-banco` (ya grabada). Fuentes:
-las tres specs, `tokens/`, `src/data/fleet.ts` (`styleGroups`), `src/bank/bank.css`,
-`products/app-banco.md` §1, §4, §6 y §7, y `DECISIONS.md`.
+Reporte del 8 nov 2026, con los JSON de tokens en §2 y §3. Reemplaza el del 31 oct (la colección de 32 variables, sus
+`codeSyntax` y el Default de `data` en inglés quedaron superados). Solo extrae y reporta:
+no cambia código. Con esto se escriben los JSON DTCG de `styles` y `data`.
 
-Estado: ✅ hecho o decidido · 🟡 propuesta o pendiente de Augusto.
+Estado: ✅ medido o en la spec · 🟡 propuesta de Claude · ❓ pregunta para Augusto.
 
-## Regla nueva (31 oct 2026, Augusto)
-**El fondo de página y los backgrounds son #FFFFFF en los tres modos**, como en las
-recreaciones. Revisado: ningún archivo de `tokens/` dice otra cosa, así que no se cambió
-nada ahí. El #F1FDF9 de Norte es `brand-0` (el paso más claro de la escala), no `page`:
-en `app-banco.md` §1 y en `bank.css`, `page` ya es blanco en todos los bancos (DECISIONS,
-25 oct). `palette/background/default` es #FFFFFF en los tres modos.
+**Fuente de los valores:** el código vivo (`src/bank/bank.css`, `src/bank/ui/*`,
+`src/bank/layout/ScreenLayout.tsx`, `src/bank/screens/index.tsx`, `src/i18n/es.ts`) y una
+medición en Chrome (Playwright, `channel: 'chrome'`, `getComputedStyle`) de
+`/c1-portadas?rec=1&screen=…&bank=…`, la vista de portada que se publicó en
+`mi-portafolio` (`public/media/case-1/c1-portada.mp4`).
 
-## Origen de las filas de la pestaña Variables
-- **`styles`**: `styleGroups` en `src/data/fleet.ts:203`, pintado por
-  `src/pieces/c1-instanciar-y-cambiar-banco/VariablesTab.tsx`. Solo trae Norte y
-  Cardinal; **Default no tiene valores** en el código (elegirlo no cambia nada, DECISIONS
-  29 oct).
-- **`data`**: **no existe en `src/`**. El select de Colección solo lista `styles`. Las
-  filas de `data` están solo en `pieces/c1-espejo-de-variables.md`.
-- Modos: "Default" sale de `t.fleet.flowView.variables.defaultMode`; "Banco Norte" y
-  "Banco Cardinal", de `banks` en `src/data/app-banco.ts`.
+**Las pantallas publicadas** son la **vista de portada**: 800 × 800, solo el `Main`, sin
+`SidebarBrand`, con Continuar activo. Combinaciones publicadas (`covers.ts`): Register en
+D · N · C, Otp en N · C, Evaluation en C · D. **Otp en Default y Evaluation en Norte no
+están publicadas**: las medí cambiando `data-bank` en la página (mismo CSS, mismos nombres).
 
-## 1. Colección `styles`
-Rutas como las crea Figma (cada `/` es un grupo). Nombres de MUI, sin traducir. La
-pestaña muestra las rutas partidas: el grupo (`palette / primary`) como fila y la
-variable por su último tramo (`main`, `h1/fontFamily`).
+Sigue vigente del 31 oct: fondos #FFFFFF en los tres modos; Default = marca de Fleet (sky,
+Poppins, radios 8 · 8 · 12); Cardinal con radio 4 (no 0); el árbol de Quest de
+`ScreenRegister`.
 
-**Cómo era en Datamart ✅** (Augusto, 31 oct):
-- `styles` sigue la estructura del tema de MUI lo más fiel posible. `data` es solo texto
-  que se renderiza; todo lo demás va a `styles`, también los números (radios, pesos,
-  alturas).
-- Variables sueltas sin grupo (`divider`), grupos por tipo de token (`palette`,
-  `typography`, `shape`) y grupos por componente, los más usados (`button`, `input`),
-  cada uno con sus colores, su tipografía y su propio `borderRadius`. Hay un radio por
-  componente o elemento.
-- **Ninguna variable apunta a otra:** todo va escrito a mano, aunque se repita
-  (`button/borderRadius` = `shape/buttonRadius`).
-- **Orden:** primero los grupos que muestra la pestaña grabada (`palette`, `typography`,
-  `shape`), con las mismas llaves, orden y valores; después lo nuevo. Así el video es una
-  vista parcial correcta del archivo. 32 variables.
+---
 
-### 1.1 Lo que muestra la pestaña (sin cambios)
+## 1. Valores que renderizan hoy las 3 pantallas
 
-| Ruta | Tipo en Figma | Default | Banco Norte | Banco Cardinal |
+Iguales en las tres pantallas y los tres modos salvo donde se indica. D = Default,
+N = Banco Norte, C = Banco Cardinal. `letter-spacing` es `normal` (0) en todo.
+
+### 1.1 Lo que cambia con la marca
+| Elemento | Propiedad | D | N | C |
 | --- | --- | --- | --- | --- |
-| `palette/primary/main` | Color | #2B96D3 | #008668 | #B33F76 |
-| `palette/primary/dark` | Color | #187DB8 | #006D52 | #95295F |
-| `palette/primary/light` | Color | #63B8EF 🟡 | #23AA8A | #DA6399 |
-| `palette/primary/contrastText` | Color | #FFFFFF | #FFFFFF | #FFFFFF |
-| `palette/background/default` | Color | #FFFFFF | #FFFFFF | #FFFFFF |
-| `palette/text/primary` | Color | #222432 | #222432 | #222432 |
-| `typography/h1/fontFamily` | String | Poppins | Manrope | Source Serif 4 |
-| `typography/body1/fontFamily` | String | Poppins | Manrope | IBM Plex Sans |
-| `shape/borderRadius` | Number | 8 | 12 | 4 |
-| `shape/buttonRadius` | Number | 8 | 999 | 4 |
+| Botón primario (`ButtonContinue`) | fondo | #2B96D3 | #008668 | #B33F76 |
+| | texto | #FFFFFF | #FFFFFF | #FFFFFF |
+| | radio | 8 | 999 | 4 |
+| | alto | 48 | 48 | 40 |
+| | padding (Y derivado del alto · X) | 12 · 24 | 12 · 24 | 8 · 24 |
+| Botón secundario (Otp, "Cambiar número") | radio · alto | 8 · 48 | 999 · 48 | 4 · 40 |
+| Enlace del checkbox, prefijo +56 | texto | #2B96D3 | #008668 | #B33F76 |
+| Stepper, segmento hecho/actual | fondo | #63B8EF | #23AA8A | #DA6399 |
+| Stepper, segmentos (todos) | radio | 4 | 4 | 2 |
+| Cuadrito del checkbox | radio | 4 | 4 | 2 |
+| Input, dígito OTP, caja del checkbox | radio | 8 | 12 | 4 |
+| Card (Evaluation, "Empresa verificada") | radio | 12 | 16 | 4 |
+| Input con foco (no se ve en las capturas) | borde | #63B8EF | #23AA8A | #DA6399 |
+| Botón primario hover (no se ve) | fondo | #187DB8 | #006D52 | #95295F |
+| ❓ Círculo del ícono de Otp (80 px) | fondo | #E2F3FF | **#DFF9EF** (jade claro) | **#FFE7F4** (frambuesa claro) |
+| ❓ Ícono `DeviceMobile` de Otp | color | #004567 | #00563F | #78194A |
+| Título (`Title`) | familia · tamaño/alto · peso | Poppins · 24/32 · 600 | Manrope · 24/32 · 700 | Source Serif 4 · 28/36 · 600 |
+| Todo el resto del texto | familia | Poppins | Manrope | IBM Plex Sans |
 
-### 1.2 Lo que no muestra la pestaña (después de `shape`)
-| Ruta | Tipo en Figma | Default | Banco Norte | Banco Cardinal |
-| --- | --- | --- | --- | --- |
-| `divider` | Color | #DCDFEE | #DCDFEE | #DCDFEE |
-| `button/backgroundColor` | Color | #2B96D3 | #008668 | #B33F76 |
-| `button/backgroundColorHover` | Color | #187DB8 | #006D52 | #95295F |
-| `button/color` | Color | #FFFFFF | #FFFFFF | #FFFFFF |
-| `button/fontFamily` | String | Poppins | Manrope | IBM Plex Sans |
-| `button/fontSize` | Number | 16 | 16 | 16 |
-| `button/fontWeight` | Number | 600 | 600 | 600 |
-| `button/height` | Number | 48 | 48 | 40 |
-| `button/borderRadius` | Number | 8 | 999 | 4 |
-| `input/color` | Color | #222432 | #222432 | #222432 |
-| `input/labelColor` | Color | #515466 | #515466 | #515466 |
-| `input/adornmentColor` | Color | #2B96D3 | #008668 | #B33F76 |
-| `input/borderColor` | Color | #B8BDD1 | #B8BDD1 | #B8BDD1 |
-| `input/borderColorFocused` | Color | #63B8EF 🟡 | #23AA8A | #DA6399 |
-| `input/fontFamily` | String | Poppins | Manrope | IBM Plex Sans |
-| `input/fontSize` | Number | 16 | 16 | 16 |
-| `input/height` | Number | 48 | 48 | 48 |
-| `input/borderRadius` | Number | 8 | 12 | 4 |
-| `card/backgroundColor` 🟡 | Color | #FFFFFF | #FFFFFF | #FFFFFF |
-| `card/borderColor` 🟡 | Color | #DCDFEE | #DCDFEE | #DCDFEE |
-| `card/borderRadius` 🟡 | Number | 12 | 16 | 4 |
-| `card/padding` 🟡 | Number | 16 | 16 | 16 |
+### 1.2 Lo que no cambia con la marca
+| Elemento | Propiedad | Valor (D = N = C) |
+| --- | --- | --- |
+| Página (`ScreenLayout`), inputs, dígitos OTP, card, parche del label, cuadrito del checkbox, botón secundario | fondo | #FFFFFF |
+| ❓ Caja de cada checkbox | fondo | **#F6F7FE** (gray 1) |
+| Título, texto de checkbox, valor del input, "Empresa verificada", texto del botón secundario | texto | #222432 (gray 9) |
+| Descripción, label del input, stepper, "¿No te llegó?", línea de la empresa, ícono ojo | texto | #515466 (gray 7) |
+| "Reenviar código en 0:30" | texto | #65697C (gray 6) |
+| Ícono check de Evaluation (`CheckCircle` fill) | color | #0C874D (green 6) |
+| Input, dígito OTP, cuadrito del checkbox, botón secundario | borde | 1 px #B8BDD1 (gray 4) |
+| Card | borde | 1 px #DCDFEE (gray 3) |
+| Stepper, segmento pendiente | fondo | #DCDFEE (gray 3) |
+| Descripción, valor y label del input, línea de la empresa | tamaño/alto · peso | 16/24 · 400 |
+| Stepper, checkbox, "¿No te llegó?" / reenviar | tamaño/alto · peso | 14/20 · 400 |
+| "Empresa verificada" | tamaño/alto · peso | 14/20 · 600 |
+| Texto de botones | tamaño/alto · peso | 16/24 · 600 |
+| Input | alto · padding X | 48 · 16 |
+| Dígito OTP | tamaño | 56 × 64 |
+| Caja del checkbox, card | padding | 16 |
+| Main | padding | 40 · 120 |
 
-- **`card` es recreación 🟡:** no hay recuerdo de cómo era en Datamart. Propuesta fiel a
-  MUI (`MuiCard`, variante outlined) con la card de `app-banco.md` §3.
-- **`input/adornmentColor`** es el prefijo +56 del teléfono (`InputAdornment` en MUI).
-- **Radios de controles · botón · card:** Default 8 · 8 · 12; Norte 12 · 999 · 16;
-  Cardinal 4 · 4 · 4 (Augusto, 31 oct: se mantiene 4, no 0, porque es lo que muestra la
-  pestaña grabada, `bank.css` y `app-banco.md` §7.1).
-- `button/height` de Default es 48: el mismo mapeo que Norte.
-- **Sin `fontSize` ni `fontWeight` del título** (24/32 700; 28/36 600): irían en
-  `typography/h1`, y agregar llaves a un grupo de la pestaña cambia lo grabado.
+**Paddings que dependen de la marca:** solo el Y del botón (sale del alto 48/40; el código
+fija el alto, no el padding). Ningún otro.
 
-- **Default ✅** (Augusto, decisión del 19 oct): la marca de Fleet, sky, sin banco, con el
-  mismo mapeo que Norte. Radios de Default: controles 8, botón 8, tarjetas 12 (tarjetas no
-  está en `styles`).
-- **`dark` de Default es #187DB8**, no #0073A9: sky 6 cambió de #0073A9 a #187DB8 el
-  21 oct (DECISIONS, "Botón primario más claro") y así está en
-  `tokens/recreaciones-primitivos.tokens.json` y `DESIGN.md`. Si querías el valor viejo,
-  dime y lo cambio.
-- **`light` de Default 🟡**: en Norte y Cardinal `light` es el paso 5 (`accent`), pero en
-  Default el paso 5 ya es `main`, así que va a sky 4.
-- La pestaña escribe los radios como "12 px"; en Figma son el número 12.
+**Fondos de color ❓:** dos superficies no son #FFFFFF: la caja del checkbox (gray 1, igual
+en los tres modos, en Register y Evaluation) y el círculo del ícono de Otp (`subtle-bg`:
+jade claro en Norte, frambuesa claro en Cardinal, sky 1 en Default). ¿Se quedan, pasan a
+blanco o se les da variable?
 
-Archivos para importar: `tokens/figma/styles-default.tokens.json`,
-`styles-banco-norte.tokens.json` y `styles-banco-cardinal.tokens.json`. Formato DTCG
-de Figma (igual que `recreaciones-primitivos`): colores con `colorSpace`, `components` y
-`hex`; `com.figma.modeName` con el nombre del modo; scopes `FONT_FAMILY` y
-`CORNER_RADIUS`, `FONT_SIZE`, `FONT_WEIGHT`, `WIDTH_HEIGHT` y `GAP`; `codeSyntax.WEB` con
-la variable de `bank.css` (o de `DESIGN.md` para los grises), salvo `input/height` y
-`card/padding`, que no tienen. Las mismas 32 llaves en los tres.
+### 1.3 Tokens del repo que no se ven en las 3 pantallas
+- `bank.css`: `brand-0`, `brand-2`, `brand-4`, `brand-9` (sueltos); `primary-hover`,
+  `primary-pressed` (estados); `subtle-border`; `link`; `--bank-photo` y su posición;
+  `text-bank-subtitle` (18/26; Offer, Terminals y modales); `text-bank-small` como label
+  flotante subido (solo con foco).
+- Escalas de Fleet no usadas por la app: royal, red, yellow; orange solo en los modales;
+  green solo el paso 6; sky solo vía Default.
+- Estados no capturados: botón deshabilitado (fondo gray 3, texto gray 6), foco del input.
+- `SidebarBrand`: no sale en la vista de portada (fondo brand 7, foto sobre brand 6,
+  texto blanco, divisor blanco 25 %, pasos en brand 1).
 
-## 2. Colección `data`
-Textos de cada nodo de texto, agrupados por producto › Screen › Form › campo. Solo lo que
-muestran las specs: el grupo **`BusinessChecking / ScreenRegister`** (el que va
-seleccionado en los dos lados de `c1-espejo-de-variables`). Tipo String.
+---
 
-| Ruta (dentro de `BusinessChecking/ScreenRegister/`) | Default 🟡 | Banco Norte | Banco Cardinal |
+## 2. Colección `styles` (121 variables)
+
+Los JSON del 8 nov: `tokens/figma/styles-default|banco-norte|banco-cardinal.tokens.json`,
+mismas llaves en los tres, `com.figma.modeName` "Default", "Banco Norte" y "Banco
+Cardinal". Formato DTCG del 31 oct (color con `colorSpace`, `components`, `alpha`, `hex`).
+Escritos a mano: ninguna variable apunta a otra. Reemplazan los de 32 llaves del 31 oct.
+
+**Total: 121** = palette 6 × 4 = 24 · text 3 · action 5 · grey 10 · sin grupo 2
+(`divider`, `background`) · typography 13 × 5 = 65 · shape 1 · button 5 · input 3 · card 1
+· checkbox 1 · stepper 1.
+
+**Extensiones de cada variable:**
+- `com.figma.codeSyntax` WEB = `var(--<ruta con guiones>)`, con las mayúsculas de la ruta
+  (`palette/primary/contrastText` → `var(--palette-primary-contrastText)`).
+- `com.figma.scopes`, nunca `ALL_SCOPES`:
+  - fondos: `FRAME_FILL` y `SHAPE_FILL`;
+  - texto: `TEXT_FILL`;
+  - bordes: `STROKE_COLOR`;
+  - la escala `grey`: las cuatro anteriores;
+  - radios: `CORNER_RADIUS`;
+  - paddings: `GAP`;
+  - en tipografía, la de cada propiedad: `FONT_FAMILY`, `FONT_SIZE`, `FONT_WEIGHT`,
+    `LINE_HEIGHT` y `LETTER_SPACING`.
+
+**Decisiones de Augusto (8 nov):**
+- **Título:** `typography/h1`.
+- **Stepper:** `palette/primary/light`.
+- **Caja del checkbox:** `palette/grey/100`, que en Default es gray 2 (#EDF0FA). Hoy las
+  pantallas aprobadas la pintan gray 1 (#F6F7FE); el cambio vale solo para las rutas
+  `/figma`.
+- **`palette/grey`:** los valores que dio Augusto.
+- **Textos y bordes:** siguen con los grises de Fleet de hoy, iguales en los tres modos.
+- **Lo que las pantallas no usan:** sale de los primitivos del repo y va marcado 🟡.
+
+**Mi lectura** de las dos variables nuevas de radio:
+- `checkbox/borderRadius` es el **cuadrito** del checkbox (`radius-mark`, 4 · 4 · 2). La
+  caja que lo contiene ya usa `shape/borderRadius`.
+- `stepper/borderRadius` es el de cada segmento del stepper.
+
+| Variable | Tipo | Default | Banco Norte | Banco Cardinal | |
+| --- | --- | --- | --- | --- | --- |
+| `palette/primary/main` | color | #2B96D3 | #008668 | #B33F76 |  |
+| `palette/primary/light` | color | #63B8EF | #23AA8A | #DA6399 |  |
+| `palette/primary/dark` | color | #187DB8 | #006D52 | #95295F |  |
+| `palette/primary/contrastText` | color | #FFFFFF | #FFFFFF | #FFFFFF |  |
+| `palette/secondary/main` | color | #393C4C | #393C4C | #393C4C | 🟡 |
+| `palette/secondary/light` | color | #65697C | #65697C | #65697C | 🟡 |
+| `palette/secondary/dark` | color | #222432 | #222432 | #222432 | 🟡 |
+| `palette/secondary/contrastText` | color | #FFFFFF | #FFFFFF | #FFFFFF | 🟡 |
+| `palette/error/main` | color | #B73031 | #B73031 | #B73031 | 🟡 |
+| `palette/error/light` | color | #D74745 | #D74745 | #D74745 | 🟡 |
+| `palette/error/dark` | color | #98171E | #98171E | #98171E | 🟡 |
+| `palette/error/contrastText` | color | #FFFFFF | #FFFFFF | #FFFFFF | 🟡 |
+| `palette/warning/main` | color | #C76410 | #C76410 | #C76410 | 🟡 |
+| `palette/warning/light` | color | #E67A2A | #E67A2A | #E67A2A | 🟡 |
+| `palette/warning/dark` | color | #A65002 | #A65002 | #A65002 | 🟡 |
+| `palette/warning/contrastText` | color | #FFFFFF | #FFFFFF | #FFFFFF | 🟡 |
+| `palette/info/main` | color | #187DB8 | #187DB8 | #187DB8 | 🟡 |
+| `palette/info/light` | color | #2B96D3 | #2B96D3 | #2B96D3 | 🟡 |
+| `palette/info/dark` | color | #09608E | #09608E | #09608E | 🟡 |
+| `palette/info/contrastText` | color | #FFFFFF | #FFFFFF | #FFFFFF | 🟡 |
+| `palette/success/main` | color | #0C874D | #0C874D | #0C874D |  |
+| `palette/success/light` | color | #2BA162 | #2BA162 | #2BA162 | 🟡 |
+| `palette/success/dark` | color | #046D3D | #046D3D | #046D3D | 🟡 |
+| `palette/success/contrastText` | color | #FFFFFF | #FFFFFF | #FFFFFF | 🟡 |
+| `palette/text/primary` | color | #222432 | #222432 | #222432 |  |
+| `palette/text/secondary` | color | #515466 | #515466 | #515466 |  |
+| `palette/text/disabled` | color | #65697C | #65697C | #65697C |  |
+| `palette/action/active` | color | #515466 | #515466 | #515466 |  |
+| `palette/action/hover` | color | #F6F7FE | #F6F7FE | #F6F7FE | 🟡 |
+| `palette/action/selected` | color | #E2F3FF | #DFF9EF | #FFE7F4 | 🟡 |
+| `palette/action/disabled` | color | #65697C | #65697C | #65697C | 🟡 |
+| `palette/action/disabledBackground` | color | #DCDFEE | #DCDFEE | #DCDFEE | 🟡 |
+| `palette/grey/50` | color | #F6F7FE | #F2FAF6 | #FDF5F8 | 🟡 |
+| `palette/grey/100` | color | #EDF0FA | #E8F4EF | #F9EDF1 |  |
+| `palette/grey/200` | color | #DCDFEE | #D3E5DE | #ECDBE1 | 🟡 |
+| `palette/grey/300` | color | #B8BDD1 | #ADC4BB | #CEB7BF | 🟡 |
+| `palette/grey/400` | color | #9BA0B7 | #8DA99E | #B399A2 | 🟡 |
+| `palette/grey/500` | color | #65697C | #597067 | #79636B | 🟡 |
+| `palette/grey/600` | color | #515466 | #455B53 | #634F56 | 🟡 |
+| `palette/grey/700` | color | #393C4C | #2E423B | #49373E | 🟡 |
+| `palette/grey/800` | color | #222432 | #182923 | #302026 | 🟡 |
+| `palette/grey/900` | color | #141623 | #0A1B15 | #211218 | 🟡 |
+| `divider` | color | #DCDFEE | #DCDFEE | #DCDFEE |  |
+| `background` | color | #FFFFFF | #FFFFFF | #FFFFFF |  |
+| `typography/h1/fontFamily` | string | Poppins | Manrope | Source Serif 4 |  |
+| `typography/h1/fontSize` | number | 24 | 24 | 28 |  |
+| `typography/h1/fontWeight` | number | 600 | 700 | 600 |  |
+| `typography/h1/lineHeight` | number | 32 | 32 | 36 |  |
+| `typography/h1/letterSpacing` | number | 0 | 0 | 0 |  |
+| `typography/h2/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
+| `typography/h2/fontSize` | number | 18 | 18 | 18 | 🟡 |
+| `typography/h2/fontWeight` | number | 600 | 700 | 600 | 🟡 |
+| `typography/h2/lineHeight` | number | 26 | 26 | 26 | 🟡 |
+| `typography/h2/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/h3/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
+| `typography/h3/fontSize` | number | 16 | 16 | 16 | 🟡 |
+| `typography/h3/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/h3/lineHeight` | number | 24 | 24 | 24 | 🟡 |
+| `typography/h3/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/h4/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
+| `typography/h4/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/h4/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/h4/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/h4/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/h5/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
+| `typography/h5/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/h5/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/h5/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/h5/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/h6/fontFamily` | string | Poppins | Manrope | Source Serif 4 | 🟡 |
+| `typography/h6/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/h6/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/h6/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/h6/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/subtitle1/fontFamily` | string | Poppins | Manrope | IBM Plex Sans | 🟡 |
+| `typography/subtitle1/fontSize` | number | 16 | 16 | 16 | 🟡 |
+| `typography/subtitle1/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/subtitle1/lineHeight` | number | 24 | 24 | 24 | 🟡 |
+| `typography/subtitle1/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/subtitle2/fontFamily` | string | Poppins | Manrope | IBM Plex Sans |  |
+| `typography/subtitle2/fontSize` | number | 14 | 14 | 14 |  |
+| `typography/subtitle2/fontWeight` | number | 600 | 600 | 600 |  |
+| `typography/subtitle2/lineHeight` | number | 20 | 20 | 20 |  |
+| `typography/subtitle2/letterSpacing` | number | 0 | 0 | 0 |  |
+| `typography/body1/fontFamily` | string | Poppins | Manrope | IBM Plex Sans |  |
+| `typography/body1/fontSize` | number | 16 | 16 | 16 |  |
+| `typography/body1/fontWeight` | number | 400 | 400 | 400 |  |
+| `typography/body1/lineHeight` | number | 24 | 24 | 24 |  |
+| `typography/body1/letterSpacing` | number | 0 | 0 | 0 |  |
+| `typography/body2/fontFamily` | string | Poppins | Manrope | IBM Plex Sans |  |
+| `typography/body2/fontSize` | number | 14 | 14 | 14 |  |
+| `typography/body2/fontWeight` | number | 400 | 400 | 400 |  |
+| `typography/body2/lineHeight` | number | 20 | 20 | 20 |  |
+| `typography/body2/letterSpacing` | number | 0 | 0 | 0 |  |
+| `typography/button/fontFamily` | string | Poppins | Manrope | IBM Plex Sans |  |
+| `typography/button/fontSize` | number | 16 | 16 | 16 |  |
+| `typography/button/fontWeight` | number | 600 | 600 | 600 |  |
+| `typography/button/lineHeight` | number | 24 | 24 | 24 |  |
+| `typography/button/letterSpacing` | number | 0 | 0 | 0 |  |
+| `typography/caption/fontFamily` | string | Poppins | Manrope | IBM Plex Sans | 🟡 |
+| `typography/caption/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/caption/fontWeight` | number | 400 | 400 | 400 | 🟡 |
+| `typography/caption/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/caption/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `typography/overline/fontFamily` | string | Poppins | Manrope | IBM Plex Sans | 🟡 |
+| `typography/overline/fontSize` | number | 14 | 14 | 14 | 🟡 |
+| `typography/overline/fontWeight` | number | 600 | 600 | 600 | 🟡 |
+| `typography/overline/lineHeight` | number | 20 | 20 | 20 | 🟡 |
+| `typography/overline/letterSpacing` | number | 0 | 0 | 0 | 🟡 |
+| `shape/borderRadius` | number | 8 | 12 | 4 |  |
+| `button/borderRadius` | number | 8 | 999 | 4 |  |
+| `button/paddingX` | number | 24 | 24 | 24 |  |
+| `button/paddingY` | number | 12 | 12 | 8 |  |
+| `button/fontWeight` | number | 600 | 600 | 600 |  |
+| `button/borderColor` | color | #B8BDD1 | #B8BDD1 | #B8BDD1 |  |
+| `input/borderRadius` | number | 8 | 12 | 4 |  |
+| `input/borderColor` | color | #B8BDD1 | #B8BDD1 | #B8BDD1 |  |
+| `input/focusColor` | color | #63B8EF | #23AA8A | #DA6399 |  |
+| `card/borderRadius` | number | 12 | 16 | 4 |  |
+| `checkbox/borderRadius` | number | 4 | 4 | 2 |  |
+| `stepper/borderRadius` | number | 4 | 4 | 2 |  |
+
+### 2.1 Empates (mismo valor en el mismo modo)
+Ya no traban el vínculo: la prueba del 8 nov mostró que el plugin vincula por el nombre de
+la variable CSS, y cada variable tiene la suya. Solo importan si una ruta `/figma` usara un
+valor literal, porque entonces el plugin vincula por valor y puede elegir cualquiera.
+
+En los tres modos:
+- **#FFFFFF:** `background` y los 6 `contrastText`.
+- **#222432:** `text/primary` y `secondary/dark`.
+- **#515466:** `text/secondary` y `action/active`.
+- **#65697C:** `text/disabled`, `action/disabled` y `secondary/light`.
+- **#DCDFEE:** `divider` y `action/disabledBackground`.
+- **#B8BDD1:** `button/borderColor` y `input/borderColor`.
+- **`primary/light`** con `input/focusColor`.
+- **Radios:**
+  - `shape/borderRadius` con `input/borderRadius`;
+  - `checkbox/borderRadius` con `stepper/borderRadius`.
+
+Solo en Default:
+- **Escala `grey`:** coincide con los grises de Fleet, así que se suma a los empates de
+  arriba:
+  - `grey/50` = `action/hover`;
+  - `grey/200` = `divider`;
+  - `grey/300` = los dos `borderColor`;
+  - `grey/500` = `text/disabled`;
+  - `grey/600` = `text/secondary`;
+  - `grey/700` = `secondary/main`;
+  - `grey/800` = `text/primary`.
+- **sky:** `primary/main` = `info/light` y `primary/dark` = `info/main`.
+- **Radio de 8:** también `button/borderRadius` = `shape/borderRadius`.
+
+Solo en Cardinal:
+- **Radio de 4:** lo comparten `shape`, `button`, `input` y `card`.
+
+En tipografía:
+- **Familia:** en Default y Norte la del título es la misma que la del texto.
+- **14/20 600:** `h4` = `h5` = `h6` = `subtitle2` = `overline`.
+- **14/20 400:** `body2` = `caption`.
+
+### 2.2 Sin variable
+- **Ícono de Otp:** el color (`subtle-text`) y el fondo de su círculo (`subtle-bg`). ❓
+- **Altos fijos:**
+  - botón (48 · 48 · 40), expresado como `paddingY`;
+  - input (48);
+  - dígito OTP (56 × 64).
+- **Borde de la card:** va a `divider`.
+
+### 2.3 CSS generado
+`npm run tokens:css` (`scripts/tokens-css.ts`) escribe `src/figma/tokens.css`:
+- **Bloques:** una variable CSS por variable de Figma, en tres bloques
+  `[data-mode="default"]`, `[data-mode="banco-norte"]` y `[data-mode="banco-cardinal"]`.
+  Cada bloque tiene las 121 de `styles` y las 34 de `data`.
+- **Nombre:** sale del `codeSyntax`; si no coincide con la ruta, el script falla.
+- **Llaves:** el script falla si difieren entre modos.
+- **Unidades:** números en px, salvo `fontWeight`. Los textos van como string CSS.
+- **Uso:** no lo importa nadie todavía. Es para las rutas `/figma` futuras; las piezas
+  aprobadas siguen con `bank.css`.
+
+**Los exports no cambian:**
+- **JS:** idéntico al de antes.
+- **CSS:** solo pierde tres definiciones sin uso (`--text-bank-body`, `--text-bank-button`
+  y su peso). Tailwind las emitía porque el JSON del 31 oct las nombraba; ninguna regla
+  las usa.
+- **Escaneo de Tailwind:** `src/system/index.css` excluye `tokens/figma` y el CSS generado,
+  porque sus palabras se volvían clases. Bloquea también la clase `overline`, que salía de
+  este doc.
+
+### 2.4 Lo que cambia frente al 31 oct
+- **Variables que desaparecen:** `shape/buttonRadius`, `palette/background/default`,
+  `button/backgroundColor`, `input/labelColor`, `card/padding`, etc.
+- **El video publicado:** la pestaña Variables grabada en `c1-instanciar-y-cambiar-banco`
+  muestra `palette/background/default` y `shape/buttonRadius`. ❓
+
+## 3. Textos (colección `data`, 34 variables)
+
+**Archivos:** `tokens/figma/data-default|banco-norte|banco-cardinal.tokens.json`.
+- **Formato:** variables `string` con scope `TEXT_CONTENT`.
+- **Nombre:** la ruta completa, `BusinessChecking/<Screen>/…`.
+- **`codeSyntax`:** igual que en `styles`
+  (`var(--BusinessChecking-ScreenRegister-FormRegister-ButtonContinue-label)`).
+- **Puntos finales 🟡:** agregué `Consent/textEnd` y `AcceptTerms/textEnd` (".") para que
+  los tres trozos de cada checkbox tengan variable.
+
+Tabla completa (sin el prefijo `BusinessChecking/`):
+
+| Variable | Tipo | Default | Banco Norte | Banco Cardinal | |
+| --- | --- | --- | --- | --- | --- |
+| `ScreenRegister/Stepper/label` | string | Paso 1 de 4 · Registro | Paso 1 de 4 · Registro | Paso 1 de 4 · Registro | 🟡 |
+| `ScreenRegister/Header/title` | string | Registra tu empresa | Registra tu empresa | Registre su empresa |  |
+| `ScreenRegister/Header/description` | string | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar su empresa y crear su cuenta. |  |
+| `ScreenRegister/FormRegister/BusinessRut/label` | string | RUT de la empresa | RUT de la empresa | RUT de la empresa |  |
+| `ScreenRegister/FormRegister/ApplicantName/label` | string | Nombre del solicitante | Nombre del solicitante | Nombre del solicitante |  |
+| `ScreenRegister/FormRegister/ApplicantRut/label` | string | RUT del solicitante | RUT del solicitante | RUT del solicitante |  |
+| `ScreenRegister/FormRegister/Phone/prefix` | string | +56 | +56 | +56 |  |
+| `ScreenRegister/FormRegister/Phone/label` | string | Teléfono celular | Teléfono celular | Teléfono celular |  |
+| `ScreenRegister/FormRegister/Email/label` | string | Correo electrónico | Correo electrónico | Correo electrónico |  |
+| `ScreenRegister/FormRegister/Consent/text` | string | Acepto el | Acepto el | Acepto el |  |
+| `ScreenRegister/FormRegister/Consent/link` | string | tratamiento de mis datos personales | tratamiento de mis datos personales | tratamiento de mis datos personales | 🟡 |
+| `ScreenRegister/FormRegister/Consent/textEnd` | string | . | . | . | 🟡 |
+| `ScreenRegister/FormRegister/ButtonContinue/label` | string | Continuar | Continuar | Continuar |  |
+| `ScreenOtp/Stepper/label` | string | Paso 1 de 4 · Registro | Paso 1 de 4 · Registro | Paso 1 de 4 · Registro | 🟡 |
+| `ScreenOtp/Header/title` | string | Ingresa el código de verificación | Ingresa el código de verificación | Ingrese el código de verificación | 🟡 |
+| `ScreenOtp/Header/description` | string | Te enviamos un código de 6 dígitos al +56 9 •••• 4821. | Te enviamos un código de 6 dígitos al +56 9 •••• 4821. | Le enviamos un código de 6 dígitos al +56 9 •••• 4821. | 🟡 |
+| `ScreenOtp/FormOtp/Resend/label` | string | ¿No te llegó? | ¿No te llegó? | ¿No le llegó? | 🟡 |
+| `ScreenOtp/FormOtp/Resend/countdown` | string | Reenviar código en 0:30 | Reenviar código en 0:30 | Reenviar código en 0:30 | 🟡 |
+| `ScreenOtp/FormOtp/ButtonChangeNumber/label` | string | Cambiar número | Cambiar número | Cambiar número | 🟡 |
+| `ScreenOtp/FormOtp/ButtonContinue/label` | string | Continuar | Continuar | Continuar | 🟡 |
+| `ScreenEvaluation/Stepper/label` | string | Paso 2 de 4 · Evaluación | Paso 2 de 4 · Evaluación | Paso 2 de 4 · Evaluación | 🟡 |
+| `ScreenEvaluation/Header/title` | string | Conecta tu empresa con el SII | Conecta tu empresa con el SII | Conecte su empresa con el SII | 🟡 |
+| `ScreenEvaluation/Header/description` | string | Con tu clave SII revisamos los antecedentes tributarios de tu empresa. No la guardamos. | Con tu clave SII revisamos los antecedentes tributarios de tu empresa. No la guardamos. | Con su clave SII revisamos los antecedentes tributarios de su empresa. No la guardamos. | 🟡 |
+| `ScreenEvaluation/BusinessVerified/title` | string | Empresa verificada | Empresa verificada | Empresa verificada | 🟡 |
+| `ScreenEvaluation/BusinessVerified/detail` | string | Panadería Los Almendros · 76.482.193-9 | Panadería Los Almendros · 76.482.193-9 | Panadería Los Almendros · 76.482.193-9 | 🟡 |
+| `ScreenEvaluation/FormEvaluation/SiiPassword/label` | string | Clave SII | Clave SII | Clave SII | 🟡 |
+| `ScreenEvaluation/FormEvaluation/SiiPassword/showPassword` | string | Mostrar clave | Mostrar clave | Mostrar clave | 🟡 |
+| `ScreenEvaluation/FormEvaluation/AuthorizeSii/text` | string | Autorizo la | Autorizo a Banco Norte a | Autorizo a Banco Cardinal a | 🟡 |
+| `ScreenEvaluation/FormEvaluation/AuthorizeSii/link` | string | consulta de los antecedentes tributarios | consultar los antecedentes tributarios | consultar los antecedentes tributarios | 🟡 |
+| `ScreenEvaluation/FormEvaluation/AuthorizeSii/textEnd` | string | de mi empresa en el SII. | de mi empresa en el SII. | de mi empresa en el SII. | 🟡 |
+| `ScreenEvaluation/FormEvaluation/AcceptTerms/text` | string | Acepto las | Acepto las | Acepto las | 🟡 |
+| `ScreenEvaluation/FormEvaluation/AcceptTerms/link` | string | condiciones de la evaluación | condiciones de la evaluación | condiciones de la evaluación | 🟡 |
+| `ScreenEvaluation/FormEvaluation/AcceptTerms/textEnd` | string | . | . | . | 🟡 |
+| `ScreenEvaluation/FormEvaluation/ButtonContinue/label` | string | Continuar | Continuar | Continuar | 🟡 |
+
+Ruta: `BusinessChecking/<Screen>/<Nodo>/<prop>`. Las rutas de Register son las de la spec;
+las de Otp y Evaluation son 🟡 (siguen los nombres de §4). **Default usa el texto de Norte**
+(tú, +56; `bankDefault` en `es.ts`): reemplaza al Default en inglés del 31 oct, que la
+portada publicada no muestra. Las pantallas del banco van solo en español (portadas-assets,
+1 nov); `en.ts` tiene la traducción si hiciera falta.
+
+### ScreenRegister
+| Ruta | Default = Norte | Cardinal |
+| --- | --- | --- |
+| `Stepper/label` 🟡 | Paso 1 de 4 · Registro | = |
+| `Header/title` | Registra tu empresa | Registre su empresa |
+| `Header/description` | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar su empresa y crear su cuenta. |
+| `FormRegister/BusinessRut/label` | RUT de la empresa | = |
+| `FormRegister/ApplicantName/label` | Nombre del solicitante | = |
+| `FormRegister/ApplicantRut/label` | RUT del solicitante | = |
+| `FormRegister/Phone/prefix` | +56 | = |
+| `FormRegister/Phone/label` | Teléfono celular | = |
+| `FormRegister/Email/label` | Correo electrónico | = |
+| `FormRegister/Consent/text` | Acepto el | = |
+| `FormRegister/Consent/link` 🟡 | tratamiento de mis datos personales | = |
+| `FormRegister/ButtonContinue/label` | Continuar | = |
+
+El consentimiento son 3 trozos en el código (`antes`, enlace, `.`). El 31 oct era una sola
+variable `Consent/text`; con el enlace en otro color hacen falta dos (el punto final queda
+pegado en el layer). ❓
+
+### ScreenOtp 🟡
+| Ruta | Default = Norte | Cardinal |
+| --- | --- | --- |
+| `Stepper/label` | Paso 1 de 4 · Registro | = |
+| `Header/title` | Ingresa el código de verificación | Ingrese el código de verificación |
+| `Header/description` | Te enviamos un código de 6 dígitos al +56 9 •••• 4821. | Le enviamos un código de 6 dígitos al +56 9 •••• 4821. |
+| `FormOtp/Resend/label` | ¿No te llegó? | ¿No le llegó? |
+| `FormOtp/Resend/countdown` | Reenviar código en 0:30 | = |
+| `FormOtp/ButtonChangeNumber/label` | Cambiar número | = |
+| `FormOtp/ButtonContinue/label` | Continuar | = |
+
+### ScreenEvaluation 🟡
+| Ruta | Default | Norte | Cardinal |
 | --- | --- | --- | --- |
-| `Header/title` | Register your business | Registra tu empresa | Registre su empresa |
-| `Header/description` | We'll use these details to verify your business. | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar su empresa y crear su cuenta. |
-| `FormRegister/BusinessRut/label` | Business ID | RUT de la empresa | RUT de la empresa |
-| `FormRegister/ApplicantName/label` | Applicant name | Nombre del solicitante | Nombre del solicitante |
-| `FormRegister/ApplicantRut/label` | Applicant ID | RUT del solicitante | RUT del solicitante |
-| `FormRegister/Phone/prefix` | +1 | +56 | +56 |
-| `FormRegister/Phone/label` | Mobile phone | Teléfono celular | Teléfono celular |
-| `FormRegister/Email/label` | Email | Correo electrónico | Correo electrónico |
-| `FormRegister/Consent/text` | I agree to the processing of my personal data. | Acepto el tratamiento de mis datos personales. | Acepto el tratamiento de mis datos personales. |
-| `FormRegister/ButtonContinue/label` | Continue | Continuar | Continuar |
+| `Stepper/label` | Paso 2 de 4 · Evaluación | = | = |
+| `Header/title` | Conecta tu empresa con el SII | = | Conecte su empresa con el SII |
+| `Header/description` | Con tu clave SII revisamos los antecedentes tributarios de tu empresa. No la guardamos. | = | Con su clave SII revisamos los antecedentes tributarios de su empresa. No la guardamos. |
+| `BusinessVerified/title` | Empresa verificada | = | = |
+| `BusinessVerified/detail` | Panadería Los Almendros · 76.482.193-9 | = | = |
+| `FormEvaluation/SiiPassword/label` | Clave SII | = | = |
+| `FormEvaluation/SiiPassword/showPassword` (solo `aria-label`) | Mostrar clave | = | = |
+| `FormEvaluation/AuthorizeSii/text` | Autorizo la | Autorizo a Banco Norte a | Autorizo a Banco Cardinal a |
+| `FormEvaluation/AuthorizeSii/link` | consulta de los antecedentes tributarios | consultar los antecedentes tributarios | = Norte |
+| `FormEvaluation/AuthorizeSii/textEnd` | de mi empresa en el SII. | = | = |
+| `FormEvaluation/AcceptTerms/text` | Acepto las | = | = |
+| `FormEvaluation/AcceptTerms/link` | condiciones de la evaluación | = | = |
+| `FormEvaluation/ButtonContinue/label` | Continuar | = | = |
 
-- Fila destacada: `FormRegister/ButtonContinue/label`.
-- Árbol del sidebar de grupos en Figma: `BusinessChecking` › `ScreenRegister`
-  (seleccionado) › `Header`, `FormRegister` › `BusinessRut`, `ApplicantName`,
-  `ApplicantRut`, `Phone`, `Email`, `Consent`, `ButtonContinue`.
-- Default sigue siendo 🟡 en la spec (inglés sin país). No generé JSON de `data`: no lo
-  pediste.
+`BusinessVerified/detail` sale de `src/data/app-banco.ts` (fixture), no de i18n.
 
-## 3. De qué token sale cada valor de `styles`
-| Variable | Token de marca (`app-banco.md`, `bank.css`) | Default (primitivos de Fleet) |
-| --- | --- | --- |
-| `palette/primary/main` | `primary` = brand 6 | sky 5 |
-| `palette/primary/dark` | `primary-hover` = brand 7 | sky 6 |
-| `palette/primary/light` | `accent` = brand 5 | sky 4 🟡 |
-| `palette/primary/contrastText` | `on-primary` (blanco) | `white` |
-| `palette/background/default` | `page` (blanco) | `white` / gray 0 |
-| `palette/text/primary` | **ninguno de marca**: gray 9 de `DESIGN.md` (primitivo de Fleet, `Color/gray/9`) | gray 9 |
-| `typography/h1/fontFamily` | `font-title` | `Font/Family Sans` (Poppins) |
-| `typography/body1/fontFamily` | `font-text` | `Font/Family Sans` (Poppins) |
-| `shape/borderRadius` | `radius-control` | `Radius/sm` (8) |
-| `shape/buttonRadius` | `radius-button` | `Radius/sm` (8) |
-| `button/*` | `primary`, `primary-hover`, `on-primary`, `font-text`, `button` (16, 600), `button-height`, `radius-button` | igual que Norte, con sky |
-| `input/*` | `font-text`, `accent` (foco), `primary` (prefijo), `radius-control`; alto 48 de §3 | igual que Norte, con sky |
-| `card/*` | `page`, `radius-card`; relleno 16 de §3 | `Radius/md` (12) |
+---
 
-**No salen de ningún token de marca:** `palette/text/primary`, `divider` (gray 3),
-`input/color` (gray 9), `input/labelColor` (gray 7), `input/borderColor` (gray 4) y
-`card/borderColor` (gray 3): neutros compartidos de `DESIGN.md`.
+## 4. Nombres de capas
 
-## 4. Otras diferencias entre tokens y pestaña
-1. **`tokens/` solo tiene los primitivos de Fleet.** Los tokens de Norte y Cardinal viven
-   en `bank.css` y `app-banco.md`, no en `tokens/`. Los nuevos JSON de `tokens/figma/`
-   son la primera versión en JSON de la marca de los bancos (solo lo que muestra
-   `styles`).
-2. **La pestaña muestra 10 de las 32 variables de `styles`** (§1.1). Siguen fuera del
-   archivo: escala `brand-0…9`, `primary-pressed`, `subtle-bg/border/text`, `link`,
-   `radius-mark` (4, 2) y tamaño y peso del título.
-3. **`shape/borderRadius` es el radio de controles**, no el de cards: en Norte da 12 y
-   `card/borderRadius`, 16.
-4. **Default sin valores en el código.** La pestaña de la pieza grabada no los muestra;
-   la de Figma sí. No afecta a `c1-espejo-de-variables`, que muestra `data` en Cardinal.
-5. **`data` no está en `src/`.** Para el lado de Fleet de `c1-espejo-de-variables` hay
-   que agregar la colección al select y sus filas (es trabajo de esa pieza).
-6. **Encabezado de la tabla:** `c1-espejo-de-variables` dice "Valor por defecto"; la
-   ronda 1 de la estrella lo cambió a "Por defecto" (manda la ronda 1).
-7. **Tres Default distintos en inglés:** en `data`, "Business ID" / "Applicant ID" (sin
-   país); en la traducción de la app (`app-banco.md` §6), "Business RUT" / "Applicant
-   RUT", y la descripción termina en "…and open your account.". Es a propósito (Default
-   no tiene país), pero Default sigue 🟡.
-8. **Mayúsculas:** los layers son `Title` y `Description`; las variables,
-   `Header/title` y `Header/description`. En los campos, el layer es el componente
-   (`BusinessRut`) y la variable cuelga de él (`…/BusinessRut/label`).
+Nomenclatura de Quest: prefijo solo en `Screen…` y `Form…`; el resto en PascalCase; cada
+campo es un componente con el nombre de su lógica que contiene el genérico (`Input`,
+`Checkbox`).
 
-## 5. Lo que tiene que existir en Figma
-### Archivo central (librería): "Design System" 🟡 nombre
-- Colecciones `data` y `styles`, con los modos **Default · Banco Norte · Banco Cardinal**
-  en ese orden (el mismo del select de Fleet).
-- Componentes de la app, con estos nombres de layer exactos:
-
-| Componente | Tipo en Fleet | Contiene |
-| --- | --- | --- |
-| `ScreenRegister` | Screen | `Main`, `SidebarBrand` |
-| `Stepper` | Basic | |
-| `FormRegister` | Compuesto | los 7 de abajo |
-| `BusinessRut` | Basic | `Input` |
-| `ApplicantName` | Basic | `Input` |
-| `ApplicantRut` | Basic | `Input` |
-| `Phone` | Basic | `Input` |
-| `Email` | Basic | `Input` |
-| `Consent` | Basic | `Checkbox` |
-| `ButtonContinue` | Basic | |
-| `SidebarBrand` | Compuesto | |
-| `Input` | Basic | |
-| `Checkbox` | Basic | |
-
-### Árbol de `ScreenRegister` (para `c1-auditoria-de-layers`) ✅
+### ScreenRegister ✅ (spec) y lo que hay en el DOM
 ```
-ScreenRegister            (componente)
-  Main                    (frame)
-    Stepper               (instancia)
-    Content               (frame)
-      Header              (frame)
-        Title             (texto)  → data …/Header/title
-        Description       (texto)  → data …/Header/description
-      FormRegister        (instancia)
-        BusinessRut       (instancia) › Input     → …/BusinessRut/label
-        ApplicantName     (instancia) › Input     → …/ApplicantName/label
-        ApplicantRut      (instancia) › Input     → …/ApplicantRut/label
-        Phone             (instancia) › Input     → …/Phone/prefix y …/Phone/label
-        Email             (instancia) › Input     → …/Email/label
-        Consent           (instancia) › Checkbox  → …/Consent/text
-        ButtonContinue    (instancia)             → …/ButtonContinue/label
-  SidebarBrand            (instancia)
+ScreenRegister            ← DOM: div sin nombre (raíz de ScreenLayout)
+  Main                    ← data-node="Main"
+    Stepper               ← data-node="Stepper" (dentro: p y div de 4 span, sin nombre)
+    (div sin nombre)      ← centrador flex-1 entre Main y Content: no está en la spec
+    Content               ← data-node="Content"
+      Header › Title, Description   ← data-node ✅
+      FormRegister        ← NO EXISTE en el DOM
+        (div sin nombre)  ← columna de los 5 inputs
+        BusinessRut … Email ← data-node ✅ (dentro: input y label sin nombre; Phone, span del +56)
+        (div sin nombre)  ← envoltorio mt-6 del checkbox
+        Consent           ← data-node ✅ (dentro: 2 span y el span del enlace, sin nombre)
+        ButtonContinue    ← data-node ✅
+  SidebarBrand            ← data-node ✅, pero no está en la vista de portada
 ```
-- Sin línea en la pieza (no son componentes): `Main`, `Content`, `Header`, `Title`,
-  `Description`.
-- Colores, fuentes, radios y alturas ligados a `styles` (botón: `button/*`; inputs:
-  `input/*`; cajas del checkbox y cards: `card/*`; título: `typography/h1/fontFamily`;
-  textos: `typography/body1/fontFamily`, `palette/text/primary`; fondo:
-  `palette/background/default`).
-- Captura: panel de layers expandido hasta `FormRegister` y sus hijos, `ScreenRegister`
-  sin seleccionar → `src/assets/figma/layers-screen-register.png`.
+No existen como capa en el DOM: `Input` y `Checkbox` (el `data-node` del campo va sobre el
+propio input/checkbox, no hay un hijo `Input`).
 
-### Ventana de variables (para `c1-espejo-de-variables`)
-Colección `data`, tres modos lado a lado, grupo `BusinessChecking/ScreenRegister`
-seleccionado y abierto → `src/assets/figma/variables-data.png`.
+### ScreenOtp 🟡
+```
+ScreenOtp
+  Main
+    Stepper
+    Content
+      Icon                (frame; ❓ por el fondo de color)
+      Header › Title, Description
+      FormOtp             (instancia)
+        OtpCode           (instancia) › OtpDigit ×6
+        Resend            (texto, con el tramo de la cuenta regresiva)
+        ButtonChangeNumber (instancia)
+        ButtonContinue    (instancia)
+  SidebarBrand
+```
+En el DOM solo tienen nombre `Main`, `Stepper`, `Content`, `Header`, `Title` y
+`Description`. Sin nombre: el ícono, la fila de 6 dígitos y cada dígito, el párrafo de
+reenvío y su span, la fila de botones y los dos botones.
 
-### Las otras 7 pantallas (para coherencia con `c1-instanciar-y-cambiar-banco`) 🟡
-La galería de la estrella muestra 8 nombres: `ScreenRegister`, `ScreenOtp`,
-`ModalOtpError`, `ScreenEvaluation`, `ModalEvaluationError`, `ScreenOffer`,
-`ScreenDocuments`, `ScreenConfirmation`. Ninguna pieza captura las otras 7 en Figma; si se
-crean, con estos nombres exactos.
+### ScreenEvaluation 🟡
+```
+ScreenEvaluation
+  Main
+    Stepper
+    Content
+      Header › Title, Description
+      BusinessVerified    (instancia de Card)
+      FormEvaluation      (instancia)
+        SiiPassword       (instancia) › Input
+        AuthorizeSii      (instancia) › Checkbox
+        AcceptTerms       (instancia) › Checkbox
+        ButtonContinue    (instancia)
+  SidebarBrand
+```
+En el DOM, sin nombre: la card y sus dos textos, el input de la clave y su botón ojo, el
+envoltorio y las dos cajas de checkbox, y el botón.
+
+**Wrappers que saldrían como capas sin nombre** en las tres: el `div` de `BankScope`
+(`display: contents`, 0 × 0), la raíz de `ScreenLayout` (debería ser la `Screen…`), el
+centrador entre `Main` y `Content`, los envoltorios `mt-6`/`mt-8` y las filas `flex`, y
+los hijos internos de Input, Checkbox y Stepper. Además, **`data-node` no le sirve al
+plugin** (ver §7).
+
+---
+
+## 5. Cómo están armados hoy los estilos de app-banco
+
+- **Variables CSS por marca:** `[data-bank='default'|'norte'|'cardinal']` define los mismos
+  `--bank-*` (escala `brand-0…9`, `primary`, `accent`, `subtle-*`, `link`, `page`,
+  familias, peso y tamaño del título, radios, alto del botón, foto).
+- **Tailwind v4:** `@theme inline` expone esos nombres como utilidades (`bg-primary`,
+  `rounded-control`, `font-bank-title`, `text-bank-title`…). El CSS compilado deja
+  `var(--bank-…)` en la regla: `.bg-primary { background-color: var(--bank-primary) }`.
+- **Neutros:** utilidades de Fleet (`text-gray-7`, `border-gray-4`, `bg-gray-1`…) →
+  `var(--color-gray-N)`, generadas de `tokens/recreaciones-primitivos.tokens.json`.
+- **Escala de texto:** title es variable por marca; subtitle, body, small, label y button
+  son **literales** en `@theme inline` (compilan a `font-size: 16px`, sin `var()`).
+- **Default** apunta su escala a `var(--color-sky-N)` (un nivel más de indirección).
+
+### Hardcodeado
+Ningún hex en componentes; los hex están todos en `bank.css` (escalas y `#fff`). Valores
+escritos directo en componentes:
+| Dónde | Valor |
+| --- | --- |
+| `bank.css` @theme | tamaños/altos de subtitle 18/26, body 16/24, small 14/20, label 14/20 600, button 16/24 600 |
+| `ScreenLayout` | `h-[800px]`, `w-[800px]`/`w-[1280px]`, `px-[120px] py-10`, `max-w-[480px]`, `gap-2`; panel `w-[480px]`, `bg-brand-7`/`bg-brand-6`, `text-white`, `border-white/25`, `p-10` |
+| `Stepper` | `h-1`, `gap-1`, `bg-gray-3`, `text-gray-7` |
+| `Input` | `h-12`, `px-4`, `gap-2`, `border-gray-4`, `bg-white`; label `bg-white px-1 text-gray-7`, `left-[52px]`/`left-3`; prefijo `w-8`; `duration-150` |
+| `Checkbox` | caja `bg-gray-1 p-4 gap-3`; cuadrito `size-5 border-gray-4 bg-white`; `underline-offset-2` |
+| `OtpDigit` | `h-16 w-14`, `border-gray-4`, `bg-white` |
+| `Card` | `border-gray-3`, `bg-white`, `p-4` |
+| `Button` | `min-w-[160px]`, `px-6`; deshabilitado `bg-gray-3 text-gray-6`; secundario `border-gray-4 bg-white text-gray-9` |
+| `ScreenOtp` | círculo `size-20 rounded-full`, ícono 40; reenviar `text-gray-6` |
+| `ScreenEvaluation` | check 28 `text-green-6`; botón ojo `size-8 -mr-2 text-gray-7`, ícono 20 |
+| Márgenes | `mt-6`, `mt-8`, `gap-3`, `gap-4` entre bloques |
+| `BankModal` (fuera de las 3) | `bg-gray-9/40`, `w-[440px]`, `bg-orange-1 text-orange-6` |
+
+---
+
+## 6. Dispositivos
+
+- **Desktop:** 1280 × 800 (pantalla completa con `SidebarBrand`) y la vista de portada de
+  800 × 800 (solo `Main`). Existen las 3 pantallas (y las otras 8 de la app).
+- **Tablet y Mobile: no existen.** `app-banco.md` §2: "La app tiene versión móvil, pero
+  solo se construye la de escritorio". El control desktop · tablet · mobile del editor de
+  `c1-arbol-espejo-de-layers` es decorativo. Para las variantes `Device = Tablet` y
+  `Mobile` falta definir anchos y layout. ❓ No los inventé.
+
+---
+
+## 7. El plugin
+
+Es la **extensión oficial de Chrome "Figma" 1.3.27** (módulo html-to-design: "Capture
+design", "Select and capture element"). Leí su código instalado
+(`js/h2d_toolbar.js`).
+
+**Variables: por nombre de variable CSS, no por valor.** La captura se hace con
+`extractCssVariables: true`. Para cada elemento recorre las hojas de estilo, busca las
+declaraciones con `var(--…)` y manda por propiedad el nombre usado (`variableStyles`), más
+las heredadas (`inheritedVariables`, para la familia que pone `BankScope`). La ayuda de
+Figma dice que el emparejamiento compara ese nombre con el **`codeSyntax` (WEB)** de las
+variables y recomienda definirlo para un vínculo exacto. El lado de Figma (cómo resuelve
+el formato `var(--x)` frente a `--x`, o dos variables con el mismo `codeSyntax`) **no lo
+pude comprobar**: corre en Figma.
+
+**Prueba del 8 nov** (`/figma/prueba-nombres`, hecha por Augusto en Figma):
+- **Vínculo:** vincula por el nombre de la variable CSS contra el `codeSyntax` WEB.
+  Acepta `var(--x)` y `--x`.
+- **Vínculo por valor:** si el elemento no tiene variable CSS, también vincula por valor.
+  Por eso las rutas `/figma` no llevan valores literales.
+- **Nombres de capa:** salen del `aria-label`; `id` y `title` se ignoran.
+- **Auto layout:** flexbox se convierte en auto layout.
+
+Consecuencias para las pantallas de hoy (antes de la prueba):
+- Lo que el plugin vería en el botón: `--bank-primary`, `--bank-on-primary`,
+  `--bank-radius-button`, `--bank-button-height`, `--bank-font-text`; el tamaño `16px`
+  va literal, sin variable.
+- Los neutros llegan como `--color-gray-7`, etc.; tendrían que coincidir con el
+  `codeSyntax` de `text/secondary`, etc.
+- Para que el vínculo sea 1:1, cada variable de Figma necesita su propia variable CSS con
+  el mismo nombre que su `codeSyntax`, y el componente tiene que usarla (no un literal ni
+  una variable compartida con otra de Figma).
+
+**Nombres de capa: no lo pude comprobar.** Lo que la extensión manda de cada elemento:
+`tag`, los atributos de una lista fija (`id`, `role`, `title`, `alt`, `aria-*`, `type`,
+`value`, `placeholder`…), el **nombre del componente React** dueño del nodo
+(`owningReactComponent`, leído de la fibra de React: `Button`, `Input`, `ScreenLayout`…) y
+`data-figma-asset-key`. **No manda `class` ni `data-*`**, así que `data-node` y
+`data-name` no llegan a Figma. Cuál de los que sí llegan usa Figma para el nombre (id,
+aria-label o componente React) se decide en Figma. Prueba sugerida: una página con un
+elemento que tenga `id`, `aria-label` y un componente React con nombres distintos, y ver
+cuál sale.
+
+Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/en-us/articles/40826832449303-Turn-webpages-into-editable-design-layers), [Before you start](https://help.figma.com/hc/articles/40826832449303).
+
+---
+
+## Preguntas abiertas ❓
+1. Círculo del ícono de Otp (`subtle-bg`): sigue sin variable. La caja del checkbox ya
+   está resuelta: va a `grey/100`.
+2. El color del ícono de Otp no cabe en las 121. `radius-mark` ya está resuelto: va a
+   `checkbox/borderRadius` y `stepper/borderRadius`.
+3. `Consent` en dos variables (`text` y `link`)?
+4. La pestaña grabada muestra `palette/background/default` y `shape/buttonRadius`.
+5. Tablet y Mobile: anchos y layout.
+6. Rutas y capas 🟡 de Otp y Evaluation.

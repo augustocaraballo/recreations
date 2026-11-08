@@ -7,6 +7,7 @@
     "dev": "vite",
     "check": "tsc -b && vite build",
     "tokens": "node scripts/tokens.ts",
+    "tokens:css": "node scripts/tokens-css.ts",
     "shot": "node scripts/capture.ts --review",
     "capture": "node scripts/capture.ts",
     "covers": "node scripts/covers.ts",

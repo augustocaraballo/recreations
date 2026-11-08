@@ -4,6 +4,26 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-08 · Tokens DTCG de `styles` (121) y `data` (34) para Figma (Augusto)
+*Porqué: los JSON son el contrato entre recreaciones y "Multibrand Design System". Figma
+los importa y el código saca de ellos sus variables CSS.* Detalle en
+`figma-archivo-design-system.md` §2 y §3. Reemplazan los `styles-*` del 31 oct.
+- **Prueba del plugin** (`/figma/prueba-nombres`):
+  - vincula por nombre de variable CSS contra el `codeSyntax` WEB, en `var(--x)` o `--x`;
+  - sin variable CSS, vincula por valor;
+  - nombra las capas con `aria-label`;
+  - flexbox se convierte en auto layout.
+  **Las rutas `/figma` no llevan valores literales.**
+- **`codeSyntax`** = `var(--<ruta con guiones>)`, con las mayúsculas de la ruta. Los
+  scopes son específicos, nunca `ALL_SCOPES`.
+- **Asignaciones:**
+  - el título va en `typography/h1`;
+  - el stepper, en `palette/primary/light`;
+  - la caja del checkbox, en `palette/grey/100` (gray 2 en Default);
+  - textos y bordes, con los grises de hoy.
+- **`npm run tokens:css`** genera `src/figma/tokens.css`, en bloques `[data-mode]`. Solo
+  lo usan las rutas `/figma`: las piezas aprobadas no se tocan.
+
 ## 2026-11-08 · `npm run encode-cover`, los videos de las portadas (Augusto)
 *Porqué: los exports de Figma Motion no tienen el campo azul de las grabaciones ni
 necesitan la curva de macOS. Un script aparte deja intactos los videos que ya pasaron por

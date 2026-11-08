@@ -1,0 +1,503 @@
+{
+  "BusinessChecking": {
+    "ScreenRegister": {
+      "Stepper": {
+        "label": {
+          "$type": "string",
+          "$value": "Paso 1 de 4 · Registro",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenRegister-Stepper-label)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "Header": {
+        "title": {
+          "$type": "string",
+          "$value": "Registra tu empresa",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenRegister-Header-title)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "description": {
+          "$type": "string",
+          "$value": "Usaremos estos datos para validar tu empresa y crear tu cuenta.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenRegister-Header-description)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "FormRegister": {
+        "BusinessRut": {
+          "label": {
+            "$type": "string",
+            "$value": "RUT de la empresa",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-BusinessRut-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "ApplicantName": {
+          "label": {
+            "$type": "string",
+            "$value": "Nombre del solicitante",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-ApplicantName-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "ApplicantRut": {
+          "label": {
+            "$type": "string",
+            "$value": "RUT del solicitante",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-ApplicantRut-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "Phone": {
+          "prefix": {
+            "$type": "string",
+            "$value": "+56",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-Phone-prefix)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "label": {
+            "$type": "string",
+            "$value": "Teléfono celular",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-Phone-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "Email": {
+          "label": {
+            "$type": "string",
+            "$value": "Correo electrónico",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-Email-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "Consent": {
+          "text": {
+            "$type": "string",
+            "$value": "Acepto el",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-Consent-text)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "link": {
+            "$type": "string",
+            "$value": "tratamiento de mis datos personales",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-Consent-link)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "textEnd": {
+            "$type": "string",
+            "$value": ".",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-Consent-textEnd)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "ButtonContinue": {
+          "label": {
+            "$type": "string",
+            "$value": "Continuar",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenRegister-FormRegister-ButtonContinue-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ScreenOtp": {
+      "Stepper": {
+        "label": {
+          "$type": "string",
+          "$value": "Paso 1 de 4 · Registro",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenOtp-Stepper-label)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "Header": {
+        "title": {
+          "$type": "string",
+          "$value": "Ingresa el código de verificación",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenOtp-Header-title)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "description": {
+          "$type": "string",
+          "$value": "Te enviamos un código de 6 dígitos al +56 9 •••• 4821.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenOtp-Header-description)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "FormOtp": {
+        "Resend": {
+          "label": {
+            "$type": "string",
+            "$value": "¿No te llegó?",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenOtp-FormOtp-Resend-label)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "countdown": {
+            "$type": "string",
+            "$value": "Reenviar código en 0:30",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenOtp-FormOtp-Resend-countdown)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "ButtonChangeNumber": {
+          "label": {
+            "$type": "string",
+            "$value": "Cambiar número",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenOtp-FormOtp-ButtonChangeNumber-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "ButtonContinue": {
+          "label": {
+            "$type": "string",
+            "$value": "Continuar",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenOtp-FormOtp-ButtonContinue-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        }
+      }
+    },
+    "ScreenEvaluation": {
+      "Stepper": {
+        "label": {
+          "$type": "string",
+          "$value": "Paso 2 de 4 · Evaluación",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenEvaluation-Stepper-label)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "Header": {
+        "title": {
+          "$type": "string",
+          "$value": "Conecta tu empresa con el SII",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenEvaluation-Header-title)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "description": {
+          "$type": "string",
+          "$value": "Con tu clave SII revisamos los antecedentes tributarios de tu empresa. No la guardamos.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenEvaluation-Header-description)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "BusinessVerified": {
+        "title": {
+          "$type": "string",
+          "$value": "Empresa verificada",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenEvaluation-BusinessVerified-title)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "detail": {
+          "$type": "string",
+          "$value": "Panadería Los Almendros · 76.482.193-9",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-ScreenEvaluation-BusinessVerified-detail)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "FormEvaluation": {
+        "SiiPassword": {
+          "label": {
+            "$type": "string",
+            "$value": "Clave SII",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-SiiPassword-label)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "showPassword": {
+            "$type": "string",
+            "$value": "Mostrar clave",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-SiiPassword-showPassword)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "AuthorizeSii": {
+          "text": {
+            "$type": "string",
+            "$value": "Autorizo a Banco Norte a",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-AuthorizeSii-text)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "link": {
+            "$type": "string",
+            "$value": "consultar los antecedentes tributarios",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-AuthorizeSii-link)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "textEnd": {
+            "$type": "string",
+            "$value": "de mi empresa en el SII.",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-AuthorizeSii-textEnd)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "AcceptTerms": {
+          "text": {
+            "$type": "string",
+            "$value": "Acepto las",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-text)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "link": {
+            "$type": "string",
+            "$value": "condiciones de la evaluación",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-link)"
+              },
+              "com.figma.type": "string"
+            }
+          },
+          "textEnd": {
+            "$type": "string",
+            "$value": ".",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-textEnd)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        },
+        "ButtonContinue": {
+          "label": {
+            "$type": "string",
+            "$value": "Continuar",
+            "$extensions": {
+              "com.figma.scopes": [
+                "TEXT_CONTENT"
+              ],
+              "com.figma.codeSyntax": {
+                "WEB": "var(--BusinessChecking-ScreenEvaluation-FormEvaluation-ButtonContinue-label)"
+              },
+              "com.figma.type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "com.figma.modeName": "Banco Norte"
+  }
+}
