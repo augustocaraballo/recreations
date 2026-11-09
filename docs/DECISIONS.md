@@ -4,6 +4,22 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-09 · c1-espejo-de-variables, cambio de spec antes del plan (Augusto)
+*Porqué: con tres modos lado a lado, la captura de Figma no se lee a 1040 px. Además, la
+fila que conviene destacar es una donde los modos se ven distintos.*
+- **Lado de Figma:**
+  - se ven solo los modos Default y Banco Cardinal. Norte queda fuera del borde de la
+    captura; no se borra con edición;
+  - la captura se recorta sin la barra de macOS, las pestañas, la columna de íconos ni
+    el ícono de sincronización. Quedan el sidebar de Collections/Groups y la tabla;
+  - nunca se muestra por encima de su tamaño real (está a 2x).
+- **Filas:** de `Stepper / label` a `Phone / label`, recortadas por el borde inferior.
+  Fleet muestra exactamente las mismas filas y en el mismo orden, en modo Banco Cardinal.
+- **Fila destacada:** pasa a ser `Header / title` ("Registra tu empresa" / "Registre su
+  empresa"), en vez de `ButtonContinue / label`.
+- **Descripción del Header:** en Figma sale truncada, y es real. Fleet puede truncarla
+  igual.
+
 ## 2026-11-09 · Specs al archivo de Figma armado (Augusto; reemplaza a la del 8 nov sobre las rutas `/figma`)
 *Porqué: el archivo de Figma ya está armado (TPL - Cuenta corriente + librería Multibrand
 Design System), y las specs y los JSON tienen que decir lo mismo que él.* Aplica a
