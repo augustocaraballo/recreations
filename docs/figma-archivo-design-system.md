@@ -624,6 +624,23 @@ Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/e
 
 ## 8. Rutas de captura `/figma/<Screen>` (8 nov)
 
+**Al 9 nov: el archivo de Figma manda** (TPL - Cuenta corriente + librería Multibrand
+Design System; `DECISIONS.md`, 9 nov). Lo de abajo cuenta cómo se capturó el 8 nov. Las
+rutas siguen igual; el archivo armado ya no es así:
+- **Sin `Body` ni `Container`:** el árbol es `Main > Stepper, Content`. Los forms tienen
+  ancho fijo (480 en Desktop y Tablet, 342 en Mobile) y sus instancias van en FILL.
+- **`SidebarBrand` es obligatorio** en las tres pantallas:
+  - visible en Desktop;
+  - oculto (no borrado) en Tablet y Mobile;
+  - adentro lleva `Photo > [PhotoNorte, PhotoCardinal]` y `Panel > [title, tagline,
+    Steps > Step ×4 > [number, text]]`.
+- **El `Stepper`** se ve en los 3 dispositivos y es responsive.
+- **`data` tiene 42 variables:** las 34 de §3 más `BusinessChecking/SidebarBrand/`
+  (`title`, `tagline`, `steps/1`–`4`, `photoNorte` y `photoCardinal`). Las booleanas
+  muestran la foto de cada banco; en Default no hay foto y queda el color primario sólido.
+  `src/figma/tokens.css` ya las incluye.
+- **El árbol completo** está en `pieces/c1-auditoria-de-layers.md`.
+
 `/figma/<Screen>?device=desktop|tablet|mobile&rec=1`, para `ScreenRegister`,
 `ScreenOtp` y `ScreenEvaluation`. Están enlazadas en `/portadas`, en "Design system
 (Figma)".
@@ -650,7 +667,7 @@ Fuentes: [Turn webpages into editable design layers](https://help.figma.com/hc/e
 Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
   Main
     Stepper › Label 🟡, Track 🟡 › Segment 🟡 ×4
-    Body 🟡              (Augusto: centra el Content en desktop)
+    Body 🟡              (Augusto: centra el Content en desktop; ya no existe en el archivo, 9 nov)
       Content
         [Otp] Icon › Circle 🟡, DeviceMobile 🟡
         Header › Title, Description
@@ -675,9 +692,10 @@ Screen…                  (ScreenRegister · ScreenOtp · ScreenEvaluation)
 
 | | Desktop | Tablet | Mobile |
 | --- | --- | --- | --- |
-| Ancho · alto | 800 × 800 (la vista de portada, sin `SidebarBrand`) | 768 × contenido | 390 × contenido |
+| Ancho · alto | 800 × 800 (la vista de portada, sin `SidebarBrand`; en el archivo, con `SidebarBrand` desde el 9 nov) | 768 × contenido | 390 × contenido |
+| `SidebarBrand` (archivo, 9 nov) | visible | oculto | oculto |
 | Padding del `Main` | 40 · 120 | 40 · 120 | 24 · 24 |
-| `Body` | `flex: 1`, centra el `Content` | crece con el contenido | igual que tablet |
+| `Body` (solo en las rutas; no en el archivo) | `flex: 1`, centra el `Content` | crece con el contenido | igual que tablet |
 | Gap `Stepper` → `Body` | 0 (lo da el centrado) | 40 🟡 | 40 🟡 |
 | Dígito OTP · gap | 56 × 64 · 12 | 56 × 64 · 12 | 44 × 56 · 8 |
 

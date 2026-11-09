@@ -158,6 +158,14 @@
   --BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-link: "condiciones de la evaluación";
   --BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-textEnd: ".";
   --BusinessChecking-ScreenEvaluation-FormEvaluation-ButtonContinue-label: "Continuar";
+  --BusinessChecking-SidebarBrand-title: "Cuenta Corriente Pyme";
+  --BusinessChecking-SidebarBrand-tagline: "Ábrela 100 % en línea en pocos minutos.";
+  --BusinessChecking-SidebarBrand-steps-1: "Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular.";
+  --BusinessChecking-SidebarBrand-steps-2: "La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta.";
+  --BusinessChecking-SidebarBrand-steps-3: "Revisa las condiciones de tu cuenta antes de continuar.";
+  --BusinessChecking-SidebarBrand-steps-4: "Firmarás en línea con tu cédula de identidad y una foto desde tu celular.";
+  --BusinessChecking-SidebarBrand-photoNorte: false;
+  --BusinessChecking-SidebarBrand-photoCardinal: false;
 }
 
 [data-mode="banco-norte"] {
@@ -318,6 +326,14 @@
   --BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-link: "condiciones de la evaluación";
   --BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-textEnd: ".";
   --BusinessChecking-ScreenEvaluation-FormEvaluation-ButtonContinue-label: "Continuar";
+  --BusinessChecking-SidebarBrand-title: "Cuenta Corriente Pyme";
+  --BusinessChecking-SidebarBrand-tagline: "Ábrela 100 % en línea en pocos minutos.";
+  --BusinessChecking-SidebarBrand-steps-1: "Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular.";
+  --BusinessChecking-SidebarBrand-steps-2: "La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta.";
+  --BusinessChecking-SidebarBrand-steps-3: "Revisa las condiciones de tu cuenta antes de continuar.";
+  --BusinessChecking-SidebarBrand-steps-4: "Firmarás en línea con tu cédula de identidad y una foto desde tu celular.";
+  --BusinessChecking-SidebarBrand-photoNorte: true;
+  --BusinessChecking-SidebarBrand-photoCardinal: false;
 }
 
 [data-mode="banco-cardinal"] {
@@ -478,4 +494,12 @@
   --BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-link: "condiciones de la evaluación";
   --BusinessChecking-ScreenEvaluation-FormEvaluation-AcceptTerms-textEnd: ".";
   --BusinessChecking-ScreenEvaluation-FormEvaluation-ButtonContinue-label: "Continuar";
+  --BusinessChecking-SidebarBrand-title: "Cuenta Corriente Pyme";
+  --BusinessChecking-SidebarBrand-tagline: "Ábrala 100 % en línea en pocos minutos.";
+  --BusinessChecking-SidebarBrand-steps-1: "Tenga a mano su cédula de identidad, la clave SII de su empresa y su celular.";
+  --BusinessChecking-SidebarBrand-steps-2: "La evaluación toma menos de un minuto. Su clave SII solo se usa para esta consulta.";
+  --BusinessChecking-SidebarBrand-steps-3: "Revise las condiciones de su cuenta antes de continuar.";
+  --BusinessChecking-SidebarBrand-steps-4: "Firmará en línea con su cédula de identidad y una foto desde su celular.";
+  --BusinessChecking-SidebarBrand-photoNorte: false;
+  --BusinessChecking-SidebarBrand-photoCardinal: true;
 }
