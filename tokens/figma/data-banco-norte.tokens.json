@@ -495,6 +495,108 @@
           }
         }
       }
+    },
+    "SidebarBrand": {
+      "title": {
+        "$type": "string",
+        "$value": "Cuenta Corriente Pyme",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_CONTENT"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--BusinessChecking-SidebarBrand-title)"
+          },
+          "com.figma.type": "string"
+        }
+      },
+      "tagline": {
+        "$type": "string",
+        "$value": "Ábrela 100 % en línea en pocos minutos.",
+        "$extensions": {
+          "com.figma.scopes": [
+            "TEXT_CONTENT"
+          ],
+          "com.figma.codeSyntax": {
+            "WEB": "var(--BusinessChecking-SidebarBrand-tagline)"
+          },
+          "com.figma.type": "string"
+        }
+      },
+      "steps": {
+        "1": {
+          "$type": "string",
+          "$value": "Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-SidebarBrand-steps-1)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "2": {
+          "$type": "string",
+          "$value": "La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-SidebarBrand-steps-2)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "3": {
+          "$type": "string",
+          "$value": "Revisa las condiciones de tu cuenta antes de continuar.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-SidebarBrand-steps-3)"
+            },
+            "com.figma.type": "string"
+          }
+        },
+        "4": {
+          "$type": "string",
+          "$value": "Firmarás en línea con tu cédula de identidad y una foto desde tu celular.",
+          "$extensions": {
+            "com.figma.scopes": [
+              "TEXT_CONTENT"
+            ],
+            "com.figma.codeSyntax": {
+              "WEB": "var(--BusinessChecking-SidebarBrand-steps-4)"
+            },
+            "com.figma.type": "string"
+          }
+        }
+      },
+      "photoNorte": {
+        "$type": "boolean",
+        "$value": true,
+        "$extensions": {
+          "com.figma.codeSyntax": {
+            "WEB": "var(--BusinessChecking-SidebarBrand-photoNorte)"
+          },
+          "com.figma.type": "boolean"
+        }
+      },
+      "photoCardinal": {
+        "$type": "boolean",
+        "$value": false,
+        "$extensions": {
+          "com.figma.codeSyntax": {
+            "WEB": "var(--BusinessChecking-SidebarBrand-photoCardinal)"
+          },
+          "com.figma.type": "boolean"
+        }
+      }
     }
   },
   "$extensions": {

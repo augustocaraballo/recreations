@@ -1,9 +1,8 @@
 # c1-auditoria-de-layers
 
 **Caso 1** · PNG · Producto: `products/fleet.md` §1 y §2; el listado de Componentes de
-`c1-modal-instanciar` (`ComponentList`). **Bloqueada** hasta tener la captura de Figma
-(se arma el archivo con el conector de Figma el mes que Augusto pague Pro, junto con
-`c1-espejo-de-variables`).
+`c1-modal-instanciar` (`ComponentList`). El archivo ya existe (TPL - Cuenta corriente +
+librería Multibrand Design System); falta la captura. Va junto con `c1-espejo-de-variables`.
 
 ## Qué tiene que probar
 Caption (ya escrito): "Recreación de la auditoría de los archivos en producción: los nombres
@@ -23,32 +22,61 @@ Frame normal de 1040 px. Tres capas:
    del frame. Cuenta Banco Norte, espacio Squad Onboarding (la app es suya).
 3. **Líneas** (SVG, 1,5 px, royal 5 con 60 % de opacidad, curvas suaves) de cada layer que
    es componente a su card en Fleet. Los layers que no son componentes (`Main`, `Content`,
-   `Header`, los textos) quedan **sin línea**, en el gris de Figma.
+   `Header`, `Photo`, `Panel`, `Steps`, `Step`, los textos) quedan **sin línea**, en el
+   gris de Figma.
 
-## El archivo de Figma (lo arma Claude con el conector)
+## El archivo de Figma [HECHO, 9 nov]
+Archivo **TPL - Cuenta corriente**, que consume la librería **Multibrand Design System**.
 Nomenclatura de Quest [HECHO]: prefijo solo en `Screen…` y `Form…`; el resto en PascalCase;
-cada campo es un componente con el nombre de su lógica que contiene el input genérico. Es
-el mismo árbol del editor (`c1-arbol-espejo-de-layers`):
+cada campo es un componente con el nombre de su lógica que contiene el input genérico.
+
+**Origen de los componentes:** `Stepper`, `Button…`, `Input` y `Checkbox` vienen de la
+librería. Los forms y los campos (`BusinessRut`, `Consent`…) son componentes locales del
+TPL. Cada campo tiene adentro una instancia de la librería.
+
+**`ScreenRegister`** (propiedad `Device` = Desktop / Tablet / Mobile; `*` = instancia):
 ```
-ScreenRegister            (frame/componente)
-  Main                    (frame)
-    Stepper               (instancia)
-    Content               (frame)
-      Header              (frame)
-        Title             (texto)
-        Description       (texto)
-      FormRegister        (instancia)
-        BusinessRut       (instancia) › Input
-        ApplicantName     (instancia) › Input
-        ApplicantRut      (instancia) › Input
-        Phone             (instancia) › Input
-        Email             (instancia) › Input
-        Consent           (instancia) › Checkbox
-        ButtonContinue    (instancia)
-  SidebarBrand            (instancia)
+ScreenRegister
+  Main
+    Stepper*
+    Content
+      Header
+        Title
+        Description
+      FormRegister*
+        BusinessRut*      > Input*
+        ApplicantName*    > Input*
+        ApplicantRut*     > Input*
+        Phone*            > Input*
+        Email*            > Input*
+        Consent*          > Checkbox*, Label > [Text > text ; Tail > [Link > link ; TextEnd > textEnd]]
+        ButtonContinue*
+  SidebarBrand*
+    Photo
+      PhotoNorte
+      PhotoCardinal
+    Panel
+      title
+      tagline
+      Steps
+        Step ×4 > [number, text]
 ```
-La captura: el panel de layers con este árbol expandido hasta `FormRegister` y sus hijos,
-con `ScreenRegister` sin seleccionar.
+- **Por dispositivo:** los forms tienen ancho fijo (480 en Desktop y Tablet, 342 en
+  Mobile) y las instancias de adentro van en FILL. `SidebarBrand` está visible en Desktop
+  y oculto (no borrado) en Tablet y Mobile. El `Stepper` se ve en los tres y es responsive.
+- **Las otras dos pantallas** siguen el mismo patrón:
+  - `ScreenOtp`: Main > Stepper*, Content > [Icon > DeviceMobile, Circle ; Header > Title,
+    Description ; FormOtp*]; SidebarBrand*.
+  - `ScreenEvaluation`: Main > Stepper*, Content > [Header > Title, Description ;
+    BusinessVerified > CheckCircle, Text ; FormEvaluation*]; SidebarBrand*.
+  - `FormOtp` > OtpCode*, Resend > [label, countdown], Actions > [ButtonChangeNumber*,
+    ButtonContinue*].
+  - `FormEvaluation` > SiiPassword* (> Input*), AuthorizeSii*, AcceptTerms*,
+    ButtonContinue*.
+
+La captura: el panel de layers de `ScreenRegister` (Desktop) expandido hasta
+`FormRegister` y sus hijos, con `BusinessRut > Input` abierto y `ScreenRegister` sin
+seleccionar.
 
 ## La pestaña Figma del listado [HECHO]
 - La misma interfaz que la pestaña UI. Cada componente lleva **el logo de Figma**

@@ -4,6 +4,36 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-09 · Specs al archivo de Figma armado (Augusto; reemplaza a la del 8 nov sobre las rutas `/figma`)
+*Porqué: el archivo de Figma ya está armado (TPL - Cuenta corriente + librería Multibrand
+Design System), y las specs y los JSON tienen que decir lo mismo que él.* Aplica a
+`c1-espejo-de-variables` y `c1-auditoria-de-layers`.
+- **Modo Default de `data`:** queda en español de Chile, con los textos de Norte (tú). Ya
+  no va en inglés como proponía la spec.
+- **Consent:** se parte en 3 variables de `data`: `text`, `link` y `textEnd`.
+- **Ni `Container` ni `Body`:** los dos nodos ya no existen. Esto reemplaza el nodo `Body`
+  de la entrada del 8 nov.
+  - Los forms tienen ancho fijo: 480 en Desktop y Tablet, 342 en Mobile.
+  - Las instancias de adentro de los forms van en FILL.
+- **`SidebarBrand` vuelve y es obligatorio:** visible en Desktop y oculto (no borrado) en
+  Tablet y Mobile. Esto reemplaza el "sin `SidebarBrand`" del 8 nov. El `Stepper` se ve en
+  los 3 dispositivos y es responsive.
+- **Foto del `SidebarBrand`:** cambia por modo con dos booleanas en `data`:
+  - `photoNorte`: Default false, Norte true, Cardinal false;
+  - `photoCardinal`: false, false, true.
+  En Default no hay foto: queda el color primario sólido.
+- **`data` suma `BusinessChecking/SidebarBrand/`:** `title`, `tagline`, `steps/1`–`4`,
+  `photoNorte` y `photoCardinal`. Ahora `data` tiene 42 variables, antes 34.
+  - Los textos salen de `bank.panel` y `bankCardinal.panel` en `src/i18n/es.ts`.
+  - `title` es "Cuenta Corriente Pyme" en los tres modos.
+  - Default lleva los textos de Norte.
+- **Árbol de capas:**
+  - los textos del Header se llaman `Title` y `Description`;
+  - cada campo es un componente local del TPL con una instancia de la librería adentro
+    (`Input` o `Checkbox`);
+  - `Stepper` y los botones vienen de la librería.
+  El árbol completo está en `c1-auditoria-de-layers`.
+
 ## 2026-11-08 · Rutas `/figma/<Screen>` para el archivo de Figma (Augusto)
 *Porqué: capturar con el plugin las 3 pantallas, en 3 dispositivos, con las capas
 nombradas y las variables vinculadas.* Detalle en `figma-archivo-design-system.md` §8.

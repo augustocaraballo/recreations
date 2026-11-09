@@ -1,9 +1,8 @@
 # c1-espejo-de-variables
 
 **Caso 1** · PNG · Producto: `products/fleet.md`; la pestaña Variables de
-`c1-instanciar-y-cambiar-banco`. **Bloqueada** hasta tener la captura de Figma: necesita
-Figma Pro (el plan gratis permite un solo modo por colección). Se arma con el conector de
-Figma el mes de Pro, junto con `c1-auditoria-de-layers`.
+`c1-instanciar-y-cambiar-banco`. El archivo ya existe (TPL - Cuenta corriente + librería
+Multibrand Design System); falta la captura. Va junto con `c1-auditoria-de-layers`.
 
 ## Qué tiene que probar
 Caption (ya escrito): "Recreación de las colecciones de variables en Figma y la pestaña en
@@ -39,24 +38,56 @@ cambio visual ya lo cuenta la pieza estrella.
   árbol abierto. La fila destacada: **`FormRegister / ButtonContinue / label`**, el mismo
   `label: "Continuar"` que muestra el panel de propiedades en `c1-arbol-espejo-de-layers`.
 
+La fuente de los valores es `tokens/figma/data-{default,banco-norte,banco-cardinal}.tokens.json`.
+Si esta tabla y el JSON no coinciden, manda el JSON.
+
 | Variable (dentro de `BusinessChecking / ScreenRegister`) | Default | Banco Norte | Banco Cardinal |
 | --- | --- | --- | --- |
-| `Header / title` | Register your business | Registra tu empresa | Registre su empresa |
-| `Header / description` | We'll use these details to verify your business. | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar su empresa y crear su cuenta. |
-| `FormRegister / BusinessRut / label` | Business ID | RUT de la empresa | RUT de la empresa |
-| `FormRegister / ApplicantName / label` | Applicant name | Nombre del solicitante | Nombre del solicitante |
-| `FormRegister / ApplicantRut / label` | Applicant ID | RUT del solicitante | RUT del solicitante |
-| `FormRegister / Phone / prefix` | +1 | +56 | +56 |
-| `FormRegister / Phone / label` | Mobile phone | Teléfono celular | Teléfono celular |
-| `FormRegister / Email / label` | Email | Correo electrónico | Correo electrónico |
-| `FormRegister / Consent / text` | I agree to the processing of my personal data. | Acepto el tratamiento de mis datos personales. | Acepto el tratamiento de mis datos personales. |
-| `FormRegister / ButtonContinue / label` | Continue | Continuar | Continuar |
-(El modo Default, en inglés y sin país, es una propuesta 🟡: la estructura sin marca.)
+| `Header / title` | Registra tu empresa | Registra tu empresa | Registre su empresa |
+| `Header / description` | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar tu empresa y crear tu cuenta. | Usaremos estos datos para validar su empresa y crear su cuenta. |
+| `FormRegister / BusinessRut / label` | RUT de la empresa | RUT de la empresa | RUT de la empresa |
+| `FormRegister / ApplicantName / label` | Nombre del solicitante | Nombre del solicitante | Nombre del solicitante |
+| `FormRegister / ApplicantRut / label` | RUT del solicitante | RUT del solicitante | RUT del solicitante |
+| `FormRegister / Phone / prefix` | +56 | +56 | +56 |
+| `FormRegister / Phone / label` | Teléfono celular | Teléfono celular | Teléfono celular |
+| `FormRegister / Email / label` | Correo electrónico | Correo electrónico | Correo electrónico |
+| `FormRegister / Consent / text` | Acepto el | Acepto el | Acepto el |
+| `FormRegister / Consent / link` | tratamiento de mis datos personales | tratamiento de mis datos personales | tratamiento de mis datos personales |
+| `FormRegister / Consent / textEnd` | . | . | . |
+| `FormRegister / ButtonContinue / label` | Continuar | Continuar | Continuar |
 
-### Lado de Figma (lo arma Claude con el conector)
+- **Default** está en español de Chile: es la estructura sin marca, con los textos de Norte
+  (tú) [HECHO, 9 nov].
+- **Consent** se parte en tres variables (`text`, `link` y `textEnd`), una por nodo de
+  texto del checkbox (`Text`, `Link` y `TextEnd`).
+
+### El grupo `BusinessChecking / SidebarBrand`
+Es hermano de los grupos `Screen…`, porque el panel de marca es el mismo en las tres
+pantallas. Los textos salen de `bank.panel` (Norte y Default) y de `bankCardinal.panel`
+(Cardinal) en `src/i18n/es.ts`.
+
+| Variable (dentro de `BusinessChecking / SidebarBrand`) | Default | Banco Norte | Banco Cardinal |
+| --- | --- | --- | --- |
+| `title` | Cuenta Corriente Pyme | Cuenta Corriente Pyme | Cuenta Corriente Pyme |
+| `tagline` | Ábrela 100 % en línea en pocos minutos. | Ábrela 100 % en línea en pocos minutos. | Ábrala 100 % en línea en pocos minutos. |
+| `steps / 1` | Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular. | Ten a mano tu cédula de identidad, la clave SII de tu empresa y tu celular. | Tenga a mano su cédula de identidad, la clave SII de su empresa y su celular. |
+| `steps / 2` | La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta. | La evaluación toma menos de un minuto. Tu clave SII solo se usa para esta consulta. | La evaluación toma menos de un minuto. Su clave SII solo se usa para esta consulta. |
+| `steps / 3` | Revisa las condiciones de tu cuenta antes de continuar. | Revisa las condiciones de tu cuenta antes de continuar. | Revise las condiciones de su cuenta antes de continuar. |
+| `steps / 4` | Firmarás en línea con tu cédula de identidad y una foto desde tu celular. | Firmarás en línea con tu cédula de identidad y una foto desde tu celular. | Firmará en línea con su cédula de identidad y una foto desde su celular. |
+| `photoNorte` | false | true | false |
+| `photoCardinal` | false | false | true |
+
+- **Las dos booleanas** controlan la visibilidad de `PhotoNorte` y `PhotoCardinal` dentro
+  de `SidebarBrand > Photo`. En Default las dos son `false`: no hay foto y queda el color
+  primario sólido.
+- **En el JSON**, las booleanas van con `$type: "boolean"` y sin scopes, porque Figma no
+  tiene scopes para booleanas.
+
+### Lado de Figma
 Ventana de variables, colección `data`, columnas **Default · Banco Norte · Banco Cardinal**.
 Sidebar de grupos con `BusinessChecking` › `ScreenRegister` (seleccionado) › `Header`,
-`FormRegister`… Los valores, los de la tabla.
+`FormRegister`…, y `SidebarBrand` como hermano. Los valores, los de la tabla de
+`ScreenRegister`.
 
 ### Lado de Fleet
 La pestaña Variables de la estrella, con: **Colección `data`** · **Modo Banco Cardinal** (el
