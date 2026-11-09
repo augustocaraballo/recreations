@@ -10,3 +10,7 @@ export type Device = (typeof devices)[number]
 export const isFigmaScreen = (name: string | undefined): name is FigmaScreen => figmaScreens.includes(name as FigmaScreen)
 export const deviceOf = (value: string | null): Device => devices.find((d) => d === value) ?? 'desktop'
 export const figmaUrl = (screen: FigmaScreen, device: Device) => `/figma/${screen}?device=${device}&rec=1`
+
+// /figma/c1-espejo-fleet: Fleet's Variables tab with the `data` collection, alone, for
+// Augusto to compose c1-espejo-de-variables in Figma (pieces/c1-espejo-de-variables.md).
+export const fleetVariablesRoute = 'c1-espejo-fleet'

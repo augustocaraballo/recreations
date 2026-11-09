@@ -1,21 +1,19 @@
 import {
-  CaretDownIcon,
   DesktopIcon,
   DeviceMobileIcon,
   DeviceTabletIcon,
   GridFourIcon,
   SquareIcon,
 } from '@phosphor-icons/react'
-import { Fragment, useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { BankScope } from '@/bank/BankScope'
 import { Scaled } from '@/bank/Scaled'
 import { screens, type ScreenName } from '@/bank/screens'
 import { banks, type BankId } from '@/data/app-banco'
 import { styleGroups, type StyleVariable } from '@/data/fleet'
 import { t } from '@/i18n'
-import { cn } from '@/system/lib/utils'
 import { SegmentedControl } from '@/system/SegmentedControl'
-import { Table, TableCell, TableHead, TableRow } from '@/system/Table'
+import { GroupNav, VariablesField, VariablesTable, type GroupNavRow, type VariableGroup } from '@/system/VariablesPanel'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/system/ui/select'
 
 // The app's 8 screens (app-banco.md §4), in flow order.
@@ -58,7 +56,7 @@ export function VariablesTab() {
     <div className="flex min-h-0 flex-1 overflow-hidden">
       <div className="flex w-44 shrink-0 flex-col border-r border-gray-3">
         <div className="flex flex-col gap-3 border-b border-gray-3 p-3">
-          <Field label={variables.collection}>
+          <VariablesField label={variables.collection}>
             <Select defaultValue={collection}>
               <SelectTrigger className="text-caption">
                 <SelectValue />
@@ -67,8 +65,8 @@ export function VariablesTab() {
                 <SelectItem value={collection}>{collection}</SelectItem>
               </SelectContent>
             </Select>
-          </Field>
-          <Field label={variables.mode}>
+          </VariablesField>
+          <VariablesField label={variables.mode}>
             <Select
               value={mode}
               onValueChange={(value: Mode) => {
@@ -85,110 +83,44 @@ export function VariablesTab() {
                 <SelectItem value="cardinal">{banks.cardinal.name}</SelectItem>
               </SelectContent>
             </Select>
-          </Field>
+          </VariablesField>
         </div>
-        <GroupNav />
+        <GroupNav rows={groupRows()} />
       </div>
-      <VariablesTable bank={bank} />
+      <StylesTable bank={bank} />
       <Gallery bank={bank} />
     </div>
   )
 }
 
-// The label in caption semibold (label) gray 7 above the field.
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="text-label text-gray-7">{label}</span>
-      {children}
-    </div>
-  )
-}
-
-// The groups, loose like Figma's sidebar (DESIGN.md › Lista de ítems, árbol): 32 px rows
-// with a chevron column every row keeps, subgroups indented 28 px. Todas is active, on
-// sky 1. Drawn only.
-function GroupNav() {
-  type Row = { label: string; depth: 0 | 1; open?: boolean; active?: boolean }
-  const rows: Row[] = [{ label: t.fleet.flowView.variables.all, depth: 0, active: true }]
+// The groups as rows for GroupNav: Todas active, then each group and its subgroups.
+function groupRows(): GroupNavRow[] {
+  const rows: GroupNavRow[] = [{ label: t.fleet.flowView.variables.all, depth: 0, active: true }]
   for (const group of styleGroups) {
     const [name, sub] = group.path
     if (!rows.some((row) => row.label === name)) rows.push({ label: name, depth: 0, open: sub !== undefined })
     if (sub) rows.push({ label: sub, depth: 1 })
   }
-
-  return (
-    <div className="flex flex-col p-2">
-      {rows.map((row) => (
-        <div
-          key={row.label}
-          className={cn(
-            'flex h-8 items-center gap-1 rounded-sm pr-3 pl-2 text-caption',
-            row.active ? 'bg-sky-1 text-gray-9' : 'text-gray-8 hover:bg-gray-1',
-          )}
-        >
-          <span className={cn('flex w-4 shrink-0', row.depth && 'ml-7')}>
-            {row.open && <CaretDownIcon size={16} className="text-gray-5" />}
-          </span>
-          {row.label}
-        </div>
-      ))}
-    </div>
-  )
+  return rows
 }
 
-// Like Figma's: a header in caption gray 6 with no fill; each group as a row with air
-// above it, its path in gray 6 and the last level in gray 9 semibold; the variables
-// indented, by the name inside the group, in 32 px rows with no lines between them. The
-// default value is the reference from Figma: its hex in gray 5 beside the swatch in its
-// color; the value is the one the team could edit, in gray 9. Unchanged, they match.
-function VariablesTable({ bank }: { bank: BankId }) {
-  const columns = t.fleet.flowView.variables.columns
-
+// The styles table: the value cells show the bank's value with its swatch, font or px.
+function StylesTable({ bank }: { bank: BankId }) {
+  const groups: VariableGroup[] = styleGroups.map((group) => ({
+    path: group.path,
+    rows: group.variables.map((variable) => ({
+      name: variable.name,
+      value: <Value variable={variable} bank={bank} />,
+      defaultValue: <Value variable={variable} bank={bank} />,
+    })),
+  }))
   return (
-    <div className="shrink-0 overflow-hidden border-r border-gray-3" style={{ width: tableWidth }}>
-      <Table className="table-fixed">
-        <colgroup>
-          <col style={{ width: nameColumn }} />
-          <col style={{ width: valueColumn }} />
-          <col style={{ width: valueColumn }} />
-        </colgroup>
-        <thead>
-          <tr>
-            <TableHead className="h-8 bg-transparent pl-4 text-caption text-gray-6">{columns.name}</TableHead>
-            <TableHead className="h-8 bg-transparent text-caption text-gray-6">{columns.value}</TableHead>
-            <TableHead className="h-8 bg-transparent text-caption text-gray-6">{columns.defaultValue}</TableHead>
-          </tr>
-        </thead>
-        <tbody>
-          {styleGroups.map((group) => {
-            const last = group.path[group.path.length - 1]
-            const parents = group.path.slice(0, -1)
-            return (
-              <Fragment key={group.path.join('/')}>
-                <TableRow className="h-10 border-0 hover:bg-transparent">
-                  <TableCell colSpan={3} className="pb-1.5 pl-4 align-bottom text-caption text-gray-6">
-                    {parents.map((part) => `${part} / `)}
-                    <span className="font-semibold text-gray-9">{last}</span>
-                  </TableCell>
-                </TableRow>
-                {group.variables.map((variable) => (
-                  <TableRow key={variable.name} className="h-8 border-0">
-                    <TableCell className="pl-8 text-caption">{variable.name}</TableCell>
-                    <TableCell className="text-caption text-gray-9">
-                      <Value variable={variable} bank={bank} />
-                    </TableCell>
-                    <TableCell className="text-caption text-gray-5">
-                      <Value variable={variable} bank={bank} />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </Fragment>
-            )
-          })}
-        </tbody>
-      </Table>
-    </div>
+    <VariablesTable
+      groups={groups}
+      columns={[nameColumn, valueColumn, valueColumn]}
+      className="border-r border-gray-3"
+      style={{ width: tableWidth }}
+    />
   )
 }
 

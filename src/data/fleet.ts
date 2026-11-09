@@ -3,6 +3,7 @@
 // in both languages. `x` is a node's left edge and `cy` the line its connectors sit on.
 import type { ScreenName } from '@/bank/screens'
 import type { BankId } from '@/data/app-banco'
+import dataCardinal from '../../tokens/figma/data-banco-cardinal.tokens.json'
 
 export type FlowNode =
   | { id: string; kind: 'start' | 'end'; x: number; cy: number }
@@ -323,4 +324,41 @@ export const registerTree: TreeNode = {
     },
     { id: 'node_16', name: 'SidebarBrand', type: 'composite', collapsed: true, props: [device] },
   ],
+}
+
+// The `data` collection in Banco Cardinal mode (pieces/c1-espejo-de-variables.md), read
+// straight from the Figma JSON so it stays the only source. Names and values are data:
+// never translated.
+type DataNode = { $value?: unknown } & { [key: string]: unknown }
+export type DataGroup = { path: string[]; variables: { name: string; value: string }[] }
+export const dataCollection = 'data'
+const dataRoot = dataCardinal as unknown as DataNode
+
+const isToken = (node: unknown): node is DataNode => typeof node === 'object' && node !== null && '$value' in node
+
+// Every group under `path` that holds variables, in the JSON's order, like the rows of
+// Figma's table: BusinessChecking / ScreenRegister / Stepper, then Header…
+export function dataGroups(path: string[]): DataGroup[] {
+  let node = dataRoot
+  for (const key of path) node = node[key] as DataNode
+  const groups: DataGroup[] = []
+  const walk = (group: DataNode, at: string[]) => {
+    const variables = Object.entries(group)
+      .filter(([, child]) => isToken(child))
+      .map(([name, child]) => ({ name, value: String((child as DataNode).$value) }))
+    if (variables.length) groups.push({ path: at, variables })
+    for (const [name, child] of Object.entries(group)) if (!isToken(child)) walk(child as DataNode, [...at, name])
+  }
+  walk(node, path)
+  return groups
+}
+
+// The subgroups of a group (the keys that are not variables), in the JSON's order, for
+// the groups list: BusinessChecking › ScreenRegister, ScreenOtp…
+export function dataSubgroups(path: string[]): string[] {
+  let node = dataRoot
+  for (const key of path) node = node[key] as DataNode
+  return Object.entries(node)
+    .filter(([, child]) => !isToken(child))
+    .map(([name]) => name)
 }

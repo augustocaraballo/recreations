@@ -1,0 +1,282 @@
+/* /figma/c1-espejo-fleet (pieces/c1-espejo-de-variables.md). Hand-written, not Tailwind,
+   for the Figma plugin: only flex and longhand properties (background-color,
+   border-bottom-color, padding-left…). Colors, radii and the font are the variables of
+   src/system/tokens.css. The measures are the ones the Variables tab of
+   c1-instanciar-y-cambiar-banco renders (read from Chrome's computed styles), except two
+   widths: `data`'s names are longer than `styles`', so Sidebar is 200 (176 in the star;
+   a FormRegister row at level 2 needs 182 with its paddings) and VariablesTable 476
+   (436; the ApplicantName group title needs 473). The table, now to Phone / label, sets
+   the height. */
+
+/* The page around #asset is not captured. */
+.fv-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 64px;
+  background-color: #ededed;
+}
+.fv-nav-links {
+  display: flex;
+  gap: 16px;
+  align-self: stretch;
+  font: 14px/20px 'Poppins', sans-serif;
+  color: #515466;
+}
+.fv-nav-links a {
+  color: #3a64ce;
+}
+.fv-asset {
+  display: flex;
+}
+
+/* VariablesTab: the sheet, white with the sheet's radius on its four corners. Width
+   200 (Sidebar) + 476 (VariablesTable) = 676; height hug. */
+.fv-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  border-bottom-left-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
+  background-color: var(--color-gray-0);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: var(--font-weight-normal);
+  color: var(--color-gray-8);
+}
+.fv-sheet * {
+  box-sizing: border-box;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Header › Back, Icon, Title: 45 high, 8 / 16 of padding, gray 3 bottom border. */
+.fv-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  padding-right: 16px;
+  padding-bottom: 8px;
+  padding-left: 16px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--color-gray-3);
+}
+.fv-back {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 4px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--color-gray-3);
+  border-top-left-radius: var(--radius-sm);
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  background-color: var(--color-gray-0);
+}
+.fv-back-icon {
+  color: var(--color-gray-7);
+}
+.fv-title-icon {
+  flex-shrink: 0;
+  color: var(--color-royal-5);
+}
+.fv-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-9);
+  white-space: nowrap;
+}
+
+/* Body › Sidebar, VariablesTable */
+.fv-body {
+  display: flex;
+}
+
+/* Sidebar › Selects (Collection, Mode), GroupNav: 200 wide, gray 3 right border. */
+.fv-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 200px;
+  border-right-width: 1px;
+  border-right-style: solid;
+  border-right-color: var(--color-gray-3);
+}
+.fv-selects {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 12px;
+  padding-right: 12px;
+  padding-bottom: 12px;
+  padding-left: 12px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--color-gray-3);
+}
+.fv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fv-field-label {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-7);
+}
+.fv-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding-right: 12px;
+  padding-left: 12px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--color-gray-3);
+  border-top-left-radius: var(--radius-sm);
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+  background-color: var(--color-gray-0);
+}
+.fv-caret {
+  flex-shrink: 0;
+  color: var(--color-gray-7);
+}
+
+/* GroupNav › Group › Chevron, Label: 32 px rows, each level 28 more to the right. */
+.fv-nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+  padding-right: 8px;
+  padding-bottom: 8px;
+  padding-left: 8px;
+}
+.fv-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding-right: 12px;
+  padding-left: 8px;
+  border-top-left-radius: var(--radius-sm);
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+.fv-depth-1 {
+  padding-left: 36px;
+}
+.fv-depth-2 {
+  padding-left: 64px;
+}
+.fv-active {
+  background-color: var(--color-sky-1);
+  color: var(--color-gray-9);
+}
+.fv-chevron {
+  display: flex;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+.fv-chevron-icon {
+  color: var(--color-gray-5);
+}
+
+/* VariablesTable › TableHeader, Group › GroupTitle, Row. Header 32 with its
+   gray 3 border, group titles 40 with their text at the bottom, rows 32. 476 wide. */
+.fv-table {
+  display: flex;
+  flex-direction: column;
+  width: 476px;
+}
+.fv-table-header {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-bottom-color: var(--color-gray-3);
+}
+.fv-th {
+  padding-right: 12px;
+  padding-left: 12px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-6);
+}
+.fv-th.fv-col-name {
+  padding-left: 16px;
+}
+.fv-group {
+  display: flex;
+  flex-direction: column;
+}
+.fv-group-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+  padding-right: 12px;
+  padding-bottom: 6px;
+  padding-left: 16px;
+}
+.fv-row {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+.fv-cell {
+  padding-right: 12px;
+  padding-left: 12px;
+}
+.fv-name {
+  padding-left: 32px;
+}
+/* Name 120 ("description" needs 117 with its 32 + 12); the values share the rest: 178 each ("Nombre del solicitante" needs 171). */
+.fv-col-name {
+  flex-shrink: 0;
+  width: 120px;
+}
+.fv-col-value {
+  flex-shrink: 0;
+  width: 178px;
+}
+
+/* Text */
+.fv-text {
+  white-space: nowrap;
+}
+.fv-truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fv-semibold {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-9);
+}
+.fv-c-gray-5 {
+  color: var(--color-gray-5);
+}
+.fv-c-gray-6 {
+  color: var(--color-gray-6);
+}
+.fv-c-gray-9 {
+  color: var(--color-gray-9);
+}
