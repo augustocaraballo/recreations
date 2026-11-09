@@ -6,8 +6,11 @@ Este repo solo entrega la interfaz de Fleet, en la ruta `/figma/c1-espejo-fleet`
 capturarla con el plugin. La captura final ya no sale de `npm run capture`.
 
 ## Qué tiene que probar
-Caption (ya escrito): "Recreación de las colecciones de variables en Figma y la pestaña en
-Fleet con los mismos nombres. Diseñé la pestaña de Fleet como espejo de las de Figma."
+Caption (el del sitio, en los MDX del caso 1; 9 nov):
+- **es:** "La misma colección de variables en Figma y en Fleet. Figma muestra todos los
+  modos a la vez. Fleet muestra uno y deja el valor por defecto como referencia."
+- **en:** "The same variable collection in Figma and in Fleet. Figma shows every mode at
+  once. Fleet shows one and keeps the default value as a reference."
 
 Que la pestaña Variables de Fleet copia la estructura de Figma (la misma colección, los
 mismos grupos, los mismos nombres) y se adapta a quien la usa: en Figma los modos están lado
