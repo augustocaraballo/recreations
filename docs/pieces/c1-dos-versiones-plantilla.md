@@ -1,7 +1,13 @@
 # c1-dos-versiones-plantilla
 
-**Caso 1** · PNG · Producto: `products/app-banco.md` (pantallas en Norte y en Cardinal).
-Sección del caso: "Los límites".
+**Caso 1** · SVG (desde Figma) · Producto: `products/app-banco.md` (pantallas en Norte y
+en Cardinal). Sección del caso: "Los límites".
+
+**Lo publicado (9 nov 2026):** Augusto corrigió la lámina en Figma (ajustes menores de
+texto: una cifra mal ubicada) y la exporta desde allá como **SVG de 768 × 450** (viewBox),
+en es y en: texto en contornos, sin imágenes, campo #2A5263. Los archivos son
+`exports/<lang>/c1-dos-versiones-plantilla.svg` y reemplazan a los PNG de 1600 × 1077. La
+composición de abajo describe la versión en código, que sirvió de base.
 
 ## Qué tiene que probar
 Caption (ya escrito): "Recreación de la misma plantilla en dos bancos. Los dos primeros
@@ -96,4 +102,5 @@ arriendo mensual en UF y comisión por venta). Precios ficticios dentro del rang
 - [x] `ScreenTerminals` en Cardinal, con usted, el total y la comisión; las cards con
   cantidad mayor que 0, con borde en `accent`.
 - [x] `npm run check` pasa; `npm run shot` en es y en.
-- [x] `npm run capture` en es y en (1600 × 1077).
+- [x] ~~`npm run capture` en es y en (1600 × 1077).~~ Reemplazado por el SVG de Figma
+  (768 × 450), en es y en.
