@@ -4,6 +4,68 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-09 · c1-espejo-de-variables aprobada y c1-dos-versiones-plantilla corregida, las dos desde Figma (Augusto)
+*Porqué: las dos composiciones se ajustaron a mano en Figma, así que su export sale de
+allá y no de `npm run capture`.*
+- **c1-espejo-de-variables: aprobada.** La composición final la armó Augusto en Figma:
+  - **a la izquierda, Figma**, con su selección real en `Header / title`;
+  - **a la derecha, Fleet**, capturado desde `/figma/c1-espejo-fleet`, con la misma banda
+    azul en esa fila.
+
+  Se exporta como **PNG desde Figma**: 1600 × 732, es y en del mismo tamaño, y el campo
+  en #2A5263 medido en Chrome. Los archivos están en `exports/<lang>/c1-espejo-de-variables.png`.
+- **c1-dos-versiones-plantilla: corregida** en Figma por Augusto.
+  - **Qué cambió:** ajustes menores en el texto (una cifra mal ubicada).
+  - **Formato:** se exporta como **SVG desde Figma**: viewBox de 768 × 450 en es y en, texto
+    en contornos (sin fuentes), sin imágenes y campo en #2A5263. Los archivos están en
+    `exports/<lang>/c1-dos-versiones-plantilla.svg` y reemplazan a los PNG de 1600 × 1077.
+    Pesan ~550 KB (es) y ~500 KB (en).
+
+## 2026-11-09 · c1-espejo-de-variables, la compone Augusto en Figma (Augusto; manda sobre las dos de abajo)
+*Porqué: la composición (dos interfaces, campo, títulos y resaltado) se ajusta mejor a mano
+en Figma que iterando en código.*
+- **Composición en Figma:** Augusto arma Figma + Fleet lado a lado, el contorno en
+  `Header / title`, el campo y los títulos, y exporta el PNG. La captura final ya no sale
+  de `npm run capture`.
+- **Este repo entrega solo Fleet**, en la ruta `/figma/c1-espejo-fleet` (`?lang=en`,
+  `?rec=1`), para capturarla con el plugin.
+  - Es una réplica de la pestaña Variables de la estrella con la colección `data`:
+    encabezado, Colección y Modo, árbol de grupos y tabla. No lleva galería ni contorno.
+  - **Filas:** de `Stepper / label` a `Phone / label`, las mismas de la captura de Figma
+    (Augusto). Manda sobre el "hasta `BusinessRut / label`" de las entradas de abajo.
+  - Mide 676 × 573, con la hoja blanca, radio 16 y alto hug. El alto lo da la tabla.
+  - La columna izquierda mide 200 y la tabla 476, con columnas de 120 + 178 + 178 (en la
+    estrella son 176 y 436), porque los nombres de `data` no caben. Las demás medidas son
+    las de la estrella.
+  - Usa marcado propio para el plugin (flex, `aria-label`, propiedades completas), no
+    `VariablesPanel`, que dibuja con `<table>` y atajos de Tailwind.
+- **Se descarta la lámina en código:** se revierte `c1-dos-versiones-plantilla` y se
+  borran `FieldComparison`, la pieza `src/pieces/c1-espejo-de-variables/` y los textos
+  "Figma" / "Fleet UI".
+- **Sigue `VariablesPanel`** en `src/system/`. La estrella lo usa, y sus capturas son
+  idénticas byte a byte a las de antes del cambio.
+- **`src/assets/figma/variables-data.png`** va en el repo: es la fuente del lado de Figma.
+
+## 2026-11-09 · c1-espejo-de-variables, lámina de comparación (Augusto; manda sobre la entrada de abajo)
+*Porqué: "uno sobre otro" no se leía como comparación. El formato comparativo ya existe
+(`c1-dos-versiones-plantilla`) y la captura nueva, sin sidebar, cabe en una hoja.*
+- **Descarta "uno sobre otro" y la hoja única.**
+  - Va como las piezas comparativas: campo azul, dos hojas lado a lado, título y
+    subtítulo encima de cada una, y una línea divisoria al medio.
+  - Se usa el componente existente; si hace falta, la excepción panorámica de 1280.
+- **Izquierda:** la captura nueva de Figma, sin sidebar: solo la tabla. Título "Figma",
+  subtítulo "Multibrand Design System".
+- **Derecha:** Fleet en modo Banco Cardinal, sin la columna de grupos: el select de Modo
+  arriba, el breadcrumb y la tabla con las mismas filas (`Stepper / label` a
+  `BusinessRut / label`). Título "Fleet UI", subtítulo "Banco Cardinal".
+- **Títulos y subtítulos:** son nombres propios, iguales en es y en, pero van en los
+  archivos de idioma.
+- **Resaltado de `Header / title`:** en Figma quedó corrido, porque se cambió la captura y
+  los offsets eran de la anterior. Se mide sobre la captura nueva y se verifica con
+  `npm run shot`: tiene que calzar con la fila en los dos lados.
+- **Siguen vigentes de la entrada de abajo:** Default y Cardinal, las filas, el
+  contorno sky 5 de 2 px y `VariablesPanel` en `src/system/`.
+
 ## 2026-11-09 · c1-espejo-de-variables, cambio de spec antes del plan (Augusto)
 *Porqué: con tres modos lado a lado, la captura de Figma no se lee a 1040 px. Además, la
 fila que conviene destacar es una donde los modos se ven distintos.*
@@ -13,8 +75,18 @@ fila que conviene destacar es una donde los modos se ven distintos.*
   - la captura se recorta sin la barra de macOS, las pestañas, la columna de íconos ni
     el ícono de sincronización. Quedan el sidebar de Collections/Groups y la tabla;
   - nunca se muestra por encima de su tamaño real (está a 2x).
-- **Filas:** de `Stepper / label` a `Phone / label`, recortadas por el borde inferior.
-  Fleet muestra exactamente las mismas filas y en el mismo orden, en modo Banco Cardinal.
+- **Composición** (plan aprobado): uno sobre otro. Lado a lado, la captura quedaba a 0,5×
+  y no se leía.
+  - Figma va arriba a 1x y Fleet abajo, con los grupos bajo los grupos y la tabla bajo
+    la tabla.
+  - Va en la hoja de siempre, sin etiquetas "Figma" ni "Fleet UI".
+  - El código de la pestaña pasa a `src/system/VariablesPanel.tsx`, compartido con la
+    estrella.
+- **Filas:** de `Stepper / label` a `FormRegister / BusinessRut / label`, en los dos
+  lados. La captura se recorta justo después de esa fila. Fleet muestra exactamente las
+  mismas filas y en el mismo orden, en modo Banco Cardinal.
+- **Resaltado:** la fila destacada lleva un contorno sky 5 de 2 px y radio 4, igual en
+  los dos lados. En Figma va como una capa sobre la imagen.
 - **Fila destacada:** pasa a ser `Header / title` ("Registra tu empresa" / "Registre su
   empresa"), en vez de `ButtonContinue / label`.
 - **Descripción del Header:** en Figma sale truncada, y es real. Fleet puede truncarla

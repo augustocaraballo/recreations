@@ -42,7 +42,8 @@ piezas que las reusan.
 | 6 | `c1-instanciar-y-cambiar-banco` | MP4 | Arranca después del loading del modal: listado con lo instanciado, Configuración y Variables (tabla, galería y selector de modo) | ✅ |
 | 7 | `c1-dos-versiones-plantilla` | PNG | El paso de oferta en dos apps: dos recortes sobre el campo | ✅ |
 | 8 | `c1-arbol-espejo-de-layers` | MP4 | Editor: árbol de nodos, visualizador con contorno y hover cruzado, panel de propiedades; íconos de Compuesto y Basic | ✅ |
-| 9 | `c1-auditoria-de-layers`, `c1-espejo-de-variables` | PNG | Captura real de Figma (archivo ficticio) + lado de Fleet. El archivo ya existe (TPL - Cuenta corriente + librería Multibrand Design System); falta la captura | ⏳ |
+| 9 | `c1-espejo-de-variables` | PNG (desde Figma) | Compuesta por Augusto en Figma: la captura de variables de Figma + Fleet desde `/figma/c1-espejo-fleet` (réplica de la pestaña Variables con `data`). Exportada a 1600 × 732 | ✅ |
+| 9b | `c1-auditoria-de-layers` | PNG | Captura real de Figma (archivo ficticio) + lado de Fleet. El archivo ya existe (TPL - Cuenta corriente + librería Multibrand Design System); falta la captura | ⏳ |
 | 10 | `c1-portadas` | PNG (14) | Modo Default de la app y vista de portada (sin foto, 800 × 800, Continuar activo); `npm run covers`; suma ScreenRegister + Cardinal | 👀 |
 | 11 | `portadas` (assets para Figma) | Rutas, sin export | `/portadas` (guía), un asset por URL y estado, `/sitio-cardinal` y la tabla de variables de c2 (`docs/portadas-assets.md`) | 👀 |
 

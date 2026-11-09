@@ -1,8 +1,9 @@
 # c1-espejo-de-variables
 
 **Caso 1** · PNG · Producto: `products/fleet.md`; la pestaña Variables de
-`c1-instanciar-y-cambiar-banco`. El archivo ya existe (TPL - Cuenta corriente + librería
-Multibrand Design System); falta la captura. Va junto con `c1-auditoria-de-layers`.
+`c1-instanciar-y-cambiar-banco`. **La compone Augusto en Figma** y exporta el PNG (9 nov).
+Este repo solo entrega la interfaz de Fleet, en la ruta `/figma/c1-espejo-fleet`, para
+capturarla con el plugin. La captura final ya no sale de `npm run capture`.
 
 ## Qué tiene que probar
 Caption (ya escrito): "Recreación de las colecciones de variables en Figma y la pestaña en
@@ -12,29 +13,64 @@ Que la pestaña Variables de Fleet copia la estructura de Figma (la misma colecc
 mismos grupos, los mismos nombres) y se adapta a quien la usa: en Figma los modos están lado
 a lado; en Fleet se elige uno y se ve el valor por defecto como referencia.
 
-## Composición
+## Composición (Augusto, en Figma)
 Una sola imagen, **tabla contra tabla**, minimalista. La galería de pantallas no va: el
-cambio visual ya lo cuenta la pieza estrella.
-- **Izquierda: captura real de la ventana de variables de Figma** del archivo central
-  ficticio (`src/assets/figma/variables-data.png`, a 2x).
-  - **Recorte:** sin la barra de macOS, las pestañas, la columna de íconos (File,
-    Agents…) ni el ícono de sincronización de abajo. Quedan el sidebar de
-    Collections/Groups y la tabla.
-  - **Sin agrandar:** la captura se muestra como máximo a su tamaño real (1x).
-  - **Solo Default y Banco Cardinal** (Augusto, 9 nov), por legibilidad. Norte queda
-    fuera del borde de la captura; no se borra con edición.
-- **Derecha: la pestaña Variables de Fleet** (la de la estrella) en vista **solo tabla**,
-  recortada a la columna izquierda (selects y grupos) y la tabla.
-- Los dos lados a la misma altura, con **el mismo grupo seleccionado** y las mismas filas en
-  el mismo orden, para que el ojo compare solo. Sin líneas por ahora; Claude Code puede
-  proponer un recurso mínimo (p. ej. la misma fila resaltada en los dos lados) y Augusto lo
-  decide al verlo.
-- **Filas** (Augusto, 9 nov): de `Stepper / label` a `Phone / label`, las que trae la
-  captura, recortadas por el borde inferior. Fleet muestra exactamente las mismas filas y
-  en el mismo orden, en modo Banco Cardinal.
-- **La descripción del Header** sale truncada en Figma, y es real, no un error. Fleet
-  puede truncarla igual.
-- Si a 1040 px las dos tablas no se leen, evaluar la excepción panorámica (1280) y decirlo.
+cambio visual ya lo cuenta la pieza estrella. **La arma Augusto en Figma** (9 nov; descarta
+la hoja única, "uno sobre otro" y la lámina hecha en código):
+- **Figma y Fleet lado a lado,** sobre el campo, con título y subtítulo encima de cada
+  hoja.
+- **El contorno de `Header / title`** en los dos lados.
+- **Exporta el PNG.**
+
+Los insumos son dos:
+- **Lado de Figma:** `src/assets/figma/variables-data.png`, la captura real a 2x, sin
+  sidebar. Muestra Default y Banco Cardinal (Norte queda fuera del borde; no se borra con
+  edición) y las filas de `Stepper / label` a `FormRegister / Phone / label`. La
+  descripción del Header sale truncada, y es real.
+- **Lado de Fleet:** la ruta `/figma/c1-espejo-fleet` (abajo), que Augusto captura con el
+  plugin de Figma.
+
+## La ruta `/figma/c1-espejo-fleet` (9 nov)
+`?lang=en` y `?rec=1` funcionan como en las otras rutas `/figma`. El código está en
+`src/figma/FleetVariables.tsx` y `fleet-variables.css`, cargado aparte (`lazy`).
+- **Contenido:** una réplica de la pestaña Variables de la estrella, con la misma
+  estructura y las mismas medidas, pero con la colección `data` y sin la galería.
+  - **Encabezado:** atrás, ícono de plantilla y "Cuenta corriente para empresas".
+  - **Columna izquierda:** Colección = `data` y Modo = Banco Cardinal. Debajo, el árbol
+    de grupos: Todas · BusinessChecking (abierto) › ScreenRegister (activo) › Stepper,
+    Header, FormRegister · ScreenOtp · ScreenEvaluation · SidebarBrand, en el orden de
+    Figma.
+  - **Tabla:** Nombre · Valor · Por defecto, de `Stepper / label` a `Phone / label`: las
+    mismas filas que la captura de Figma (Stepper, Header, BusinessRut, ApplicantName,
+    ApplicantRut y Phone con `prefix` y `label`). Lleva los valores de Cardinal de
+    `data-banco-cardinal.tokens.json` en las dos columnas, con Por defecto en gris. La
+    descripción va truncada con …, que puede no llegar a Figma; allá lo arregla Augusto.
+  - **Sin contorno** en `Header / title`: lo pone Augusto en Figma.
+- **Hoja:** blanca, radio 16 en las cuatro esquinas y alto hug. Mide **676 × 573**:
+  - el encabezado tiene 45 de alto;
+  - la columna izquierda mide 200 y la tabla 476, con columnas de 120 + 178 + 178;
+  - el alto lo da la tabla (528), más alta que el árbol de grupos.
+- **Anchos distintos a la estrella** (176 y 436): los nombres de `data` son más largos
+  que los de `styles`.
+  - Una fila de FormRegister en el nivel 2 necesita 182.
+  - El título del grupo ApplicantName necesita 473.
+  - "Nombre del solicitante" necesita 171 en las columnas de valor.
+  Las demás medidas son las de la estrella, leídas de sus estilos calculados en Chrome.
+- **Reglas del plugin:**
+  - cada nodo lleva su nombre de capa en `aria-label`;
+  - el layout es solo flex, con propiedades CSS completas;
+  - ningún nodo es un envoltorio del mismo tamaño que su padre.
+  ```
+  VariablesTab
+    Header > Back > ArrowLeft ; Icon ; Title
+    Body
+      Sidebar
+        Selects > Collection, Mode (cada uno > Label, Select > Value, Caret)
+        GroupNav > Group ×9 > Chevron, Label
+      VariablesTable
+        TableHeader > Name, Value, Default
+        Group ×3 > GroupTitle > Path, Current ; Row > Name, Value, Default
+  ```
 
 ## La colección `data` [HECHO, Augusto 28 oct y caso 2]
 - Las variables vivían en un **archivo central** aparte, publicado como librería que
@@ -95,20 +131,6 @@ pantallas. Los textos salen de `bank.panel` (Norte y Default) y de `bankCardinal
 - **En el JSON**, las booleanas van con `$type: "boolean"` y sin scopes, porque Figma no
   tiene scopes para booleanas.
 
-### Lado de Figma
-Ventana de variables, colección `data`. Se ven las columnas **Default · Banco Cardinal**;
-Norte existe, pero queda fuera del borde de la captura. Sidebar de grupos con
-`BusinessChecking` › `ScreenRegister` (seleccionado) › `Stepper`, `Header`,
-`FormRegister`, y `SidebarBrand` como hermano. Los valores, los de la tabla de
-`ScreenRegister`, de `Stepper / label` a `Phone / label`.
-
-### Lado de Fleet
-La pestaña Variables de la estrella, con: **Colección `data`** · **Modo Banco Cardinal** (el
-banco al que Squad Cuentas acaba de cambiar), los grupos (`BusinessChecking` ›
-`ScreenRegister` activo) y la tabla **Nombre · Valor · Valor por defecto**, con los valores
-de Cardinal en las dos columnas (sin ediciones). Breadcrumb "data / BusinessChecking /
-ScreenRegister".
-
 ## Coherencia con la estrella
 El select de Modo de la pestaña Variables lista los modos de la colección: **Default, Banco
 Norte y Banco Cardinal** (actualizar `c1-instanciar-y-cambiar-banco`: la toma sigue
@@ -120,10 +142,16 @@ no se traducen en la interfaz (son datos); en la versión en inglés de la pieza
 Fleet muestra la misma tabla.
 
 ## Checklist
-- [ ] Captura de Figma real, recortada (sin barra de macOS, pestañas, íconos ni
-  sincronización), con Default y Banco Cardinal, a 1x como máximo.
-- [ ] Mismo grupo, mismas filas (`Stepper / label` a `Phone / label`), mismo orden en los
-  dos lados.
-- [ ] Fleet con un solo modo (Banco Cardinal) y la columna Valor por defecto.
-- [ ] La fila `Header / title` se reconoce en los dos lados.
-- [ ] `npm run check` pasa; `npm run capture` en es y en.
+**En este repo (la ruta):**
+- [ ] Réplica de la pestaña Variables de la estrella con `data`: encabezado, Colección y
+  Modo, árbol de grupos y tabla.
+- [ ] Filas de `Stepper / label` a `Phone / label` (las de la captura de Figma), con
+  Cardinal en las dos columnas.
+- [ ] Sin contorno, con `aria-label` en cada nodo, solo flex y propiedades completas.
+- [ ] Nada se desborda; solo la descripción se trunca.
+- [ ] `npm run check` pasa. La ruta funciona en es y en.
+
+**En Figma (Augusto):**
+- [ ] Figma y Fleet lado a lado, con el mismo grupo y las mismas filas.
+- [ ] El contorno de `Header / title` en los dos lados.
+- [ ] PNG exportado.
