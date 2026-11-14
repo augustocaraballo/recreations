@@ -49,6 +49,11 @@ piezas que las reusan.
 
 Las specs se escriben una a una: del caso 1 existen `pieces/base-app-banco.md`, `pieces/c1-flujo-en-fleet-ui.md`, `pieces/c1-otp-como-nodo.md`, `pieces/c1-modal-instanciar.md` y `pieces/c1-instanciar-y-cambiar-banco.md`.
 
+## Caso 2 · Skill de modo de marca
+| Orden | Pieza | Tipo | Construye | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | `c2-skill-a-modo-figma` | MP4 (apps reales) | Grabación de Claude desktop y Figma: la skill lee `/sitio-cardinal`, entrega el JSON, se importa a `styles`, se publica la librería y la plantilla pasa a Cardinal. Sin código: `encode.sh --full`, cortes en `DECISIONS.md` (14 nov) | ✅ es |
+
 ## Video de las portadas (`npm run encode-cover`) ✅
 Construido el 8 nov 2026, sobre el plan del 2 nov (con los ajustes del 8 nov en
 `DECISIONS.md`). Cuatro videos: `c1-portada` y `c2-portada` (uno para los dos temas) y

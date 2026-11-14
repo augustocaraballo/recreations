@@ -4,6 +4,22 @@ Una entrada por decisión: fecha, qué y porqué. La más reciente va arriba y m
 Si una corrección es una regla general, también se actualiza `DESIGN.md` en el mismo
 commit. Claude lee solo las 10 entradas más recientes.
 
+## 2026-11-14 · c2-skill-a-modo-figma: grabación de apps reales, con `--full` y tolerancia ±5 (Augusto)
+*Porqué: el video graba Claude desktop y Figma, no una pieza en `?rec=1`. No hay campo
+`#2A5263` que encontrar ni carpeta en `src/pieces/`, y esas apps no renderizan el color
+como Chrome, que es con lo que se calibró la curva.*
+- **`encode.sh --full`:** deja la pantalla completa y saca el alto de la grabación
+  (3024 × 1724 → 1600 × 912). No pide la carpeta de la pieza.
+- **Excepción de color para grabaciones de apps reales (Figma y Claude desktop):** se usa
+  la curva de siempre y la tolerancia es **±5** en vez de ±2. Medido en Chrome en el
+  último cuadro: el lienzo de Figma `#F5F5F5` sale `#FAFAFA`, el blanco sale `#FFFFFF` y el
+  primary de Cardinal `#B33F76` sale `#B04279` (`#AF4178` en el póster). Sin la curva,
+  el desvío llegaba a 12.
+- **Cortes de la toma** (tiempos de la grabación): 10,35–20,2 (después de "Loading a
+  skill"), 22,2–52,15 (quedan 2 s de "Running a command" y salta al JSON), 60,1–61,6
+  (diálogo de guardado), 84,4–88 ("Publishing library") y 97,2–98,7 ("Updating assets").
+  `--hold-start 1.5`, `--speed 1.3` y `--end 115.34` (3 s después del último cuadro).
+
 ## 2026-11-09 · c1-espejo-de-variables aprobada y c1-dos-versiones-plantilla corregida, las dos desde Figma (Augusto)
 *Porqué: las dos composiciones se ajustaron a mano en Figma, así que su export sale de
 allá y no de `npm run capture`.*
