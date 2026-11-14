@@ -26,6 +26,24 @@ como Chrome, que es con lo que se calibró la curva.*
   video y póster. Revisadas las cuatro esquinas en el primer cuadro, en Figma y en el
   último, y su píxel en todo el video: nunca aparece el fondo.
 
+## 2026-11-09 · c1-auditoria-de-layers, la compone Augusto en Figma (Augusto; manda sobre la spec original)
+*Porqué: el mismo esquema que `c1-espejo-de-variables`. Las líneas entre layers y cards se
+ajustan mejor a mano, y el export sale de Figma.*
+- **Composición y líneas en Figma:** el panel de layers a la izquierda, Fleet a la derecha
+  y las líneas de cada layer que es componente a su card. Se exporta en **SVG** desde Figma:
+  es, en y mobile. Se descarta el frame de 1040 hecho en código.
+- **Este repo entrega la ruta `/figma/c1-auditoria-fleet`:** el listado de Componentes
+  en su pestaña Figma, solo, sin `AppShell` ni `FleetSidebar`. Va sin título ni líneas.
+  - Las miniaturas van en Norte.
+  - **Cards:** las cinco del árbol, con una versión cada una y **"Al día"** en todas.
+    Ninguna lleva "Cambios sin traer".
+  - **Versiones:** los valores los aprobó Augusto. La última de cada componente es
+    anterior a la v2.1 de la plantilla en UI.
+  - **FormRegister:** el form recortado de `src/figma/Screens.tsx`, en vez del ícono del
+    tipo.
+- **Las cards miden 736 en vez de 696:** con el badge en lugar del punto, la fecha de la
+  versión necesitaba 40 px más en inglés. La hoja mide 784 × 1527.
+
 ## 2026-11-09 · c1-espejo-de-variables aprobada y c1-dos-versiones-plantilla corregida, las dos desde Figma (Augusto)
 *Porqué: las dos composiciones se ajustaron a mano en Figma, así que su export sale de
 allá y no de `npm run capture`.*
