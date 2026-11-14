@@ -18,7 +18,8 @@ como Chrome, que es con lo que se calibró la curva.*
 - **Cortes de la toma** (tiempos de la grabación): 10,35–20,2 (después de "Loading a
   skill"), 22,2–52,15 (quedan 2 s de "Running a command" y salta al JSON), 60,1–61,6
   (diálogo de guardado), 84,4–88 ("Publishing library") y 97,2–98,7 ("Updating assets").
-  `--hold-start 1.5`, `--speed 1.3` y `--end 115.34` (3 s después del último cuadro).
+  `--hold-start 1.5`, `--speed 1.4` y `--end 115.34` (3 s después del último cuadro).
+  Dura 51,6 s. "Loading a skill" se ve ~1 s.
 
 ## 2026-11-09 · c1-espejo-de-variables aprobada y c1-dos-versiones-plantilla corregida, las dos desde Figma (Augusto)
 *Porqué: las dos composiciones se ajustaron a mano en Figma, así que su export sale de
