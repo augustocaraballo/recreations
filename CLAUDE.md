@@ -50,9 +50,15 @@ Lee solo lo que la tarea necesita. Cada archivo de más gasta tokens.
 ### Si la pieza es video
 - Grabo con Cmd+Shift+5 en Chrome, pantalla completa, en `?rec=1`, y recorto en
   QuickTime. No cambio nada de color: la curva de `encode.sh` vale para todos los videos.
-- Comando: `npm run encode -- <grabación> <id> [--lang en] [--hold-start s] [--end s] [--cut a-b] [--speed f]`.
+- Comando: `npm run encode -- <grabación> <id> [--lang en] [--hold-start s] [--end s] [--cut a-b]… [--speed f] [--full]`.
   Siempre con `--`; sin él, npm se come las opciones. Lo mismo en
-  `npm run capture -- <id> --lang en`.
+  `npm run capture -- <id> --lang en`. `--cut` se repite, uno por tramo.
+- **Grabaciones de apps reales** (Figma, Claude desktop), no de una pieza en `?rec=1`:
+  van con `--full`. No busca el frame: deja la pantalla completa y saca el alto de la
+  grabación (3024 × 1724 da 1600 × 912). La pieza no necesita carpeta en `src/pieces/`.
+  La curva de color es la misma, y la tolerancia al verificar es ±5 en vez de ±2: se
+  miden colores conocidos de la app (por ejemplo, el lienzo de Figma y el primary del
+  banco), porque no hay campo ni hoja. Ver `DECISIONS.md` (14 nov).
 - Ritmo por defecto: 1,5 s quieto al inicio, unos 3 s quietos después de la última acción
   y más de 5 s en total (así el sitio muestra el botón de pausa). Si la toma no los trae,
   ajústalos con `--hold-start` y `--end` (y `--cut` para acortar en el medio), sin
@@ -61,7 +67,8 @@ Lee solo lo que la tarea necesita. Cada archivo de más gasta tokens.
   Máximo 1,4×, y un factor menor si hay un arrastre.
 - Verificación obligatoria antes de pasármelo:
   - campo, hoja y un color de acento medidos **en Chrome** (Playwright con
-    `channel: 'chrome'`), no en Vista Previa ni con ffmpeg, a ±2 del token;
+    `channel: 'chrome'`), no en Vista Previa ni con ffmpeg, a ±2 del token (±5 en
+    grabaciones de apps reales, con `--full`);
   - MP4 y póster de 1600 × el alto exacto del frame;
   - póster sin etiquetas de color;
   - confirmar, mirando los cuadros, que la última acción se ve completa antes del quieto

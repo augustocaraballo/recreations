@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Turns a screen recording of a piece into the site's MP4 and poster.
-#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]
+#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>] [--full]
 #     --hold-start <s>  shows the first frame for <s> extra seconds at the start
 #     --end <s>         cuts the recording at <s> seconds (of the recording, before the hold)
 #     --cut <a>-<b>     removes seconds <a> to <b> of the recording and joins what is left;
@@ -9,6 +9,10 @@
 #                       last frame (the last change on screen, cursor included). The still
 #                       after it (up to --end) and --hold-start keep their length. Up to 1.4;
 #                       takes with a drag, a lower factor.
+#     --full            for recordings of real apps (Figma, Claude desktop), not of a piece:
+#                       keeps the whole screen, with no frame to find, and takes the output
+#                       height from the recording (3024 × 1724 gives 1600 × 912). The piece
+#                       needs no folder in src/pieces/. Same color curve as the rest.
 # Finds the frame (the #2A5263 field on the white page of ?rec=1) in the first frame of
 # the recording, crops to it, corrects the color of macOS recordings, scales to 1600 px
 # wide and encodes with the site's specs: H.264, 30 fps, no audio, yuv420p, faststart,
@@ -25,7 +29,7 @@ set -euo pipefail
 CURVES="r='0.0000/0.0000 0.0745/0.0941 0.1020/0.1333 0.1333/0.1647 0.1882/0.2235 0.2706/0.3176 0.8471/0.8627 0.9843/1.0000 1.0000/1.0000':g='0.0000/0.0000 0.1020/0.1412 0.1882/0.2353 0.2706/0.3255 0.4392/0.4902 0.8667/0.8745 0.9843/1.0000 1.0000/1.0000':b='0.0000/0.0000 0.1294/0.1961 0.2353/0.2980 0.3294/0.3941 0.6784/0.7216 0.9059/0.9333 0.9843/1.0000 1.0000/1.0000'"
 
 usage() {
-  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>]" >&2
+  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>] [--full]" >&2
   exit 1
 }
 
@@ -36,6 +40,7 @@ hold=0
 end=""
 cuts=()
 speed=1
+full=0
 [ -n "$input" ] && [ -n "$id" ] || usage
 shift 2
 while [ $# -gt 0 ]; do
@@ -44,21 +49,28 @@ while [ $# -gt 0 ]; do
     --hold-start) hold="${2:-}"; shift 2 ;;
     --end) end="${2:-}"; shift 2 ;;
     --cut) [[ "${2:-}" =~ ^[0-9.]+-[0-9.]+$ ]] || usage; cuts+=("$2"); shift 2 ;;
+    --full) full=1; shift ;;
     --speed) [[ "${2:-}" =~ ^[0-9]*\.?[0-9]+$ ]] || usage; speed="$2"; shift 2 ;;
     *) usage ;;
   esac
 done
 [ "$lang" = "es" ] || [ "$lang" = "en" ] || { echo "Unknown language: $lang" >&2; exit 1; }
 [ -f "$input" ] || { echo "No such recording: $input" >&2; exit 1; }
-[ -f "src/pieces/$id/index.tsx" ] || { echo "Unknown piece: $id" >&2; exit 1; }
+[ "$full" = 1 ] || [ -f "src/pieces/$id/index.tsx" ] || { echo "Unknown piece: $id" >&2; exit 1; }
 command -v ffmpeg > /dev/null || { echo "ffmpeg is missing: brew install ffmpeg" >&2; exit 1; }
 awk -v f="$speed" 'BEGIN { exit !(f > 0) }' || usage
 awk -v f="$speed" 'BEGIN { exit !(f > 1.4) }' && echo "Warning: --speed $speed is over 1.4, hard to follow." >&2
 
 # The output keeps the frame's proportion: 1600 × (1600 / 1040 × frame height), rounded
 # to the nearest even number (yuv420p needs one): 672 gives 1033.8, so 1034, not 1032.
-frame_h="$(grep -oE 'height: [0-9]+' "src/pieces/$id/index.tsx" | head -1 | grep -oE '[0-9]+')"
-out_h=$(((1600 * frame_h + 1040) / 2080 * 2))
+# With --full, the recording's own proportion, rounded the same way.
+if [ "$full" = 1 ]; then
+  read -r rec_w rec_h < <(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 "$input" | tr , ' ')
+  out_h=$(((1600 * rec_h + rec_w / 2) / rec_w / 2 * 2))
+else
+  frame_h="$(grep -oE 'height: [0-9]+' "src/pieces/$id/index.tsx" | head -1 | grep -oE '[0-9]+')"
+  out_h=$(((1600 * frame_h + 1040) / 2080 * 2))
+fi
 
 out_dir="exports/$lang"
 mp4="$out_dir/$id.mp4"
@@ -71,6 +83,10 @@ trap 'rm -rf "$tmp"' EXIT
 #    black, and cropdetect returns the box around the white ones. The tolerance (60)
 #    allows for the darkened field. The cursor and the white margin never match the
 #    field, so they stay outside the box.
+#    With --full there is no frame: the whole screen is kept.
+if [ "$full" = 1 ]; then
+  crop="crop=iw:ih:0:0"
+else
 ffmpeg -v error -i "$input" -frames:v 1 "$tmp/first.png"
 near="lt(abs(r(X,Y)-42)+abs(g(X,Y)-82)+abs(b(X,Y)-99),60)*255"
 crop="$(
@@ -79,6 +95,7 @@ crop="$(
     -f null - 2>&1 | grep -oE 'crop=[0-9]+:[0-9]+:[0-9]+:[0-9]+' | tail -1 || true
 )"
 [ -n "$crop" ] || { echo "Frame not found: is the recording in ?rec=1?" >&2; exit 1; }
+fi
 echo "Frame: $crop (w:h:x:y in recording pixels)"
 
 # 2. MP4: crop, color curve, 1600 px wide, 30 fps. Tagged with the sRGB transfer: the
