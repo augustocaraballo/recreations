@@ -56,6 +56,9 @@ Lee solo lo que la tarea necesita. Cada archivo de más gasta tokens.
 - **Grabaciones de apps reales** (Figma, Claude desktop), no de una pieza en `?rec=1`:
   van con `--full`. No busca el frame: deja la pantalla completa y saca el alto de la
   grabación (3024 × 1724 da 1600 × 912). La pieza no necesita carpeta en `src/pieces/`.
+  Si se ven las esquinas redondeadas de la ventana con el fondo de pantalla detrás, se
+  agrega `--crop <px>`: recorta lo mismo por los cuatro lados (12 en una ventana de macOS
+  a 2x, radio ~40 px) y el alto sale de la nueva proporción. Revisa las cuatro esquinas.
   La curva de color es la misma, y la tolerancia al verificar es ±5 en vez de ±2: se
   miden colores conocidos de la app (por ejemplo, el lienzo de Figma y el primary del
   banco), porque no hay campo ni hoja. Ver `DECISIONS.md` (14 nov).

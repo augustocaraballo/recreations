@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Turns a screen recording of a piece into the site's MP4 and poster.
-#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>] [--full]
+#   npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>] [--full [--crop <px>]]
 #     --hold-start <s>  shows the first frame for <s> extra seconds at the start
 #     --end <s>         cuts the recording at <s> seconds (of the recording, before the hold)
 #     --cut <a>-<b>     removes seconds <a> to <b> of the recording and joins what is left;
@@ -13,6 +13,10 @@
 #                       keeps the whole screen, with no frame to find, and takes the output
 #                       height from the recording (3024 × 1724 gives 1600 × 912). The piece
 #                       needs no folder in src/pieces/. Same color curve as the rest.
+#     --crop <px>       only with --full: trims <px> recording pixels from each of the four
+#                       sides, to leave out the window's rounded corners and the desktop
+#                       behind them (12 for a macOS window at 2x, radius ~40 px). The
+#                       output keeps 1600 wide; the height follows the cropped proportion.
 # Finds the frame (the #2A5263 field on the white page of ?rec=1) in the first frame of
 # the recording, crops to it, corrects the color of macOS recordings, scales to 1600 px
 # wide and encodes with the site's specs: H.264, 30 fps, no audio, yuv420p, faststart,
@@ -29,7 +33,7 @@ set -euo pipefail
 CURVES="r='0.0000/0.0000 0.0745/0.0941 0.1020/0.1333 0.1333/0.1647 0.1882/0.2235 0.2706/0.3176 0.8471/0.8627 0.9843/1.0000 1.0000/1.0000':g='0.0000/0.0000 0.1020/0.1412 0.1882/0.2353 0.2706/0.3255 0.4392/0.4902 0.8667/0.8745 0.9843/1.0000 1.0000/1.0000':b='0.0000/0.0000 0.1294/0.1961 0.2353/0.2980 0.3294/0.3941 0.6784/0.7216 0.9059/0.9333 0.9843/1.0000 1.0000/1.0000'"
 
 usage() {
-  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>] [--full]" >&2
+  echo "Usage: npm run encode <recording.mov> <id> [--lang en] [--hold-start <s>] [--end <s>] [--cut <a>-<b>]… [--speed <f>] [--full [--crop <px>]]" >&2
   exit 1
 }
 
@@ -41,6 +45,7 @@ end=""
 cuts=()
 speed=1
 full=0
+trim=0
 [ -n "$input" ] && [ -n "$id" ] || usage
 shift 2
 while [ $# -gt 0 ]; do
@@ -50,12 +55,14 @@ while [ $# -gt 0 ]; do
     --end) end="${2:-}"; shift 2 ;;
     --cut) [[ "${2:-}" =~ ^[0-9.]+-[0-9.]+$ ]] || usage; cuts+=("$2"); shift 2 ;;
     --full) full=1; shift ;;
+    --crop) [[ "${2:-}" =~ ^[0-9]+$ ]] || usage; trim="$2"; shift 2 ;;
     --speed) [[ "${2:-}" =~ ^[0-9]*\.?[0-9]+$ ]] || usage; speed="$2"; shift 2 ;;
     *) usage ;;
   esac
 done
 [ "$lang" = "es" ] || [ "$lang" = "en" ] || { echo "Unknown language: $lang" >&2; exit 1; }
 [ -f "$input" ] || { echo "No such recording: $input" >&2; exit 1; }
+[ "$trim" = 0 ] || [ "$full" = 1 ] || { echo "--crop needs --full" >&2; exit 1; }
 [ "$full" = 1 ] || [ -f "src/pieces/$id/index.tsx" ] || { echo "Unknown piece: $id" >&2; exit 1; }
 command -v ffmpeg > /dev/null || { echo "ffmpeg is missing: brew install ffmpeg" >&2; exit 1; }
 awk -v f="$speed" 'BEGIN { exit !(f > 0) }' || usage
@@ -66,6 +73,7 @@ awk -v f="$speed" 'BEGIN { exit !(f > 1.4) }' && echo "Warning: --speed $speed i
 # With --full, the recording's own proportion, rounded the same way.
 if [ "$full" = 1 ]; then
   read -r rec_w rec_h < <(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0 "$input" | tr , ' ')
+  rec_w=$((rec_w - 2 * trim)); rec_h=$((rec_h - 2 * trim))
   out_h=$(((1600 * rec_h + rec_w / 2) / rec_w / 2 * 2))
 else
   frame_h="$(grep -oE 'height: [0-9]+' "src/pieces/$id/index.tsx" | head -1 | grep -oE '[0-9]+')"
@@ -83,9 +91,9 @@ trap 'rm -rf "$tmp"' EXIT
 #    black, and cropdetect returns the box around the white ones. The tolerance (60)
 #    allows for the darkened field. The cursor and the white margin never match the
 #    field, so they stay outside the box.
-#    With --full there is no frame: the whole screen is kept.
+#    With --full there is no frame: the whole screen is kept, minus --crop on each side.
 if [ "$full" = 1 ]; then
-  crop="crop=iw:ih:0:0"
+  crop="crop=iw-$((2 * trim)):ih-$((2 * trim)):$trim:$trim"
 else
 ffmpeg -v error -i "$input" -frames:v 1 "$tmp/first.png"
 near="lt(abs(r(X,Y)-42)+abs(g(X,Y)-82)+abs(b(X,Y)-99),60)*255"
