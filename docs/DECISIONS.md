@@ -20,6 +20,11 @@ como Chrome, que es con lo que se calibró la curva.*
   (diálogo de guardado), 84,4–88 ("Publishing library") y 97,2–98,7 ("Updating assets").
   `--hold-start 1.5`, `--speed 1.4` y `--end 115.34` (3 s después del último cuadro).
   Dura 51,6 s. "Loading a skill" se ve ~1 s.
+- **`--crop 12`** (Augusto, 14 nov): se veían las esquinas redondeadas de la ventana con el
+  fondo de pantalla detrás. El radio mide ~40 px en la grabación y la curva, con el borde
+  de 1–2 px de la ventana, sale entera con 12 px por lado. 3000 × 1700 → **1600 × 906**,
+  video y póster. Revisadas las cuatro esquinas en el primer cuadro, en Figma y en el
+  último, y su píxel en todo el video: nunca aparece el fondo.
 
 ## 2026-11-09 · c1-espejo-de-variables aprobada y c1-dos-versiones-plantilla corregida, las dos desde Figma (Augusto)
 *Porqué: las dos composiciones se ajustaron a mano en Figma, así que su export sale de
